@@ -1,0 +1,14 @@
+approach: llm
+seed: 13
+output_dir: outputs/llm-fewshot
+
+data:
+  train: data/processed/train.jsonl      # retrieval pool for in-context demonstrations
+  validation: data/processed/validation.jsonl
+  test: data/processed/test.jsonl
+
+llm:
+  model_name: Qwen/Qwen2.5-7B-Instruct  # any local chat model; a GPU is strongly recommended
+  k_shots: 8
+  max_new_tokens: 256
+  # label_definitions: override the default Martin & White glosses with your annotation guideline

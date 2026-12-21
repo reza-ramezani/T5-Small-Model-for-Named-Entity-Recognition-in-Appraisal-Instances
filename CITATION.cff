@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "appraisal-ner: span extraction of Appraisal Theory categories"
+authors:
+  - family-names: "Ramezani"
+    given-names: "Mohammadreza"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/reza-ramezani/T5-Small-Model-for-Named-Entity-Recognition-in-Appraisal-Instances"

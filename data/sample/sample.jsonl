@@ -1,0 +1,10 @@
+{"id": "s1", "text": "The committee's decision was reckless and deeply unfair.", "spans": [{"start": 29, "end": 37, "label": "judgement"}, {"start": 42, "end": 48, "label": "force"}, {"start": 49, "end": 55, "label": "judgement"}]}
+{"id": "s2", "text": "We were terrified when the results arrived.", "spans": [{"start": 8, "end": 17, "label": "affect"}]}
+{"id": "s3", "text": "It is a remarkable design, perhaps the most elegant in years.", "spans": [{"start": 8, "end": 18, "label": "appreciation"}, {"start": 27, "end": 34, "label": "expand"}, {"start": 44, "end": 51, "label": "appreciation"}]}
+{"id": "s4", "text": "Of course the plan failed; nobody was surprised.", "spans": [{"start": 0, "end": 9, "label": "contract"}]}
+{"id": "s5", "text": "The report was published on Tuesday.", "spans": []}
+{"id": "s6", "text": "She is an honest and courageous leader.", "spans": [{"start": 10, "end": 16, "label": "judgement"}, {"start": 21, "end": 31, "label": "judgement"}]}
+{"id": "s7", "text": "Critics claim the proposal is slightly outdated.", "spans": [{"start": 8, "end": 13, "label": "expand"}, {"start": 30, "end": 38, "label": "force"}, {"start": 39, "end": 47, "label": "appreciation"}]}
+{"id": "s8", "text": "He felt proud of what the team had built.", "spans": [{"start": 8, "end": 13, "label": "affect"}]}
+{"id": "s9", "text": "The meeting starts at noon.", "spans": []}
+{"id": "s10", "text": "Clearly, the results were disappointing and very costly.", "spans": [{"start": 0, "end": 7, "label": "contract"}, {"start": 26, "end": 39, "label": "appreciation"}, {"start": 44, "end": 48, "label": "force"}, {"start": 49, "end": 55, "label": "appreciation"}]}

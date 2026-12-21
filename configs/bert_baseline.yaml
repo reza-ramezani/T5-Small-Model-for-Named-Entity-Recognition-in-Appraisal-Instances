@@ -1,0 +1,19 @@
+approach: bert
+seed: 13
+output_dir: outputs/bert-base
+
+data:
+  train: data/processed/train.jsonl
+  validation: data/processed/validation.jsonl
+  test: data/processed/test.jsonl
+
+model:
+  name: bert-base-uncased
+  max_source_length: 256
+
+train:
+  epochs: 15
+  learning_rate: 5.0e-5
+  batch_size: 16
+  eval_batch_size: 32
+  early_stopping_patience: 3
