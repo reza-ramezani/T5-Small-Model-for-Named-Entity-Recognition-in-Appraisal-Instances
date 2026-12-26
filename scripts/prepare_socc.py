@@ -21,6 +21,11 @@ Attitude and Graduation are separate layers in SOCC and can cover the same words
 (e.g. "pure politics" = Appreciation + Focus). The repository supports flat spans only,
 so overlaps are resolved by ``--priority`` (default: Attitude wins) and every dropped
 span is counted in the report.
+
+Because Graduation spans are stacked inside Attitude spans, the default (``--layer both``)
+discards every Graduation span. To evaluate both layers, convert them separately with
+``--layer attitude`` and ``--layer graduation``: both runs keep the same comments (and, with
+the same split seed, the same train/validation/test split) and differ only in the spans.
 """
 
 from __future__ import annotations
@@ -237,8 +242,15 @@ def convert(
     source: str | Path,
     priority: tuple[str, ...] = ("attitude", "graduation"),
     keep_unannotated: bool = True,
+    layer: str = "both",
 ) -> tuple[list[dict], dict]:
-    """Convert a SOCC zip/folder into JSONL-ready records plus a report dictionary."""
+    """Convert a SOCC zip/folder into JSONL-ready records plus a report dictionary.
+
+    ``layer`` is ``"both"`` (resolve Attitude/Graduation overlaps by ``priority``),
+    ``"attitude"`` or ``"graduation"`` (keep only the spans of that layer).
+    """
+    if layer not in ("both", "attitude", "graduation"):
+        raise ValueError(f"layer must be 'both', 'attitude' or 'graduation', got {layer!r}")
     source = Path(source)
     if not source.exists():
         raise FileNotFoundError(source)
@@ -280,6 +292,8 @@ def convert(
             report["skipped_duplicate_text"] += 1
             continue
         raw_spans = extract_spans(tokens)
+        if layer != "both":
+            raw_spans = [s for s in raw_spans if s.family == layer]
         report["spans_before_flattening"] += len(raw_spans)
         spans, dropped = resolve_flat(raw_spans, priority)
         report["spans_dropped"].update(dropped)
@@ -305,6 +319,7 @@ def convert(
         sorted(Counter(s["label"] for r in records for s in r["spans"]).items())
     )
     report["overlap_priority"] = list(priority)
+    report["layer"] = layer
     return records, report
 
 
@@ -319,10 +334,18 @@ def main(argv: list[str] | None = None) -> int:
         default=["attitude", "graduation"],
         help="which layer wins when Attitude and Graduation spans overlap",
     )
+    ap.add_argument(
+        "--layer",
+        choices=["both", "attitude", "graduation"],
+        default="both",
+        help="keep one Appraisal layer (needed to obtain Graduation spans) or resolve both",
+    )
     ap.add_argument("--drop-unannotated", action="store_true", help="omit comments without spans")
     args = ap.parse_args(argv)
 
-    records, report = convert(args.input, tuple(args.priority), not args.drop_unannotated)
+    records, report = convert(
+        args.input, tuple(args.priority), not args.drop_unannotated, args.layer
+    )
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as fh:
