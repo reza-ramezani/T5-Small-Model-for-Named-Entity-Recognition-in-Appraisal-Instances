@@ -394,7 +394,7 @@ python scripts/cross_layer_analysis.py --data-root data/processed --results-root
 
 The script first re-verifies the stored metrics and exits with an error if anything differs.
 Tables and figures are deterministic (a repeated run is byte-identical). Retraining the models
-(`notebooks/Appraisal_NER_Colab.ipynb`, GPU) will not reproduce the stored predictions exactly.
+(see the README, Level 3; GPU) will not reproduce the stored predictions exactly.
 
 ## References
 
