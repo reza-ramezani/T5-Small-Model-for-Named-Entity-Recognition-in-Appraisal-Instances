@@ -1,0 +1,4 @@
+system,n_pred_graduation,n_orphan,orphan_rate,n_exact_correct,n_exact_correct_orphan
+t5-small,62,6,0.096774,15,1
+bert-base,98,16,0.163265,29,2
+llm-fewshot,51,15,0.294118,5,1

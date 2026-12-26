@@ -1,0 +1,5 @@
+layer,system,n_eval_points,best_epoch,best_eval_loss,last_epoch,last_eval_loss,last_logged_train_loss,global_step,best_global_step
+attitude,t5-small,9,6.000000,0.632228,9.000000,0.647060,0.382300,477,318
+attitude,bert-base,5,2.000000,0.859063,5.000000,1.075543,0.300300,265,106
+graduation,t5-small,6,3.000000,0.934704,6.000000,1.043213,0.460800,318,159
+graduation,bert-base,6,3.000000,0.053922,6.000000,0.083515,0.008400,318,159

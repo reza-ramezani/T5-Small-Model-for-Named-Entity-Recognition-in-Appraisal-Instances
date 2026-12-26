@@ -1,0 +1,25 @@
+approach: t5
+seed: 13
+output_dir: outputs/t5-small
+data:
+  train: data/processed/train.jsonl
+  validation: data/processed/validation.jsonl
+  test: data/processed/test.jsonl
+  labels:
+  - focus
+  - force
+model:
+  name: t5-small
+  task_prefix: 'extract appraisal: '
+  max_source_length: 256
+  max_target_length: 256
+  num_beams: 4
+train:
+  epochs: 15
+  learning_rate: 0.0003
+  batch_size: 16
+  eval_batch_size: 32
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  mixed_precision: 'no'
+  early_stopping_patience: 3

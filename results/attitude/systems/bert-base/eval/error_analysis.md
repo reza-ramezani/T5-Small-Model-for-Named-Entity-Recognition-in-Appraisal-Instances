@@ -1,0 +1,49 @@
+# Error analysis
+
+| Error type | Count | Share |
+|---|---:|---:|
+| correct | 125 | 9.2% |
+| boundary_error | 101 | 7.5% |
+| label_confusion_within_system | 78 | 5.8% |
+| label_confusion_across_systems | 0 | 0.0% |
+| missed | 317 | 23.4% |
+| spurious | 733 | 54.1% |
+
+## Most frequent label confusions (gold -> predicted)
+
+- judgement -> appreciation: 61
+- appreciation -> judgement: 9
+- affect -> appreciation: 7
+- affect -> judgement: 1
+
+## Examples: boundary_error
+
+- `refugees_69.txt` gold=appreciation pred=appreciation: ... the war in Syria so that we eventually **[stop the tsunami of refugees]**. The only reason peace seems to be not ...
+- `refugees_69.txt` gold=appreciation pred=appreciation: ...itary-industrial complex profiting from **[war and war refugees]**.
+- `refugees_69.txt` gold=appreciation pred=appreciation: We **[need to concentrate more money and resources on stopping the war]** in Syria so that we eventually stop the...
+- `hillary_87.txt` gold=judgement pred=judgement: ... other media were really nice on trump? **[Get with it]**. The globe seems to think we are stupid...
+- `watch_86.txt` gold=appreciation pred=appreciation: ...an buy a 75 year old Bulova, which will **[run another 75 years]**.
+
+## Examples: label_confusion_within_system
+
+- `uber_103.txt` gold=judgement pred=appreciation: ...use or stock in an oil company, you are **[not guaranteed its value in perpetuity]**. These people made a speculative invest...
+- `uber_17.txt` gold=judgement pred=appreciation: ...rict it for the sake of protecting some **[tired old dinosaurs]**.
+- `uber_17.txt` gold=judgement pred=appreciation: ...t's here to stay. So let's be smart and **[not restrict]** it for the sake of protecting some tire...
+- `hillary_19.txt` gold=affect pred=appreciation: Craven desperation exudes an **[unpleasant]** odour that repels many people. Trump wa...
+- `hillary_19.txt` gold=affect pred=appreciation: ...eration exudes an unpleasant odour that **[repels]** many people. Trump wanted it but didn't...
+
+## Examples: missed
+
+- `uber_103.txt` gold=appreciation pred=-: ... need to be compensated? Technology has **[changed]** the market conditions. When that happen...
+- `uber_103.txt` gold=judgement pred=-: ...de a speculative investment and are now **[trying to suggest it was a guarantee]**. I don't suspect that the city ever mad...
+- `uber_103.txt` gold=appreciation pred=-: ...trying to suggest it was a guarantee. I **[don't suspect that the city ever made any guarantees]** about the value of taxi plates.
+- `refugees_69.txt` gold=appreciation pred=-: ...he tsunami of refugees. The only reason **[peace]** seems to be not an option is the usual ...
+- `refugees_69.txt` gold=judgement pred=-: ... peace seems to be not an option is the **[usual suspects of the 1% and the military-industrial complex]** profiting from war and war refugees.
+
+## Examples: spurious
+
+- `uber_103.txt` gold=- pred=appreciation: ... need to be compensated? Technology has **[changed the market conditions]**. When that happens something that once ...
+- `uber_103.txt` gold=- pred=appreciation: ...hanged the market conditions. When that **[happens something]** that once had value might not in the fu...
+- `uber_103.txt` gold=- pred=appreciation: ...e had value might not in the future. If **[you]** purchase a house or stock in an oil com...
+- `uber_103.txt` gold=- pred=appreciation: ...ight not in the future. If you purchase **[a]** house or stock in an oil company, you a...
+- `uber_103.txt` gold=- pred=appreciation: ... in the future. If you purchase a house **[or stock in an]** oil company, you are not guaranteed its...

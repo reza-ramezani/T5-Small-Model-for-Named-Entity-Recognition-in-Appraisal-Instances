@@ -37,15 +37,19 @@ Input and output are JSONL, one document per line, with character offsets
 ```
 
 The label set is read from the data (see `docs/dataset_card.md`). `data/sample/sample.jsonl`
-is a tiny synthetic file for smoke tests only; it is **not** the research dataset.
+is a tiny synthetic file for smoke tests only; it is **not** the research dataset. The research
+data is the Appraisal layer of the SFU Opinion and Comments Corpus (SOCC), converted with
+`scripts/prepare_socc.py` (see [Dataset and layers](#dataset-and-layers)).
 
 ## Installation
 
 ```bash
-git clone https://github.com/reza-ramezani/T5-Small-Model-for-Named-Entity-Recognition-in-Appraisal-Instances && cd appraisal-ner
+git clone https://github.com/reza-ramezani/T5-Small-Model-for-Named-Entity-Recognition-in-Appraisal-Instances
+cd T5-Small-Model-for-Named-Entity-Recognition-in-Appraisal-Instances
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[train,dev]"      # core + PyTorch/Transformers + test tools
-# pip install -e ".[dev]"          # evaluation/analysis only (no GPU stack needed)
+# pip install -e ".[dev]"          # evaluation only (no GPU stack needed)
+# pip install -e ".[analysis,dev]" # cross-layer analysis script (adds numpy, matplotlib)
 ```
 
 ## Quickstart
@@ -93,18 +97,51 @@ the most frequent confusions and example sentences with context. The tool finds 
 the cases; the linguistic interpretation of *why* they occur is the analytic step that
 follows, and belongs in the write-up.
 
+## Dataset and layers
+
+The study uses the **SOCC Appraisal annotations** (Kolhatkar et al., 2020; 1,043 English news
+comments; CC BY-NC-SA 4.0): Attitude (`affect`, `judgement`, `appreciation`) and Graduation
+(`force`, `focus`). Engagement is not annotated. In SOCC every Graduation span is stacked inside
+an Attitude span, but the code accepts flat spans only, so **each layer is converted, trained and
+evaluated separately** on the same 1,043 documents and the same 834 / 104 / 105 split (seed 13);
+`scripts/prepare_socc.py --layer attitude|graduation` selects the layer. Results of the two runs
+are then compared and pooled by `scripts/cross_layer_analysis.py`. The corpus text is not
+redistributed here (see `docs/dataset_card.md`).
+
 ## Results
 
-> Replace with numbers from your own runs. Do not report figures that
-> `appraisal-ner evaluate` did not produce.
+Exact micro-F1 on the 105-document test set (95% document-level bootstrap CI), one seed, one
+split. Full tables, statistics and figures: `results/`; interpretation and limitations:
+[`docs/analysis_report.md`](docs/analysis_report.md).
 
-| System | Exact F1 | Partial F1 | Boundary-only F1 |
-|---|---|---|---|
-| T5-small (fine-tuned) | TBD | TBD | TBD |
-| BERT-base (fine-tuned) | TBD | TBD | TBD |
-| LLM few-shot (k=8) | TBD | TBD | TBD |
+| Layer | System | Exact F1 | Partial F1 (IoU >= 0.5) | Boundary-only F1 |
+|---|---|---|---|---|
+| Attitude (621 gold spans) | T5-small | **0.247** [0.208, 0.289] | **0.357** | 0.347 |
+| | BERT-base | 0.151 [0.126, 0.175] | 0.273 | 0.183 |
+| | LLM few-shot (k=8) | 0.080 [0.057, 0.105] | 0.238 | 0.120 |
+| Graduation (83 gold spans) | T5-small | 0.207 [0.130, 0.297] | 0.262 | 0.276 |
+| | BERT-base | **0.320** [0.223, 0.413] | **0.365** | 0.387 |
+| | LLM few-shot (k=8) | 0.075 [0.000, 0.149] | 0.075 | 0.090 |
+| Pooled two-pass (704 gold spans) | T5-small | **0.242** [0.206, 0.280] | **0.347** | n/a |
+| | BERT-base | 0.167 [0.143, 0.192] | 0.282 | n/a |
+| | LLM few-shot (k=8) | 0.079 [0.057, 0.104] | 0.218 | n/a |
 
-Report the seed(s), the split sizes and the confidence intervals alongside the table.
+Main findings (details and caveats in the report):
+
+- T5-small is significantly best on Attitude (paired bootstrap, Holm-adjusted p <= 0.002). On
+  Graduation BERT-base has the highest point estimate, but its lead over T5-small is not
+  significant after correction (p = 0.062); only the gap to the LLM is.
+- Scores are low for every system; the output format is not the cause (representation ceilings
+  0.97 to 1.00).
+- T5 and BERT never predict `affect` or `focus`; confusion within Attitude is mostly
+  *judgement* vs. *appreciation*; BERT over-generates Attitude spans.
+- Gold Graduation spans are always nested in a single Attitude span (718 of 718). Enforcing this in
+  predictions adds about 0.03 F1 at most, even with gold Attitude spans.
+- A simple string-lookup baseline is statistically indistinguishable from T5 and BERT on
+  Graduation (exploratory, 83 test spans).
+
+All scores in `results/` were re-computed from the stored predictions by the analysis script and
+match the stored `metrics.json` files exactly.
 
 ## Project layout
 
@@ -119,7 +156,10 @@ src/appraisal_ner/
   cli.py         `appraisal-ner` entry point
   models/        t5.py  bert.py  llm.py  bio.py (pure BIO conversion)
 configs/         one YAML per system
-docs/            dataset card, model card
+scripts/         prepare_socc.py (SOCC -> JSONL, `--layer`), cross_layer_analysis.py
+notebooks/       Appraisal_NER_Colab.ipynb (end-to-end Colab run for one layer)
+results/         stored runs (attitude/, graduation/) and aggregated analysis (analysis/)
+docs/            dataset card, model card, analysis report
 tests/           unit tests (run without a GPU)
 ```
 
@@ -128,20 +168,58 @@ tests/           unit tests (run without a GPU)
 - All randomness is seeded from the config (`seed`); the data split is seeded separately.
 - Every run is fully specified by one YAML file; unknown config keys are rejected.
 - The test suite (`pytest`) covers parsing, alignment, metrics, BIO conversion, error
-  classification and the CLI, and runs in CI without any model downloads.
+  classification, the CLI and the helper scripts, and runs in CI without any model downloads.
 - Record package versions with `pip freeze > outputs/<run>/requirements.lock`.
+
+### Re-running the study
+
+1. **Data.** Download the SOCC Appraisal folder (<https://github.com/sfu-discourse-lab/SOCC>,
+   folder *Annotated > Appraisal*, about 14 MB) and zip it as `Appraisal.zip`. The input used for the stored
+   runs had SHA-256 `19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171` (see `results/*/metadata/run_metadata.json`).
+2. **Train and evaluate, once per layer.** Open `notebooks/Appraisal_NER_Colab.ipynb` in Colab
+   (T4 GPU), set `LAYER = "attitude"`, run all cells, then repeat with `LAYER = "graduation"`.
+   The notebook calls `scripts/prepare_socc.py`, `appraisal-ner validate|split|train|predict|evaluate|analyze`
+   and saves everything (metrics, predictions, logs, configs, metadata, hashes). GPU training is
+   not bit-wise deterministic, so retrained numbers will differ slightly from those in `results/`.
+3. **Aggregate and analyse.** Rebuild the flat JSONL splits (needed only for the text; the stored
+   predictions hold ids and spans) and run the analysis, which first re-verifies the stored metrics:
+
+```bash
+python scripts/prepare_socc.py --input Appraisal.zip --layer attitude   --output data/raw/attitude/appraisal.jsonl
+python scripts/prepare_socc.py --input Appraisal.zip --layer graduation --output data/raw/graduation/appraisal.jsonl
+appraisal-ner split --input data/raw/attitude/appraisal.jsonl   --out-dir data/processed/attitude   --seed 13
+appraisal-ner split --input data/raw/graduation/appraisal.jsonl --out-dir data/processed/graduation --seed 13
+pip install -e ".[analysis,dev]"
+make analysis        # = python scripts/cross_layer_analysis.py --data-root data/processed --results-root results
+```
+
+The analysis is deterministic: a repeated run reproduces every table and figure byte for byte.
+`results/<layer>/data/split_ids.csv` lists the document ids of every split, and
+`results/PROVENANCE_hashes.csv` the SHA-256 of the original run files, so a rebuilt split can be
+checked against the one used.
 
 ## Limitations
 
-- Flat spans only: nested or overlapping Appraisal items are not represented.
-- Appraisal annotation is interpretive; scores are bounded by annotator agreement.
+- Flat spans only: nested or overlapping Appraisal items are not represented. This is why
+  Attitude and Graduation are separate runs, and why 10.0% (Attitude) and 7.0% (Graduation) of
+  the annotated spans are lost to within-layer overlaps.
+- Appraisal annotation is interpretive; scores are bounded by annotator agreement (reported
+  raw agreement for SOCC Graduation is only 41 to 45%).
+- One seed and one split; confidence intervals reflect test-sample variability only. `affect`
+  and `focus` are too rare to be learned. See `docs/analysis_report.md`, Section 8.
 - BERT truncates documents beyond `max_source_length` tokens (a warning reports the count).
 - The LLM baseline depends on the chosen model and prompt; it is a reference point, not a
   tuned system.
 
 ## Citation and licence
 
-See `CITATION.cff`. Released under the MIT licence.
+See `CITATION.cff`. The code is released under the MIT licence. The SOCC corpus is licensed
+separately (CC BY-NC-SA 4.0); the files in `results/` contain span offsets, labels and
+short quoted excerpts in `error_analysis.md`, derived from SOCC (see `results/NOTICE.md`).
+
+Kolhatkar, V., Wu, H., Cavasso, L., Francis, E., Shukla, K., & Taboada, M. (2020). The SFU
+Opinion and Comments Corpus: A corpus for the analysis of online news comments.
+*Corpus Pragmatics*, 4(2).
 
 Martin, J. R., & White, P. R. R. (2005). *The language of evaluation: Appraisal in English.*
 Palgrave Macmillan.

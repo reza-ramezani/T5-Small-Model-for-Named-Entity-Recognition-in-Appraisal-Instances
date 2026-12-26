@@ -1,0 +1,38 @@
+{
+  "source": "Appraisal.zip",
+  "tsv_files_found": 2194,
+  "tsv_files_used": 1043,
+  "selection_note": "",
+  "skipped_inconsistent_offsets": 0,
+  "skipped_empty": 0,
+  "skipped_duplicate_text": 0,
+  "parse_warnings": 0,
+  "spans_before_flattening": 7406,
+  "spans_dropped": {
+    "force_dropped_overlapping_appreciation": 386,
+    "judgement_dropped_overlapping_appreciation": 53,
+    "appreciation_dropped_overlapping_appreciation": 170,
+    "appreciation_dropped_overlapping_judgement": 286,
+    "judgement_dropped_overlapping_judgement": 120,
+    "force_dropped_overlapping_judgement": 245,
+    "focus_dropped_overlapping_judgement": 51,
+    "affect_dropped_overlapping_appreciation": 17,
+    "focus_dropped_overlapping_appreciation": 63,
+    "affect_dropped_overlapping_judgement": 19,
+    "focus_dropped_overlapping_affect": 4,
+    "force_dropped_overlapping_affect": 23,
+    "appreciation_dropped_overlapping_affect": 1
+  },
+  "documents_written": 1043,
+  "documents_without_spans": 3,
+  "spans_written": 5968,
+  "label_counts": {
+    "affect": 190,
+    "appreciation": 3128,
+    "judgement": 2650
+  },
+  "overlap_priority": [
+    "attitude",
+    "graduation"
+  ]
+}

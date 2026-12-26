@@ -1,0 +1,18 @@
+check,result,detail
+split 'train': identical ids and order across layers,PASS,n=834
+split 'train': identical texts across layers,PASS,
+split 'validation': identical ids and order across layers,PASS,n=104
+split 'validation': identical texts across layers,PASS,
+split 'test': identical ids and order across layers,PASS,n=105
+split 'test': identical texts across layers,PASS,
+splits are pairwise disjoint,PASS,
+attitude: all spans in bounds with expected labels,PASS,violations=0
+attitude: gold spans are flat (no overlaps),PASS,overlaps=0
+"attitude/t5-small: predictions in bounds, valid labels, flat",PASS,"invalid=0, overlaps=0"
+"attitude/bert-base: predictions in bounds, valid labels, flat",PASS,"invalid=0, overlaps=0"
+"attitude/llm-fewshot: predictions in bounds, valid labels, flat",PASS,"invalid=0, overlaps=0"
+graduation: all spans in bounds with expected labels,PASS,violations=0
+graduation: gold spans are flat (no overlaps),PASS,overlaps=0
+"graduation/t5-small: predictions in bounds, valid labels, flat",PASS,"invalid=0, overlaps=0"
+"graduation/bert-base: predictions in bounds, valid labels, flat",PASS,"invalid=0, overlaps=0"
+"graduation/llm-fewshot: predictions in bounds, valid labels, flat",PASS,"invalid=0, overlaps=0"

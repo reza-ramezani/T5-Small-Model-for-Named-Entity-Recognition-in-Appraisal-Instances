@@ -1,0 +1,21 @@
+{
+  "seed": 13,
+  "n_boot": 1000,
+  "n_boot_paired": 10000,
+  "n_perm": 10000,
+  "stored_metrics_reproduced": true,
+  "gold_graduation_spans_without_attitude_host_test": 0,
+  "figures": [
+    "fig1_main_results.png",
+    "fig2_per_label_f1.png",
+    "fig3_error_taxonomy.png",
+    "fig4_training_curves.png",
+    "fig5_recall_by_length.png",
+    "fig6_graduation_hosts.png",
+    "fig7_prediction_volume.png",
+    "fig8_complementarity.png"
+  ],
+  "exploratory_tables": [
+    "19-28 (consistency, complementarity, vote ensemble, lexicon baseline, lexical)"
+  ]
+}

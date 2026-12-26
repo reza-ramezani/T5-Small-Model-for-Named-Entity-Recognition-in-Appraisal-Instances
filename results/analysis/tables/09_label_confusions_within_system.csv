@@ -1,0 +1,16 @@
+layer,system,gold_label,pred_label,count
+attitude,bert-base,affect,appreciation,7
+attitude,bert-base,affect,judgement,1
+attitude,bert-base,appreciation,judgement,9
+attitude,bert-base,judgement,appreciation,61
+attitude,llm-fewshot,appreciation,affect,5
+attitude,llm-fewshot,appreciation,judgement,29
+attitude,llm-fewshot,judgement,affect,3
+attitude,llm-fewshot,judgement,appreciation,19
+attitude,t5-small,affect,appreciation,6
+attitude,t5-small,affect,judgement,1
+attitude,t5-small,appreciation,judgement,30
+attitude,t5-small,judgement,appreciation,59
+graduation,bert-base,focus,force,8
+graduation,llm-fewshot,focus,force,1
+graduation,t5-small,focus,force,5

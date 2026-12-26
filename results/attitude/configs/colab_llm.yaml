@@ -1,0 +1,15 @@
+approach: llm
+seed: 13
+output_dir: outputs/llm-fewshot
+data:
+  train: data/processed/train.jsonl
+  validation: data/processed/validation.jsonl
+  test: data/processed/test.jsonl
+  labels:
+  - affect
+  - appreciation
+  - judgement
+llm:
+  model_name: Qwen/Qwen2.5-3B-Instruct
+  k_shots: 8
+  max_new_tokens: 256

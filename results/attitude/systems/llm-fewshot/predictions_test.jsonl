@@ -1,0 +1,105 @@
+{"id": "uber_103.txt", "spans": [{"start": 12, "end": 34, "label": "judgement"}, {"start": 36, "end": 80, "label": "appreciation"}, {"start": 100, "end": 153, "label": "appreciation"}, {"start": 207, "end": 253, "label": "appreciation"}, {"start": 255, "end": 346, "label": "judgement"}, {"start": 369, "end": 433, "label": "judgement"}]}
+{"id": "refugees_69.txt", "spans": [{"start": 11, "end": 76, "label": "appreciation"}, {"start": 108, "end": 127, "label": "appreciation"}, {"start": 184, "end": 208, "label": "judgement"}, {"start": 217, "end": 244, "label": "judgement"}]}
+{"id": "trump_74.txt", "spans": [{"start": 0, "end": 5, "label": "judgement"}]}
+{"id": "hillary_87.txt", "spans": [{"start": 13, "end": 40, "label": "judgement"}, {"start": 46, "end": 105, "label": "judgement"}, {"start": 107, "end": 118, "label": "judgement"}, {"start": 120, "end": 158, "label": "judgement"}]}
+{"id": "watch_86.txt", "spans": [{"start": 0, "end": 3, "label": "affect"}, {"start": 13, "end": 27, "label": "appreciation"}, {"start": 29, "end": 75, "label": "appreciation"}, {"start": 77, "end": 108, "label": "appreciation"}]}
+{"id": "budget_2.txt", "spans": [{"start": 1, "end": 16, "label": "judgement"}, {"start": 236, "end": 247, "label": "judgement"}, {"start": 260, "end": 279, "label": "judgement"}, {"start": 363, "end": 382, "label": "judgement"}]}
+{"id": "aboriginal_52.txt", "spans": [{"start": 10, "end": 22, "label": "appreciation"}, {"start": 52, "end": 84, "label": "appreciation"}, {"start": 143, "end": 176, "label": "judgement"}, {"start": 395, "end": 451, "label": "judgement"}]}
+{"id": "uber_17.txt", "spans": [{"start": 7, "end": 27, "label": "appreciation"}, {"start": 151, "end": 169, "label": "appreciation"}, {"start": 197, "end": 246, "label": "appreciation"}, {"start": 875, "end": 910, "label": "judgement"}]}
+{"id": "hillary_19.txt", "spans": [{"start": 0, "end": 69, "label": "affect"}, {"start": 107, "end": 156, "label": "judgement"}]}
+{"id": "trump_106.txt", "spans": [{"start": 0, "end": 114, "label": "appreciation"}]}
+{"id": "aboriginal_11.tsv", "spans": [{"start": 16, "end": 34, "label": "judgement"}, {"start": 38, "end": 87, "label": "judgement"}]}
+{"id": "hillary_100.txt", "spans": [{"start": 19, "end": 36, "label": "judgement"}, {"start": 192, "end": 233, "label": "judgement"}, {"start": 307, "end": 350, "label": "judgement"}, {"start": 366, "end": 393, "label": "judgement"}, {"start": 405, "end": 424, "label": "appreciation"}, {"start": 430, "end": 510, "label": "appreciation"}, {"start": 513, "end": 548, "label": "appreciation"}]}
+{"id": "hillary_55.txt", "spans": [{"start": 32, "end": 49, "label": "appreciation"}, {"start": 51, "end": 89, "label": "judgement"}]}
+{"id": "property_90.txt", "spans": [{"start": 8, "end": 27, "label": "affect"}, {"start": 91, "end": 140, "label": "judgement"}, {"start": 142, "end": 163, "label": "judgement"}, {"start": 165, "end": 187, "label": "judgement"}]}
+{"id": "refugees_21.txt", "spans": [{"start": 0, "end": 59, "label": "appreciation"}]}
+{"id": "watch_51.txt", "spans": [{"start": 7, "end": 64, "label": "appreciation"}, {"start": 194, "end": 247, "label": "appreciation"}, {"start": 286, "end": 319, "label": "appreciation"}, {"start": 645, "end": 660, "label": "appreciation"}, {"start": 667, "end": 733, "label": "appreciation"}, {"start": 752, "end": 781, "label": "judgement"}]}
+{"id": "belgium_106.txt", "spans": []}
+{"id": "belgium_47.txt", "spans": [{"start": 45, "end": 180, "label": "appreciation"}, {"start": 187, "end": 229, "label": "appreciation"}, {"start": 507, "end": 609, "label": "judgement"}]}
+{"id": "china_72.txt", "spans": [{"start": 14, "end": 54, "label": "judgement"}]}
+{"id": "refugees_72.txt", "spans": [{"start": 33, "end": 81, "label": "judgement"}, {"start": 90, "end": 109, "label": "judgement"}]}
+{"id": "budget_105.txt", "spans": [{"start": 60, "end": 67, "label": "appreciation"}, {"start": 164, "end": 222, "label": "judgement"}]}
+{"id": "uber_34.txt", "spans": [{"start": 0, "end": 26, "label": "judgement"}, {"start": 35, "end": 51, "label": "judgement"}]}
+{"id": "uber_86.txt", "spans": [{"start": 4, "end": 77, "label": "appreciation"}, {"start": 82, "end": 104, "label": "appreciation"}, {"start": 149, "end": 170, "label": "appreciation"}]}
+{"id": "property_24.txt", "spans": [{"start": 0, "end": 37, "label": "judgement"}, {"start": 44, "end": 80, "label": "appreciation"}]}
+{"id": "budget_3.txt", "spans": [{"start": 1, "end": 50, "label": "judgement"}, {"start": 51, "end": 87, "label": "affect"}]}
+{"id": "property_114.txt", "spans": [{"start": 11, "end": 52, "label": "appreciation"}]}
+{"id": "hillary_80.txt", "spans": [{"start": 29, "end": 78, "label": "judgement"}, {"start": 80, "end": 124, "label": "judgement"}, {"start": 175, "end": 228, "label": "judgement"}, {"start": 247, "end": 355, "label": "appreciation"}, {"start": 357, "end": 388, "label": "appreciation"}, {"start": 390, "end": 437, "label": "judgement"}, {"start": 439, "end": 463, "label": "judgement"}, {"start": 469, "end": 530, "label": "judgement"}, {"start": 534, "end": 605, "label": "judgement"}]}
+{"id": "property_36.txt", "spans": [{"start": 2, "end": 24, "label": "affect"}, {"start": 87, "end": 183, "label": "affect"}, {"start": 216, "end": 303, "label": "judgement"}, {"start": 362, "end": 428, "label": "judgement"}, {"start": 505, "end": 518, "label": "affect"}]}
+{"id": "belgium_46.txt", "spans": [{"start": 61, "end": 94, "label": "judgement"}, {"start": 130, "end": 167, "label": "judgement"}, {"start": 648, "end": 708, "label": "judgement"}, {"start": 733, "end": 757, "label": "judgement"}, {"start": 762, "end": 805, "label": "judgement"}]}
+{"id": "uber_37.txt", "spans": [{"start": 25, "end": 39, "label": "appreciation"}, {"start": 45, "end": 82, "label": "appreciation"}, {"start": 91, "end": 119, "label": "appreciation"}, {"start": 289, "end": 341, "label": "judgement"}, {"start": 360, "end": 397, "label": "judgement"}, {"start": 423, "end": 458, "label": "judgement"}, {"start": 488, "end": 561, "label": "judgement"}]}
+{"id": "hillary_106.txt", "spans": []}
+{"id": "budget_70.txt", "spans": [{"start": 16, "end": 20, "label": "appreciation"}, {"start": 44, "end": 52, "label": "appreciation"}, {"start": 598, "end": 611, "label": "appreciation"}, {"start": 613, "end": 628, "label": "appreciation"}, {"start": 630, "end": 647, "label": "judgement"}, {"start": 649, "end": 668, "label": "judgement"}, {"start": 670, "end": 690, "label": "judgement"}, {"start": 692, "end": 719, "label": "judgement"}]}
+{"id": "property_64.txt", "spans": [{"start": 7, "end": 28, "label": "appreciation"}, {"start": 57, "end": 113, "label": "judgement"}, {"start": 117, "end": 165, "label": "appreciation"}, {"start": 167, "end": 219, "label": "judgement"}, {"start": 220, "end": 270, "label": "judgement"}, {"start": 275, "end": 338, "label": "judgement"}]}
+{"id": "budget_54.txt", "spans": [{"start": 66, "end": 77, "label": "judgement"}, {"start": 92, "end": 113, "label": "appreciation"}, {"start": 165, "end": 228, "label": "judgement"}, {"start": 268, "end": 316, "label": "judgement"}]}
+{"id": "hillary_51.txt", "spans": [{"start": 264, "end": 332, "label": "judgement"}, {"start": 403, "end": 449, "label": "appreciation"}, {"start": 463, "end": 489, "label": "judgement"}]}
+{"id": "watch_92.txt", "spans": []}
+{"id": "budget_46.txt", "spans": []}
+{"id": "watch_65.txt", "spans": [{"start": 15, "end": 62, "label": "judgement"}, {"start": 69, "end": 79, "label": "appreciation"}, {"start": 85, "end": 107, "label": "appreciation"}, {"start": 128, "end": 161, "label": "appreciation"}, {"start": 171, "end": 239, "label": "appreciation"}, {"start": 317, "end": 357, "label": "judgement"}]}
+{"id": "pope_20.txt", "spans": [{"start": 23, "end": 38, "label": "judgement"}, {"start": 78, "end": 107, "label": "judgement"}, {"start": 129, "end": 157, "label": "appreciation"}, {"start": 208, "end": 226, "label": "appreciation"}]}
+{"id": "belgium_91.txt", "spans": [{"start": 168, "end": 255, "label": "judgement"}, {"start": 353, "end": 363, "label": "appreciation"}, {"start": 427, "end": 462, "label": "appreciation"}, {"start": 521, "end": 531, "label": "judgement"}]}
+{"id": "budget_112.txt", "spans": []}
+{"id": "watch_77.txt", "spans": [{"start": 60, "end": 79, "label": "affect"}, {"start": 173, "end": 284, "label": "appreciation"}]}
+{"id": "belgium_89.txt", "spans": []}
+{"id": "pope_9.txt", "spans": [{"start": 73, "end": 164, "label": "judgement"}, {"start": 171, "end": 305, "label": "judgement"}, {"start": 319, "end": 392, "label": "appreciation"}]}
+{"id": "hillary_37.txt", "spans": [{"start": 56, "end": 88, "label": "appreciation"}, {"start": 103, "end": 191, "label": "judgement"}, {"start": 193, "end": 260, "label": "judgement"}]}
+{"id": "trump_115.txt", "spans": [{"start": 232, "end": 301, "label": "appreciation"}, {"start": 315, "end": 365, "label": "judgement"}, {"start": 376, "end": 465, "label": "appreciation"}]}
+{"id": "refugees_49.txt", "spans": [{"start": 44, "end": 51, "label": "judgement"}]}
+{"id": "hillary_33.txt", "spans": [{"start": 0, "end": 63, "label": "judgement"}, {"start": 65, "end": 170, "label": "appreciation"}]}
+{"id": "belgium_50.txt", "spans": [{"start": 9, "end": 41, "label": "appreciation"}, {"start": 43, "end": 114, "label": "judgement"}, {"start": 116, "end": 124, "label": "appreciation"}]}
+{"id": "trump_20.txt", "spans": []}
+{"id": "property_69.txt", "spans": []}
+{"id": "property_13.txt", "spans": [{"start": 0, "end": 30, "label": "appreciation"}, {"start": 36, "end": 53, "label": "judgement"}]}
+{"id": "hillary_41.txt", "spans": [{"start": 50, "end": 78, "label": "judgement"}]}
+{"id": "refugees_61.txt", "spans": [{"start": 91, "end": 180, "label": "judgement"}, {"start": 203, "end": 246, "label": "appreciation"}, {"start": 411, "end": 432, "label": "judgement"}, {"start": 496, "end": 531, "label": "appreciation"}, {"start": 665, "end": 675, "label": "appreciation"}, {"start": 849, "end": 889, "label": "judgement"}, {"start": 915, "end": 942, "label": "appreciation"}]}
+{"id": "budget_55.txt", "spans": [{"start": 0, "end": 41, "label": "judgement"}, {"start": 47, "end": 74, "label": "judgement"}]}
+{"id": "property_94.txt", "spans": [{"start": 104, "end": 108, "label": "judgement"}, {"start": 220, "end": 328, "label": "judgement"}]}
+{"id": "trump_67.txt", "spans": [{"start": 76, "end": 92, "label": "appreciation"}, {"start": 161, "end": 187, "label": "judgement"}, {"start": 191, "end": 260, "label": "judgement"}, {"start": 315, "end": 346, "label": "judgement"}, {"start": 494, "end": 542, "label": "judgement"}, {"start": 732, "end": 767, "label": "judgement"}, {"start": 943, "end": 979, "label": "judgement"}, {"start": 1132, "end": 1166, "label": "judgement"}, {"start": 1220, "end": 1239, "label": "judgement"}]}
+{"id": "property_52.txt", "spans": [{"start": 5, "end": 56, "label": "judgement"}, {"start": 113, "end": 193, "label": "judgement"}, {"start": 195, "end": 206, "label": "judgement"}, {"start": 208, "end": 228, "label": "judgement"}, {"start": 230, "end": 288, "label": "judgement"}, {"start": 292, "end": 301, "label": "judgement"}, {"start": 308, "end": 324, "label": "judgement"}, {"start": 427, "end": 444, "label": "judgement"}]}
+{"id": "trump_87.txt", "spans": [{"start": 76, "end": 138, "label": "judgement"}, {"start": 141, "end": 200, "label": "judgement"}]}
+{"id": "china_52.txt", "spans": [{"start": 259, "end": 309, "label": "judgement"}, {"start": 322, "end": 346, "label": "appreciation"}, {"start": 349, "end": 396, "label": "appreciation"}, {"start": 403, "end": 449, "label": "judgement"}, {"start": 606, "end": 630, "label": "judgement"}]}
+{"id": "belgium_34.txt", "spans": [{"start": 32, "end": 48, "label": "appreciation"}, {"start": 92, "end": 115, "label": "judgement"}]}
+{"id": "refugees_25.txt", "spans": [{"start": 7, "end": 21, "label": "judgement"}, {"start": 122, "end": 156, "label": "judgement"}, {"start": 162, "end": 196, "label": "judgement"}, {"start": 337, "end": 364, "label": "judgement"}, {"start": 393, "end": 418, "label": "judgement"}, {"start": 434, "end": 453, "label": "judgement"}, {"start": 458, "end": 503, "label": "judgement"}]}
+{"id": "chaos_4.txt", "spans": [{"start": 11, "end": 21, "label": "judgement"}]}
+{"id": "property_99.txt", "spans": []}
+{"id": "hillary_24.txt", "spans": [{"start": 0, "end": 32, "label": "appreciation"}, {"start": 34, "end": 63, "label": "judgement"}]}
+{"id": "uber_36.txt", "spans": [{"start": 57, "end": 107, "label": "appreciation"}, {"start": 109, "end": 138, "label": "appreciation"}]}
+{"id": "china_7.txt", "spans": []}
+{"id": "refugees_42.txt", "spans": [{"start": 79, "end": 170, "label": "judgement"}, {"start": 188, "end": 210, "label": "judgement"}]}
+{"id": "hillary_23.txt", "spans": []}
+{"id": "watch_53.txt", "spans": [{"start": 4, "end": 20, "label": "affect"}, {"start": 50, "end": 57, "label": "appreciation"}, {"start": 73, "end": 91, "label": "appreciation"}, {"start": 102, "end": 185, "label": "judgement"}, {"start": 202, "end": 246, "label": "appreciation"}, {"start": 252, "end": 326, "label": "judgement"}, {"start": 338, "end": 357, "label": "judgement"}]}
+{"id": "property_23.txt", "spans": [{"start": 11, "end": 156, "label": "appreciation"}, {"start": 304, "end": 367, "label": "appreciation"}, {"start": 393, "end": 443, "label": "appreciation"}]}
+{"id": "property_112.txt", "spans": [{"start": 33, "end": 122, "label": "judgement"}, {"start": 237, "end": 294, "label": "judgement"}, {"start": 324, "end": 380, "label": "judgement"}, {"start": 383, "end": 388, "label": "judgement"}]}
+{"id": "trump_27.txt", "spans": [{"start": 42, "end": 56, "label": "appreciation"}, {"start": 633, "end": 646, "label": "appreciation"}, {"start": 702, "end": 726, "label": "judgement"}, {"start": 1136, "end": 1162, "label": "appreciation"}, {"start": 1168, "end": 1185, "label": "appreciation"}, {"start": 1240, "end": 1271, "label": "judgement"}, {"start": 1687, "end": 1725, "label": "affect"}]}
+{"id": "uber_45.txt", "spans": [{"start": 7, "end": 101, "label": "appreciation"}, {"start": 142, "end": 167, "label": "appreciation"}, {"start": 169, "end": 276, "label": "judgement"}, {"start": 299, "end": 369, "label": "affect"}, {"start": 371, "end": 394, "label": "affect"}, {"start": 416, "end": 427, "label": "judgement"}, {"start": 504, "end": 509, "label": "appreciation"}]}
+{"id": "hillary_77.txt", "spans": [{"start": 58, "end": 80, "label": "judgement"}, {"start": 108, "end": 155, "label": "judgement"}, {"start": 196, "end": 263, "label": "judgement"}, {"start": 408, "end": 429, "label": "judgement"}, {"start": 479, "end": 509, "label": "judgement"}, {"start": 583, "end": 639, "label": "judgement"}]}
+{"id": "budget_28.txt", "spans": [{"start": 231, "end": 253, "label": "judgement"}, {"start": 312, "end": 351, "label": "appreciation"}, {"start": 367, "end": 408, "label": "appreciation"}, {"start": 603, "end": 647, "label": "appreciation"}]}
+{"id": "uber_114.txt", "spans": [{"start": 8, "end": 12, "label": "judgement"}, {"start": 86, "end": 97, "label": "judgement"}]}
+{"id": "china_62.txt", "spans": [{"start": 15, "end": 38, "label": "affect"}, {"start": 49, "end": 102, "label": "affect"}, {"start": 122, "end": 295, "label": "judgement"}, {"start": 484, "end": 589, "label": "judgement"}, {"start": 603, "end": 659, "label": "appreciation"}, {"start": 756, "end": 828, "label": "appreciation"}, {"start": 841, "end": 915, "label": "judgement"}]}
+{"id": "budget_49.txt", "spans": [{"start": 13, "end": 35, "label": "appreciation"}, {"start": 70, "end": 118, "label": "judgement"}, {"start": 155, "end": 168, "label": "judgement"}]}
+{"id": "uber_26.txt", "spans": [{"start": 112, "end": 137, "label": "judgement"}]}
+{"id": "trump_62.txt", "spans": []}
+{"id": "belgium_54.txt", "spans": [{"start": 5, "end": 16, "label": "affect"}, {"start": 35, "end": 49, "label": "affect"}, {"start": 157, "end": 193, "label": "judgement"}, {"start": 198, "end": 224, "label": "judgement"}]}
+{"id": "uber_96.txt", "spans": [{"start": 108, "end": 120, "label": "judgement"}, {"start": 125, "end": 132, "label": "judgement"}]}
+{"id": "hillary_30.txt", "spans": [{"start": 46, "end": 103, "label": "judgement"}, {"start": 109, "end": 130, "label": "judgement"}, {"start": 135, "end": 192, "label": "judgement"}, {"start": 197, "end": 249, "label": "appreciation"}, {"start": 251, "end": 273, "label": "appreciation"}]}
+{"id": "trump_17.txt", "spans": [{"start": 34, "end": 95, "label": "judgement"}, {"start": 97, "end": 150, "label": "judgement"}, {"start": 170, "end": 209, "label": "judgement"}, {"start": 225, "end": 254, "label": "affect"}, {"start": 282, "end": 347, "label": "judgement"}, {"start": 364, "end": 378, "label": "judgement"}]}
+{"id": "uber_49.txt", "spans": []}
+{"id": "pope_22.txt", "spans": [{"start": 72, "end": 140, "label": "judgement"}, {"start": 148, "end": 226, "label": "appreciation"}, {"start": 228, "end": 241, "label": "appreciation"}, {"start": 243, "end": 306, "label": "appreciation"}, {"start": 322, "end": 423, "label": "appreciation"}]}
+{"id": "belgium_82.txt", "spans": []}
+{"id": "budget_83.txt", "spans": [{"start": 49, "end": 100, "label": "appreciation"}, {"start": 104, "end": 136, "label": "appreciation"}, {"start": 180, "end": 224, "label": "appreciation"}, {"start": 324, "end": 434, "label": "judgement"}, {"start": 453, "end": 517, "label": "judgement"}]}
+{"id": "property_115.txt", "spans": [{"start": 0, "end": 59, "label": "appreciation"}, {"start": 61, "end": 133, "label": "judgement"}, {"start": 199, "end": 301, "label": "judgement"}]}
+{"id": "aboriginal_37.tsv", "spans": [{"start": 66, "end": 125, "label": "appreciation"}, {"start": 137, "end": 193, "label": "appreciation"}, {"start": 350, "end": 405, "label": "appreciation"}, {"start": 411, "end": 455, "label": "appreciation"}, {"start": 536, "end": 561, "label": "appreciation"}]}
+{"id": "budget_45.txt", "spans": [{"start": 203, "end": 215, "label": "appreciation"}, {"start": 298, "end": 310, "label": "appreciation"}]}
+{"id": "uber_126.txt", "spans": [{"start": 97, "end": 110, "label": "judgement"}, {"start": 160, "end": 200, "label": "judgement"}, {"start": 266, "end": 278, "label": "appreciation"}, {"start": 394, "end": 479, "label": "judgement"}]}
+{"id": "aboriginal_71.txt", "spans": [{"start": 23, "end": 30, "label": "affect"}]}
+{"id": "property_48.txt", "spans": []}
+{"id": "hillary_22.txt", "spans": [{"start": 87, "end": 93, "label": "judgement"}, {"start": 152, "end": 169, "label": "appreciation"}, {"start": 231, "end": 280, "label": "appreciation"}, {"start": 478, "end": 506, "label": "judgement"}, {"start": 736, "end": 771, "label": "judgement"}]}
+{"id": "belgium_57.txt", "spans": [{"start": 12, "end": 39, "label": "appreciation"}, {"start": 41, "end": 53, "label": "judgement"}]}
+{"id": "budget_52.txt", "spans": [{"start": 102, "end": 140, "label": "appreciation"}]}
+{"id": "daycare_16.txt", "spans": [{"start": 26, "end": 139, "label": "affect"}, {"start": 213, "end": 247, "label": "appreciation"}, {"start": 364, "end": 406, "label": "appreciation"}, {"start": 460, "end": 479, "label": "judgement"}, {"start": 829, "end": 904, "label": "appreciation"}, {"start": 931, "end": 970, "label": "judgement"}, {"start": 1000, "end": 1031, "label": "judgement"}]}
+{"id": "hillary_43.txt", "spans": [{"start": 11, "end": 19, "label": "judgement"}]}
+{"id": "budget_84.txt", "spans": [{"start": 47, "end": 95, "label": "appreciation"}, {"start": 206, "end": 249, "label": "judgement"}, {"start": 499, "end": 569, "label": "judgement"}]}
+{"id": "hillary_53.txt", "spans": [{"start": 80, "end": 112, "label": "appreciation"}]}
+{"id": "daycare_13.txt", "spans": [{"start": 37, "end": 97, "label": "judgement"}, {"start": 121, "end": 224, "label": "appreciation"}, {"start": 247, "end": 314, "label": "judgement"}]}
+{"id": "property_40.txt", "spans": [{"start": 53, "end": 94, "label": "judgement"}, {"start": 96, "end": 130, "label": "judgement"}, {"start": 201, "end": 254, "label": "judgement"}, {"start": 284, "end": 323, "label": "judgement"}, {"start": 325, "end": 400, "label": "judgement"}]}
+{"id": "pope_16.txt", "spans": [{"start": 3, "end": 20, "label": "affect"}, {"start": 57, "end": 121, "label": "judgement"}]}

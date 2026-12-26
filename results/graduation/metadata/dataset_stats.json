@@ -1,0 +1,74 @@
+{
+  "conversion_report": {
+    "source": "Appraisal.zip",
+    "tsv_files_found": 2194,
+    "tsv_files_used": 1043,
+    "selection_note": "",
+    "skipped_inconsistent_offsets": 0,
+    "skipped_empty": 0,
+    "skipped_duplicate_text": 0,
+    "parse_warnings": 0,
+    "spans_before_flattening": 772,
+    "spans_dropped": {
+      "focus_dropped_overlapping_force": 7,
+      "force_dropped_overlapping_force": 43,
+      "force_dropped_overlapping_focus": 2,
+      "focus_dropped_overlapping_focus": 2
+    },
+    "documents_written": 1043,
+    "documents_without_spans": 644,
+    "spans_written": 718,
+    "label_counts": {
+      "focus": 109,
+      "force": 609
+    },
+    "overlap_priority": [
+      "attitude",
+      "graduation"
+    ],
+    "layer": "graduation"
+  },
+  "labels": [
+    "focus",
+    "force"
+  ],
+  "n_documents": 1043,
+  "split_counts": {
+    "train": {
+      "documents": 834,
+      "focus": 89,
+      "force": 461
+    },
+    "validation": {
+      "documents": 104,
+      "focus": 4,
+      "force": 81
+    },
+    "test": {
+      "documents": 105,
+      "focus": 16,
+      "force": 67
+    }
+  },
+  "t5_representation_ceiling_exact_micro": {
+    "precision": 0.9805013927576601,
+    "recall": 0.9805013927576601,
+    "f1": 0.9805013927576601,
+    "tp": 704,
+    "fp": 14,
+    "fn": 14
+  },
+  "bert_representation_ceiling_exact_micro": {
+    "precision": 1.0,
+    "recall": 0.9498607242339833,
+    "f1": 0.9742857142857143,
+    "tp": 682,
+    "fp": 0,
+    "fn": 36
+  },
+  "t5_max_source_tokens": 1060,
+  "t5_max_target_tokens": 82,
+  "t5_sources_truncated": 54,
+  "t5_targets_truncated": 0,
+  "bert_documents_truncated": 43
+}

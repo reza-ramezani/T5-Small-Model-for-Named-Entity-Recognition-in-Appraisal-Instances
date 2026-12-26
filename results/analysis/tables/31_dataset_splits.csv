@@ -1,0 +1,7 @@
+layer,split,n_docs,n_docs_with_spans,n_spans,affect,appreciation,judgement,focus,force,median_chars,max_chars,n_docs_over_1000_chars
+attitude,train,834,832,4776,156,2512,2108,0,0,238.000000,4560,54
+attitude,validation,104,104,571,13,297,261,0,0,227.500000,2708,6
+attitude,test,105,104,621,21,319,281,0,0,311,1776,4
+graduation,train,834,314,550,0,0,0,89,461,238.000000,4560,54
+graduation,validation,104,43,85,0,0,0,4,81,227.500000,2708,6
+graduation,test,105,42,83,0,0,0,16,67,311,1776,4

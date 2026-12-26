@@ -7,3 +7,33 @@ authors:
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/reza-ramezani/T5-Small-Model-for-Named-Entity-Recognition-in-Appraisal-Instances"
+references:
+  - type: article
+    title: "The SFU Opinion and Comments Corpus: A corpus for the analysis of online news comments"
+    authors:
+      - family-names: "Kolhatkar"
+        given-names: "Varada"
+      - family-names: "Wu"
+        given-names: "Hanhan"
+      - family-names: "Cavasso"
+        given-names: "Luca"
+      - family-names: "Francis"
+        given-names: "Emilie"
+      - family-names: "Shukla"
+        given-names: "Kavan"
+      - family-names: "Taboada"
+        given-names: "Maite"
+    journal: "Corpus Pragmatics"
+    volume: 4
+    issue: 2
+    year: 2020
+  - type: book
+    title: "The Language of Evaluation: Appraisal in English"
+    authors:
+      - family-names: "Martin"
+        given-names: "J. R."
+      - family-names: "White"
+        given-names: "P. R. R."
+    publisher:
+      name: "Palgrave Macmillan"
+    year: 2005

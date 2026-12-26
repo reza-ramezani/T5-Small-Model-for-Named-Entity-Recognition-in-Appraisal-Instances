@@ -1,0 +1,29 @@
+{
+  "source": "Appraisal.zip",
+  "tsv_files_found": 2194,
+  "tsv_files_used": 1043,
+  "selection_note": "",
+  "skipped_inconsistent_offsets": 0,
+  "skipped_empty": 0,
+  "skipped_duplicate_text": 0,
+  "parse_warnings": 0,
+  "spans_before_flattening": 772,
+  "spans_dropped": {
+    "focus_dropped_overlapping_force": 7,
+    "force_dropped_overlapping_force": 43,
+    "force_dropped_overlapping_focus": 2,
+    "focus_dropped_overlapping_focus": 2
+  },
+  "documents_written": 1043,
+  "documents_without_spans": 644,
+  "spans_written": 718,
+  "label_counts": {
+    "focus": 109,
+    "force": 609
+  },
+  "overlap_priority": [
+    "attitude",
+    "graduation"
+  ],
+  "layer": "graduation"
+}

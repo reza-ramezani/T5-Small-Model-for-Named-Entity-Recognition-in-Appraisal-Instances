@@ -1,0 +1,7 @@
+layer,system,f1_lexicon,f1_system,diff_lexicon_minus_system,diff_ci95_low,diff_ci95_high,p_raw_uncorrected
+attitude,t5-small,0.100467,0.246649,-0.146182,-0.195553,-0.097052,0.000200
+attitude,bert-base,0.100467,0.150784,-0.050317,-0.086768,-0.011052,0.011199
+attitude,llm-fewshot,0.100467,0.080000,0.020467,-0.014656,0.057688,0.266973
+graduation,t5-small,0.287770,0.206897,0.080873,-0.061160,0.232068,0.278972
+graduation,bert-base,0.287770,0.320442,-0.032672,-0.170327,0.106949,0.679732
+graduation,llm-fewshot,0.287770,0.074627,0.213143,0.059775,0.365217,0.005799

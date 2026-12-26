@@ -1,0 +1,4 @@
+system,n_docs_with_gold_in_both_layers,spearman_rho_exact_recall,permutation_p
+t5-small,42,-0.190467,0.223578
+bert-base,42,-0.174213,0.268173
+llm-fewshot,42,0.223211,0.208479

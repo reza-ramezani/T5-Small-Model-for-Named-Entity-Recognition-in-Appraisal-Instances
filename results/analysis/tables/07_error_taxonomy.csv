@@ -1,0 +1,7 @@
+layer,system,correct,boundary_error,label_confusion_within_system,label_confusion_across_systems,missed,spurious
+attitude,t5-small,138,62,96,0,325,202
+attitude,bert-base,125,101,78,0,317,733
+attitude,llm-fewshot,38,75,56,0,452,160
+graduation,t5-small,15,4,5,0,59,38
+graduation,bert-base,29,4,8,0,42,57
+graduation,llm-fewshot,5,0,1,0,77,45

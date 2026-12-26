@@ -1,0 +1,6 @@
+layer,label,n_spans,median_words,q1_words,q3_words,share_single_word
+attitude,affect,190,1.000000,1.000000,2.000000,0.642105
+attitude,appreciation,3128,3.000000,1.000000,6.000000,0.317455
+attitude,judgement,2650,5.000000,2.000000,9.000000,0.168679
+graduation,focus,109,1,1.000000,1.000000,0.844037
+graduation,force,609,1,1.000000,1.000000,0.773399

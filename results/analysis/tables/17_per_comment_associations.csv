@@ -1,0 +1,5 @@
+pair,n_comments,spearman_rho,permutation_p
+n Attitude spans vs n Graduation spans (per comment),1043,0.455128,0.000100
+comment length (chars) vs n Graduation spans,1043,0.447159,0.000100
+comment length (chars) vs n Attitude spans,1043,0.892540,0.000100
+partial: n Attitude vs n Graduation | length (bootstrap 95% CI 0.079 to 0.200),1043,0.138882,

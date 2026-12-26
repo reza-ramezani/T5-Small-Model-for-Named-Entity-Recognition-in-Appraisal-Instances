@@ -1,0 +1,105 @@
+{"id": "uber_103.txt", "spans": []}
+{"id": "refugees_69.txt", "spans": []}
+{"id": "trump_74.txt", "spans": []}
+{"id": "hillary_87.txt", "spans": [{"start": 92, "end": 96, "label": "focus"}, {"start": 107, "end": 110, "label": "force"}]}
+{"id": "watch_86.txt", "spans": [{"start": 33, "end": 37, "label": "force"}]}
+{"id": "budget_2.txt", "spans": [{"start": 0, "end": 35, "label": "force"}, {"start": 345, "end": 359, "label": "focus"}]}
+{"id": "aboriginal_52.txt", "spans": []}
+{"id": "uber_17.txt", "spans": [{"start": 744, "end": 750, "label": "focus"}]}
+{"id": "hillary_19.txt", "spans": []}
+{"id": "trump_106.txt", "spans": []}
+{"id": "aboriginal_11.tsv", "spans": []}
+{"id": "hillary_100.txt", "spans": []}
+{"id": "hillary_55.txt", "spans": []}
+{"id": "property_90.txt", "spans": [{"start": 170, "end": 177, "label": "force"}, {"start": 195, "end": 201, "label": "force"}]}
+{"id": "refugees_21.txt", "spans": []}
+{"id": "watch_51.txt", "spans": []}
+{"id": "belgium_106.txt", "spans": []}
+{"id": "belgium_47.txt", "spans": [{"start": 396, "end": 404, "label": "force"}, {"start": 420, "end": 428, "label": "force"}, {"start": 507, "end": 511, "label": "force"}]}
+{"id": "china_72.txt", "spans": []}
+{"id": "refugees_72.txt", "spans": []}
+{"id": "budget_105.txt", "spans": []}
+{"id": "uber_34.txt", "spans": []}
+{"id": "uber_86.txt", "spans": []}
+{"id": "property_24.txt", "spans": []}
+{"id": "budget_3.txt", "spans": [{"start": 24, "end": 34, "label": "focus"}]}
+{"id": "property_114.txt", "spans": []}
+{"id": "hillary_80.txt", "spans": []}
+{"id": "property_36.txt", "spans": []}
+{"id": "belgium_46.txt", "spans": []}
+{"id": "uber_37.txt", "spans": [{"start": 289, "end": 308, "label": "focus"}, {"start": 438, "end": 458, "label": "focus"}, {"start": 510, "end": 528, "label": "focus"}, {"start": 530, "end": 539, "label": "focus"}, {"start": 543, "end": 561, "label": "focus"}]}
+{"id": "hillary_106.txt", "spans": [{"start": 198, "end": 209, "label": "focus"}]}
+{"id": "budget_70.txt", "spans": []}
+{"id": "property_64.txt", "spans": [{"start": 205, "end": 209, "label": "focus"}]}
+{"id": "budget_54.txt", "spans": []}
+{"id": "hillary_51.txt", "spans": []}
+{"id": "watch_92.txt", "spans": []}
+{"id": "budget_46.txt", "spans": []}
+{"id": "watch_65.txt", "spans": []}
+{"id": "pope_20.txt", "spans": []}
+{"id": "belgium_91.txt", "spans": []}
+{"id": "budget_112.txt", "spans": []}
+{"id": "watch_77.txt", "spans": []}
+{"id": "belgium_89.txt", "spans": []}
+{"id": "pope_9.txt", "spans": [{"start": 148, "end": 164, "label": "force"}]}
+{"id": "hillary_37.txt", "spans": []}
+{"id": "trump_115.txt", "spans": []}
+{"id": "refugees_49.txt", "spans": []}
+{"id": "hillary_33.txt", "spans": [{"start": 12, "end": 16, "label": "force"}]}
+{"id": "belgium_50.txt", "spans": [{"start": 116, "end": 124, "label": "focus"}]}
+{"id": "trump_20.txt", "spans": []}
+{"id": "property_69.txt", "spans": []}
+{"id": "property_13.txt", "spans": []}
+{"id": "hillary_41.txt", "spans": []}
+{"id": "refugees_61.txt", "spans": [{"start": 690, "end": 703, "label": "force"}, {"start": 915, "end": 933, "label": "force"}]}
+{"id": "budget_55.txt", "spans": []}
+{"id": "property_94.txt", "spans": [{"start": 104, "end": 108, "label": "focus"}]}
+{"id": "trump_67.txt", "spans": [{"start": 902, "end": 913, "label": "focus"}, {"start": 969, "end": 975, "label": "focus"}]}
+{"id": "property_52.txt", "spans": [{"start": 5, "end": 11, "label": "focus"}, {"start": 222, "end": 228, "label": "focus"}]}
+{"id": "trump_87.txt", "spans": []}
+{"id": "china_52.txt", "spans": []}
+{"id": "belgium_34.txt", "spans": []}
+{"id": "refugees_25.txt", "spans": []}
+{"id": "chaos_4.txt", "spans": []}
+{"id": "property_99.txt", "spans": []}
+{"id": "hillary_24.txt", "spans": []}
+{"id": "uber_36.txt", "spans": []}
+{"id": "china_7.txt", "spans": []}
+{"id": "refugees_42.txt", "spans": []}
+{"id": "hillary_23.txt", "spans": []}
+{"id": "watch_53.txt", "spans": [{"start": 156, "end": 185, "label": "force"}, {"start": 295, "end": 308, "label": "force"}, {"start": 313, "end": 326, "label": "force"}]}
+{"id": "property_23.txt", "spans": []}
+{"id": "property_112.txt", "spans": [{"start": 365, "end": 374, "label": "focus"}]}
+{"id": "trump_27.txt", "spans": []}
+{"id": "uber_45.txt", "spans": []}
+{"id": "hillary_77.txt", "spans": [{"start": 376, "end": 399, "label": "focus"}, {"start": 479, "end": 509, "label": "focus"}]}
+{"id": "budget_28.txt", "spans": [{"start": 328, "end": 331, "label": "force"}, {"start": 367, "end": 375, "label": "force"}, {"start": 603, "end": 612, "label": "force"}]}
+{"id": "uber_114.txt", "spans": [{"start": 34, "end": 41, "label": "force"}]}
+{"id": "china_62.txt", "spans": [{"start": 394, "end": 408, "label": "force"}]}
+{"id": "budget_49.txt", "spans": [{"start": 155, "end": 168, "label": "force"}]}
+{"id": "uber_26.txt", "spans": [{"start": 112, "end": 137, "label": "focus"}]}
+{"id": "trump_62.txt", "spans": []}
+{"id": "belgium_54.txt", "spans": []}
+{"id": "uber_96.txt", "spans": []}
+{"id": "hillary_30.txt", "spans": []}
+{"id": "trump_17.txt", "spans": []}
+{"id": "uber_49.txt", "spans": []}
+{"id": "pope_22.txt", "spans": []}
+{"id": "belgium_82.txt", "spans": []}
+{"id": "budget_83.txt", "spans": [{"start": 405, "end": 433, "label": "focus"}]}
+{"id": "property_115.txt", "spans": [{"start": 180, "end": 189, "label": "force"}, {"start": 207, "end": 211, "label": "force"}]}
+{"id": "aboriginal_37.tsv", "spans": []}
+{"id": "budget_45.txt", "spans": []}
+{"id": "uber_126.txt", "spans": []}
+{"id": "aboriginal_71.txt", "spans": [{"start": 23, "end": 30, "label": "focus"}]}
+{"id": "property_48.txt", "spans": []}
+{"id": "hillary_22.txt", "spans": []}
+{"id": "belgium_57.txt", "spans": []}
+{"id": "budget_52.txt", "spans": []}
+{"id": "daycare_16.txt", "spans": []}
+{"id": "hillary_43.txt", "spans": []}
+{"id": "budget_84.txt", "spans": [{"start": 265, "end": 273, "label": "force"}, {"start": 377, "end": 385, "label": "force"}, {"start": 525, "end": 534, "label": "force"}, {"start": 674, "end": 684, "label": "force"}]}
+{"id": "hillary_53.txt", "spans": []}
+{"id": "daycare_13.txt", "spans": [{"start": 75, "end": 84, "label": "force"}]}
+{"id": "property_40.txt", "spans": []}
+{"id": "pope_16.txt", "spans": []}

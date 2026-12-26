@@ -1,0 +1,87 @@
+{
+  "conversion_report": {
+    "source": "Appraisal.zip",
+    "tsv_files_found": 2194,
+    "tsv_files_used": 1043,
+    "selection_note": "",
+    "skipped_inconsistent_offsets": 0,
+    "skipped_empty": 0,
+    "skipped_duplicate_text": 0,
+    "parse_warnings": 0,
+    "spans_before_flattening": 7406,
+    "spans_dropped": {
+      "force_dropped_overlapping_appreciation": 386,
+      "judgement_dropped_overlapping_appreciation": 53,
+      "appreciation_dropped_overlapping_appreciation": 170,
+      "appreciation_dropped_overlapping_judgement": 286,
+      "judgement_dropped_overlapping_judgement": 120,
+      "force_dropped_overlapping_judgement": 245,
+      "focus_dropped_overlapping_judgement": 51,
+      "affect_dropped_overlapping_appreciation": 17,
+      "focus_dropped_overlapping_appreciation": 63,
+      "affect_dropped_overlapping_judgement": 19,
+      "focus_dropped_overlapping_affect": 4,
+      "force_dropped_overlapping_affect": 23,
+      "appreciation_dropped_overlapping_affect": 1
+    },
+    "documents_written": 1043,
+    "documents_without_spans": 3,
+    "spans_written": 5968,
+    "label_counts": {
+      "affect": 190,
+      "appreciation": 3128,
+      "judgement": 2650
+    },
+    "overlap_priority": [
+      "attitude",
+      "graduation"
+    ]
+  },
+  "labels": [
+    "affect",
+    "appreciation",
+    "judgement"
+  ],
+  "n_documents": 1043,
+  "split_counts": {
+    "train": {
+      "documents": 834,
+      "affect": 156,
+      "appreciation": 2512,
+      "judgement": 2108
+    },
+    "validation": {
+      "documents": 104,
+      "affect": 13,
+      "appreciation": 297,
+      "judgement": 261
+    },
+    "test": {
+      "documents": 105,
+      "affect": 21,
+      "appreciation": 319,
+      "judgement": 281
+    }
+  },
+  "t5_representation_ceiling_exact_micro": {
+    "precision": 0.9994973190348525,
+    "recall": 0.9994973190348525,
+    "f1": 0.9994973190348525,
+    "tp": 5965,
+    "fp": 3,
+    "fn": 3
+  },
+  "bert_representation_ceiling_exact_micro": {
+    "precision": 0.998589562764457,
+    "recall": 0.9490616621983914,
+    "f1": 0.9731958762886598,
+    "tp": 5664,
+    "fp": 8,
+    "fn": 304
+  },
+  "t5_max_source_tokens": 1060,
+  "t5_max_target_tokens": 534,
+  "t5_sources_truncated": 54,
+  "t5_targets_truncated": 22,
+  "bert_documents_truncated": 43
+}

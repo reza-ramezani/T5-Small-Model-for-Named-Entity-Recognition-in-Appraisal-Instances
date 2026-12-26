@@ -1,0 +1,4 @@
+system,f1_base,p_base,r_base,f1_filter_pred_attitude,p_filter_pred_attitude,r_filter_pred_attitude,f1_filter_gold_attitude_oracle,p_oracle,r_oracle
+t5-small,0.206897,0.241935,0.180723,0.201439,0.250000,0.168675,0.227273,0.306122,0.180723
+bert-base,0.320442,0.295918,0.349398,0.327273,0.329268,0.325301,0.351515,0.353659,0.349398
+llm-fewshot,0.074627,0.098039,0.060241,0.067227,0.111111,0.048193,0.078740,0.113636,0.060241

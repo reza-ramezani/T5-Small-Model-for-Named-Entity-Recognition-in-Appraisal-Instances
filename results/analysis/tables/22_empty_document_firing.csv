@@ -1,0 +1,7 @@
+layer,system,n_test_docs,n_docs_without_gold,n_of_those_with_predictions,rate
+attitude,t5-small,105,1,1,1.000000
+attitude,bert-base,105,1,0,0.000000
+attitude,llm-fewshot,105,1,1,1.000000
+graduation,t5-small,105,63,16,0.253968
+graduation,bert-base,105,63,15,0.238095
+graduation,llm-fewshot,105,63,15,0.238095

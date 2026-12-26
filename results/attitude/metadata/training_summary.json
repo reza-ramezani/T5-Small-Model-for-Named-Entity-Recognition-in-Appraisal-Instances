@@ -1,0 +1,32 @@
+{
+  "t5-small": {
+    "best_metric": 0.6322275400161743,
+    "best_model_checkpoint": "outputs/t5-small/checkpoints/checkpoint-318",
+    "best_global_step": 318,
+    "global_step": 477,
+    "epoch": 9.0,
+    "num_train_epochs": 15,
+    "max_steps": 795,
+    "train_batch_size": 16,
+    "total_flos": 459873466318848.0,
+    "checkpoints_found": [
+      "checkpoint-318",
+      "checkpoint-477"
+    ]
+  },
+  "bert-base": {
+    "best_metric": 0.8590628504753113,
+    "best_model_checkpoint": "outputs/bert-base/checkpoints/checkpoint-106",
+    "best_global_step": 106,
+    "global_step": 265,
+    "epoch": 5.0,
+    "num_train_epochs": 15,
+    "max_steps": 795,
+    "train_batch_size": 16,
+    "total_flos": 480315771140568.0,
+    "checkpoints_found": [
+      "checkpoint-106",
+      "checkpoint-265"
+    ]
+  }
+}

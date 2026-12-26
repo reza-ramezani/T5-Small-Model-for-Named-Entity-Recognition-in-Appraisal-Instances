@@ -1,0 +1,13 @@
+2026-12-23 22:29:57,562 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+2026-12-23 22:30:32,369 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-23 22:30:32,371 INFO datasets: JAX version 0.11.1 available.
+2026-12-23 22:30:38,374 WARNING appraisal_ner.models.t5: truncated 47 source and 16 target sequences; consider raising max lengths
+2026-12-23 22:30:38,429 WARNING appraisal_ner.models.t5: truncated 5 source and 4 target sequences; consider raising max lengths
+2026-12-23 22:35:01,683 INFO appraisal_ner.models.t5: saved fine-tuned model to outputs/t5-small/final
+2026-12-23 22:35:29,126 INFO appraisal_ner.models.t5: generated spans for 105 documents (23 unalignable strings, 0 unknown labels dropped)
+2026-12-23 22:35:44,828 WARNING appraisal_ner.models.bert: 38 documents reached max_source_length and were truncated
+2026-12-23 22:35:44,894 WARNING appraisal_ner.models.bert: 4 documents reached max_source_length and were truncated
+2026-12-23 22:40:02,958 INFO appraisal_ner.models.bert: saved fine-tuned model to outputs/bert-base/final
+2026-12-23 22:42:58,525 INFO accelerate.utils.modeling: We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+2026-12-23 22:50:42,748 INFO appraisal_ner.models.llm: LLM few-shot: 105 documents, 4 unparseable answers, 32 unalignable spans
+2026-12-23 22:51:26,072 INFO appraisal_ner.models.t5: generated spans for 9 documents (0 unalignable strings, 0 unknown labels dropped)

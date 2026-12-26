@@ -1,0 +1,16 @@
+system,match,label,precision,recall,f1,tp,fp,fn
+T5-small (fine-tuned),exact,focus,0.0,0.0,0.0,0,0,16
+T5-small (fine-tuned),exact,force,0.24193548387096775,0.22388059701492538,0.23255813953488375,15,47,52
+T5-small (fine-tuned),partial,focus,0.0,0.0,0.0,0,0,16
+T5-small (fine-tuned),partial,force,0.3064516129032258,0.2835820895522388,0.2945736434108527,19,43,48
+T5-small (fine-tuned),boundary_only,span,0.3225806451612903,0.24096385542168675,0.27586206896551724,20,42,63
+BERT-base (fine-tuned),exact,focus,0.0,0.0,0.0,0,0,16
+BERT-base (fine-tuned),exact,force,0.29591836734693877,0.43283582089552236,0.3515151515151515,29,69,38
+BERT-base (fine-tuned),partial,focus,0.0,0.0,0.0,0,0,16
+BERT-base (fine-tuned),partial,force,0.336734693877551,0.4925373134328358,0.4,33,65,34
+BERT-base (fine-tuned),boundary_only,span,0.35714285714285715,0.42168674698795183,0.3867403314917128,35,63,48
+LLM few-shot (k=8),exact,focus,0.0,0.0,0.0,0,23,16
+LLM few-shot (k=8),exact,force,0.17857142857142858,0.07462686567164178,0.10526315789473682,5,23,62
+LLM few-shot (k=8),partial,focus,0.0,0.0,0.0,0,23,16
+LLM few-shot (k=8),partial,force,0.17857142857142858,0.07462686567164178,0.10526315789473682,5,23,62
+LLM few-shot (k=8),boundary_only,span,0.11764705882352941,0.07228915662650602,0.08955223880597016,6,45,77

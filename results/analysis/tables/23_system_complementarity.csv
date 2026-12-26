@@ -1,0 +1,3 @@
+layer,n_gold_spans,found_by_0,found_by_1,found_by_2,found_by_3,union_coverage
+attitude,621,384,176,58,3,0.381643
+graduation,83,46,25,12,0,0.445783

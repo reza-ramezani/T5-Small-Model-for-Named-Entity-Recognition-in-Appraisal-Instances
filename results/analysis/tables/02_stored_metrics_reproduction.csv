@@ -1,0 +1,7 @@
+layer,system,n_numbers_compared,max_abs_diff_scores,max_abs_diff_ci,result
+attitude,t5-small,73,0.00e+00,0.00e+00,PASS
+attitude,bert-base,73,0.00e+00,0.00e+00,PASS
+attitude,llm-fewshot,73,0.00e+00,0.00e+00,PASS
+graduation,t5-small,61,0.00e+00,0.00e+00,PASS
+graduation,bert-base,61,0.00e+00,0.00e+00,PASS
+graduation,llm-fewshot,61,0.00e+00,0.00e+00,PASS

@@ -1,0 +1,172 @@
+{
+  "run_name": "appraisal_ner_run_20261224_214308",
+  "saved_at": "2026-12-24T21:43:31.212501+00:00",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "gpu": {
+    "name": "Tesla T4",
+    "memory_gb": 15.6,
+    "compute_capability": "7.5",
+    "cuda": "13.0"
+  },
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "accelerate": "1.16.0",
+    "datasets": "5.0.1",
+    "tokenizers": "0.22.2",
+    "sentencepiece": "0.2.3",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "PyYAML": "6.0.5"
+  },
+  "repository": {
+    "url": "https://github.com/reza-ramezani/T5-Small-Model-for-Named-Entity-Recognition-in-Appraisal-Instances",
+    "commit": "775aecc7f79b8b0ebcee50653bc7ab68e06b0d40",
+    "uncommitted_changes": "?? Appraisal.zip\n?? configs/colab_bert.yaml\n?? configs/colab_llm.yaml\n?? configs/colab_t5.yaml\n?? run_logs/\n?? saved_runs/"
+  },
+  "notebook_settings": {
+    "SEED": 13,
+    "SPLIT_RATIOS": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "MAX_SOURCE_LEN": 256,
+    "MAX_TARGET_LEN": 256,
+    "T5_MODEL": "t5-small",
+    "BERT_MODEL": "bert-base-uncased",
+    "EPOCHS": {
+      "t5": 15,
+      "bert": 15
+    },
+    "LLM_MODEL": "Qwen/Qwen2.5-3B-Instruct",
+    "LLM_K_SHOTS": 8,
+    "RUN": {
+      "t5": true,
+      "bert": true,
+      "llm": true
+    },
+    "MIXED_PRECISION": "no",
+    "OVERLAP_PRIORITY": null,
+    "DATA_SOURCE": "upload",
+    "TASK_PREFIX": "extract appraisal: "
+  },
+  "input_file": {
+    "name": "Appraisal.zip",
+    "bytes": 13969306,
+    "sha256": "19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171"
+  },
+  "configs_used": {
+    "t5": {
+      "approach": "t5",
+      "seed": 13,
+      "output_dir": "outputs/t5-small",
+      "data": {
+        "train": "data/processed/train.jsonl",
+        "validation": "data/processed/validation.jsonl",
+        "test": "data/processed/test.jsonl",
+        "labels": [
+          "focus",
+          "force"
+        ]
+      },
+      "model": {
+        "name": "t5-small",
+        "task_prefix": "extract appraisal: ",
+        "max_source_length": 256,
+        "max_target_length": 256,
+        "num_beams": 4
+      },
+      "train": {
+        "epochs": 15,
+        "learning_rate": 0.0003,
+        "batch_size": 16,
+        "eval_batch_size": 32,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.06,
+        "mixed_precision": "no",
+        "early_stopping_patience": 3
+      }
+    },
+    "bert": {
+      "approach": "bert",
+      "seed": 13,
+      "output_dir": "outputs/bert-base",
+      "data": {
+        "train": "data/processed/train.jsonl",
+        "validation": "data/processed/validation.jsonl",
+        "test": "data/processed/test.jsonl",
+        "labels": [
+          "focus",
+          "force"
+        ]
+      },
+      "model": {
+        "name": "bert-base-uncased",
+        "max_source_length": 256
+      },
+      "train": {
+        "epochs": 15,
+        "learning_rate": 5e-05,
+        "batch_size": 16,
+        "eval_batch_size": 32,
+        "mixed_precision": "no",
+        "early_stopping_patience": 3
+      }
+    },
+    "llm": {
+      "approach": "llm",
+      "seed": 13,
+      "output_dir": "outputs/llm-fewshot",
+      "data": {
+        "train": "data/processed/train.jsonl",
+        "validation": "data/processed/validation.jsonl",
+        "test": "data/processed/test.jsonl",
+        "labels": [
+          "focus",
+          "force"
+        ]
+      },
+      "llm": {
+        "model_name": "Qwen/Qwen2.5-3B-Instruct",
+        "k_shots": 8,
+        "max_new_tokens": 256
+      }
+    }
+  },
+  "training_summary": {
+    "t5-small": {
+      "best_metric": 0.9347040057182312,
+      "best_model_checkpoint": "outputs/t5-small/checkpoints/checkpoint-159",
+      "best_global_step": 159,
+      "global_step": 318,
+      "epoch": 6.0,
+      "num_train_epochs": 15,
+      "max_steps": 795,
+      "train_batch_size": 16,
+      "total_flos": 305189418172416.0,
+      "checkpoints_found": [
+        "checkpoint-159",
+        "checkpoint-318"
+      ]
+    },
+    "bert-base": {
+      "best_metric": 0.05392223596572876,
+      "best_model_checkpoint": "outputs/bert-base/checkpoints/checkpoint-159",
+      "best_global_step": 159,
+      "global_step": 318,
+      "epoch": 6.0,
+      "num_train_epochs": 15,
+      "max_steps": 795,
+      "train_batch_size": 16,
+      "total_flos": 572086999516500.0,
+      "checkpoints_found": [
+        "checkpoint-159",
+        "checkpoint-318"
+      ]
+    }
+  },
+  "missing_at_save_time": []
+}
