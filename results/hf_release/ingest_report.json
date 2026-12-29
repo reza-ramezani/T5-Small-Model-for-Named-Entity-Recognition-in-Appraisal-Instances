@@ -1,0 +1,44 @@
+{
+  "archives": {
+    "7ba2b9db-attitude_metadata.zip": {
+      "bytes": 1626067,
+      "layer": "attitude",
+      "sha256": "883f0001aed3a5cb38db2d4364b4422df289990095f7ca0ecf9d9c6099987a37"
+    },
+    "e3c9178e-graduation_metadata.zip": {
+      "bytes": 1607841,
+      "layer": "graduation",
+      "sha256": "d7ccb0bb7a72260ca0adb44458cd19454b86b853217f61375edc9b2059c3b8c0"
+    }
+  },
+  "models": {
+    "appraisal-bert-base-attitude": {
+      "files_in_manifest": 36,
+      "not_in_archive": [
+        "model.safetensors"
+      ],
+      "verified_in_archive": 35
+    },
+    "appraisal-bert-base-graduation": {
+      "files_in_manifest": 36,
+      "not_in_archive": [
+        "model.safetensors"
+      ],
+      "verified_in_archive": 35
+    },
+    "appraisal-t5-small-attitude": {
+      "files_in_manifest": 37,
+      "not_in_archive": [
+        "model.safetensors"
+      ],
+      "verified_in_archive": 36
+    },
+    "appraisal-t5-small-graduation": {
+      "files_in_manifest": 37,
+      "not_in_archive": [
+        "model.safetensors"
+      ],
+      "verified_in_archive": 36
+    }
+  }
+}

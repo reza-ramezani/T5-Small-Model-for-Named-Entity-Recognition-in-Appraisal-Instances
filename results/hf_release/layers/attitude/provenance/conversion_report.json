@@ -1,0 +1,33 @@
+{
+  "documents_without_spans": 3,
+  "documents_written": 1043,
+  "label_counts": {
+    "affect": 190,
+    "appreciation": 3128,
+    "judgement": 2650
+  },
+  "layer": "attitude",
+  "overlap_priority": [
+    "attitude",
+    "graduation"
+  ],
+  "parse_warnings": 0,
+  "selection_note": "",
+  "skipped_duplicate_text": 0,
+  "skipped_empty": 0,
+  "skipped_inconsistent_offsets": 0,
+  "source": "/content/appraisal_hf_run/Appraisal.zip",
+  "spans_before_flattening": 6634,
+  "spans_dropped": {
+    "affect_dropped_overlapping_appreciation": 17,
+    "affect_dropped_overlapping_judgement": 19,
+    "appreciation_dropped_overlapping_affect": 1,
+    "appreciation_dropped_overlapping_appreciation": 170,
+    "appreciation_dropped_overlapping_judgement": 286,
+    "judgement_dropped_overlapping_appreciation": 53,
+    "judgement_dropped_overlapping_judgement": 120
+  },
+  "spans_written": 5968,
+  "tsv_files_found": 2194,
+  "tsv_files_used": 1043
+}

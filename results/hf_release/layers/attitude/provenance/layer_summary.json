@@ -1,0 +1,106 @@
+{
+  "checks_passed": 23,
+  "checks_total": 23,
+  "failed_checks": [],
+  "finished": "2026-12-28T20:01:22+00:00",
+  "layer": "attitude",
+  "systems": {
+    "bert-base": {
+      "eval": {
+        "deterministic": true,
+        "error_taxonomy": {
+          "boundary_error": 95,
+          "correct": 128,
+          "label_confusion_within_system": 82,
+          "missed": 316,
+          "spurious": 747
+        },
+        "timing": {
+          "test": {
+            "cli_wall_seconds": 17.65,
+            "documents": 105,
+            "documents_per_second_end_to_end": 5.949
+          },
+          "validation": {
+            "cli_wall_seconds": 16.84,
+            "documents": 104,
+            "documents_per_second_end_to_end": 6.176
+          }
+        }
+      },
+      "replication": {
+        "prediction_agreement_exact_f1": 0.736237434179033,
+        "rerun_exact_f1_inside_published_ci": true
+      },
+      "train": {
+        "best_checkpoint": "checkpoint-106",
+        "best_epoch": 2.0,
+        "best_eval_loss": 0.8563622832298279,
+        "epochs_completed": 5.0,
+        "final_train_loss_logged": 0.3004,
+        "global_step": 265,
+        "gpu": {
+          "available": true,
+          "estimated_gpu_energy_wh": 4.45,
+          "max_temperature_c": 83.0,
+          "mean_power_w": 46.7,
+          "mean_utilization_pct": 45.7,
+          "peak_memory_mib": 4537.0,
+          "samples": 169
+        },
+        "max_epochs": 15,
+        "stopped_early": true,
+        "wall_clock_seconds": 342.61
+      }
+    },
+    "t5-small": {
+      "eval": {
+        "deterministic": true,
+        "error_taxonomy": {
+          "boundary_error": 64,
+          "correct": 141,
+          "label_confusion_within_system": 99,
+          "missed": 317,
+          "spurious": 187
+        },
+        "timing": {
+          "test": {
+            "cli_wall_seconds": 39.67,
+            "documents": 105,
+            "documents_per_second_end_to_end": 2.647
+          },
+          "validation": {
+            "cli_wall_seconds": 35.53,
+            "documents": 104,
+            "documents_per_second_end_to_end": 2.927
+          }
+        }
+      },
+      "replication": {
+        "prediction_agreement_exact_f1": 0.7502527805864511,
+        "rerun_exact_f1_inside_published_ci": true
+      },
+      "train": {
+        "best_checkpoint": "checkpoint-318",
+        "best_epoch": 6.0,
+        "best_eval_loss": 0.6361047625541687,
+        "epochs_completed": 9.0,
+        "final_train_loss_logged": 0.3816,
+        "global_step": 477,
+        "gpu": {
+          "available": true,
+          "estimated_gpu_energy_wh": 5.8,
+          "max_temperature_c": 82.0,
+          "mean_power_w": 47.3,
+          "mean_utilization_pct": 48.1,
+          "peak_memory_mib": 9689.0,
+          "samples": 217
+        },
+        "max_epochs": 15,
+        "stopped_early": true,
+        "wall_clock_seconds": 440.12
+      }
+    }
+  },
+  "total_seconds": 1012.2
+}

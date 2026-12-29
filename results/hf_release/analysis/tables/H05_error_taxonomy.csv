@@ -1,0 +1,41 @@
+layer,system,run,error_type,count,share
+attitude,t5-small,published,boundary_error,62,0.075334
+attitude,t5-small,published,correct,138,0.167679
+attitude,t5-small,published,label_confusion_within_system,96,0.116646
+attitude,t5-small,published,missed,325,0.394897
+attitude,t5-small,published,spurious,202,0.245443
+attitude,t5-small,re-run (released),boundary_error,64,0.079208
+attitude,t5-small,re-run (released),correct,141,0.174505
+attitude,t5-small,re-run (released),label_confusion_within_system,99,0.122525
+attitude,t5-small,re-run (released),missed,317,0.392327
+attitude,t5-small,re-run (released),spurious,187,0.231436
+attitude,bert-base,published,boundary_error,101,0.074594
+attitude,bert-base,published,correct,125,0.092319
+attitude,bert-base,published,label_confusion_within_system,78,0.057607
+attitude,bert-base,published,missed,317,0.234121
+attitude,bert-base,published,spurious,733,0.541359
+attitude,bert-base,re-run (released),boundary_error,95,0.069444
+attitude,bert-base,re-run (released),correct,128,0.093567
+attitude,bert-base,re-run (released),label_confusion_within_system,82,0.059942
+attitude,bert-base,re-run (released),missed,316,0.230994
+attitude,bert-base,re-run (released),spurious,747,0.546053
+graduation,t5-small,published,boundary_error,4,0.033058
+graduation,t5-small,published,correct,15,0.123967
+graduation,t5-small,published,label_confusion_within_system,5,0.041322
+graduation,t5-small,published,missed,59,0.487603
+graduation,t5-small,published,spurious,38,0.314050
+graduation,t5-small,re-run (released),boundary_error,6,0.045455
+graduation,t5-small,re-run (released),correct,15,0.113636
+graduation,t5-small,re-run (released),label_confusion_within_system,4,0.030303
+graduation,t5-small,re-run (released),missed,58,0.439394
+graduation,t5-small,re-run (released),spurious,49,0.371212
+graduation,bert-base,published,boundary_error,4,0.028571
+graduation,bert-base,published,correct,29,0.207143
+graduation,bert-base,published,label_confusion_within_system,8,0.057143
+graduation,bert-base,published,missed,42,0.300000
+graduation,bert-base,published,spurious,57,0.407143
+graduation,bert-base,re-run (released),boundary_error,4,0.028571
+graduation,bert-base,re-run (released),correct,29,0.207143
+graduation,bert-base,re-run (released),label_confusion_within_system,8,0.057143
+graduation,bert-base,re-run (released),missed,42,0.300000
+graduation,bert-base,re-run (released),spurious,57,0.407143

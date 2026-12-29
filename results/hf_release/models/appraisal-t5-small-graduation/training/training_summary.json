@@ -1,0 +1,20 @@
+{
+  "best_checkpoint": "checkpoint-159",
+  "best_epoch": 3.0,
+  "best_eval_loss": 0.9586001634597778,
+  "epochs_completed": 6.0,
+  "final_train_loss_logged": 0.482,
+  "global_step": 318,
+  "gpu": {
+    "available": true,
+    "estimated_gpu_energy_wh": 1.58,
+    "max_temperature_c": 81.0,
+    "mean_power_w": 50.9,
+    "mean_utilization_pct": 59.1,
+    "peak_memory_mib": 3571.0,
+    "samples": 55
+  },
+  "max_epochs": 15,
+  "stopped_early": true,
+  "wall_clock_seconds": 112.07
+}

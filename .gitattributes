@@ -1,0 +1,6 @@
+# Line endings are part of the data: results/MANIFEST.csv hashes the files byte for byte.
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.safetensors binary
+*.bin binary

@@ -1,0 +1,117 @@
+[
+  {
+    "detail": "the training code changed since the published runs",
+    "name": "src/ and configs/ identical to the commit of the published runs (775aecc7)",
+    "ok": true
+  },
+  {
+    "detail": "version differs (informational)",
+    "name": "transformers 4.57.6 equals the published run (4.57.6)",
+    "ok": true
+  },
+  {
+    "detail": "version differs (informational)",
+    "name": "accelerate 1.16.0 equals the published run (1.16.0)",
+    "ok": true
+  },
+  {
+    "detail": "version differs (informational)",
+    "name": "tokenizers 0.22.2 equals the published run (0.22.2)",
+    "ok": true
+  },
+  {
+    "detail": "13969306",
+    "name": "Appraisal.zip has the expected size",
+    "ok": true
+  },
+  {
+    "detail": "19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171",
+    "name": "Appraisal.zip has the expected SHA-256",
+    "ok": true
+  },
+  {
+    "detail": "new=1043 published=1043",
+    "name": "conversion report: documents_written equals published",
+    "ok": true
+  },
+  {
+    "detail": "new=5968 published=5968",
+    "name": "conversion report: spans_written equals published",
+    "ok": true
+  },
+  {
+    "detail": "new={'affect': 190, 'appreciation': 3128, 'judgement': 2650} published={'affect': 190, 'appreciation': 3128, 'judgement': 2650}",
+    "name": "conversion report: label_counts equals published",
+    "ok": true
+  },
+  {
+    "detail": "834 vs 834",
+    "name": "split 'train': ids and order equal published split (834 documents)",
+    "ok": true
+  },
+  {
+    "detail": "104 vs 104",
+    "name": "split 'validation': ids and order equal published split (104 documents)",
+    "ok": true
+  },
+  {
+    "detail": "105 vs 105",
+    "name": "split 'test': ids and order equal published split (105 documents)",
+    "ok": true
+  },
+  {
+    "detail": "sha256 582394083c7b vs 582394083c7b",
+    "name": "split 'train': file is byte-identical to the published file",
+    "ok": true
+  },
+  {
+    "detail": "sha256 0407c02cb9a5 vs 0407c02cb9a5",
+    "name": "split 'validation': file is byte-identical to the published file",
+    "ok": true
+  },
+  {
+    "detail": "sha256 d9887630e8df vs d9887630e8df",
+    "name": "split 'test': file is byte-identical to the published file",
+    "ok": true
+  },
+  {
+    "detail": "unexpected differences: []",
+    "name": "t5-small: config equals the published config except for paths",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "name": "t5-small: two independent test predictions are byte-identical",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "name": "t5-small: test ids equal the published prediction ids",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "name": "t5-small: packaged folder reproduces the test predictions byte-for-byte",
+    "ok": true
+  },
+  {
+    "detail": "unexpected differences: []",
+    "name": "bert-base: config equals the published config except for paths",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "name": "bert-base: two independent test predictions are byte-identical",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "name": "bert-base: test ids equal the published prediction ids",
+    "ok": true
+  },
+  {
+    "detail": "",
+    "name": "bert-base: packaged folder reproduces the test predictions byte-for-byte",
+    "ok": true
+  }
+]

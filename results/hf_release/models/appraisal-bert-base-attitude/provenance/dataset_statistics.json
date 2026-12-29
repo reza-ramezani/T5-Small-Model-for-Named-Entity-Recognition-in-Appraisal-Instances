@@ -1,0 +1,50 @@
+{
+  "test": {
+    "doc_chars_max": 1776,
+    "doc_chars_median": 311,
+    "docs_over_1000_chars": 4,
+    "documents": 105,
+    "documents_with_spans": 104,
+    "label_counts": {
+      "affect": 21,
+      "appreciation": 319,
+      "judgement": 281
+    },
+    "sha256": "d9887630e8df96e587f7f78e2fc7b413458ecfeca3d8bcd25db3f2f1ed76ea38",
+    "span_words_mean": 5.618,
+    "span_words_median": 4,
+    "spans": 621
+  },
+  "train": {
+    "doc_chars_max": 4560,
+    "doc_chars_median": 238.0,
+    "docs_over_1000_chars": 54,
+    "documents": 834,
+    "documents_with_spans": 832,
+    "label_counts": {
+      "affect": 156,
+      "appreciation": 2512,
+      "judgement": 2108
+    },
+    "sha256": "582394083c7b123e4eb36da3a58e6a8c7c68995b9fcc78b140a3f337224d0813",
+    "span_words_mean": 5.22,
+    "span_words_median": 3.0,
+    "spans": 4776
+  },
+  "validation": {
+    "doc_chars_max": 2708,
+    "doc_chars_median": 227.5,
+    "docs_over_1000_chars": 6,
+    "documents": 104,
+    "documents_with_spans": 104,
+    "label_counts": {
+      "affect": 13,
+      "appreciation": 297,
+      "judgement": 261
+    },
+    "sha256": "0407c02cb9a50211161af1525ef362c37b6a90cfd04e4cf7578266ef8666a2d2",
+    "span_words_mean": 5.037,
+    "span_words_median": 3,
+    "spans": 571
+  }
+}

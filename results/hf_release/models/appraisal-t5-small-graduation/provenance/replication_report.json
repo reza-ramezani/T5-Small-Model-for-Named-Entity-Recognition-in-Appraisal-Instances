@@ -1,0 +1,93 @@
+{
+  "documents": 105,
+  "documents_with_identical_predictions": 84,
+  "layer": "graduation",
+  "note": "Agreement treats the published predictions as gold and the re-run as the prediction.",
+  "prediction_agreement_exact_f1": 0.7352941176470588,
+  "published_exact_f1_ci95": [
+    0.12987012987012989,
+    0.2967741935483871
+  ],
+  "rerun_exact_f1_inside_published_ci": true,
+  "score_comparison": [
+    {
+      "delta": -0.039232781168265035,
+      "metric": "micro_precision",
+      "published": 0.24193548387096775,
+      "rerun": 0.20270270270270271,
+      "view": "exact"
+    },
+    {
+      "delta": 0.0,
+      "metric": "micro_recall",
+      "published": 0.18072289156626506,
+      "rerun": 0.18072289156626506,
+      "view": "exact"
+    },
+    {
+      "delta": -0.015813749176367242,
+      "metric": "micro_f1",
+      "published": 0.20689655172413793,
+      "rerun": 0.19108280254777069,
+      "view": "exact"
+    },
+    {
+      "delta": -0.02266782911944204,
+      "metric": "micro_precision",
+      "published": 0.3064516129032258,
+      "rerun": 0.28378378378378377,
+      "view": "partial"
+    },
+    {
+      "delta": 0.02409638554216867,
+      "metric": "micro_recall",
+      "published": 0.2289156626506024,
+      "rerun": 0.25301204819277107,
+      "view": "partial"
+    },
+    {
+      "delta": 0.005446958049637629,
+      "metric": "micro_f1",
+      "published": 0.26206896551724135,
+      "rerun": 0.267515923566879,
+      "view": "partial"
+    },
+    {
+      "delta": -0.06582388840453357,
+      "metric": "micro_precision",
+      "published": 0.3225806451612903,
+      "rerun": 0.25675675675675674,
+      "view": "boundary_only"
+    },
+    {
+      "delta": -0.012048192771084348,
+      "metric": "micro_recall",
+      "published": 0.24096385542168675,
+      "rerun": 0.2289156626506024,
+      "view": "boundary_only"
+    },
+    {
+      "delta": -0.03382385240500771,
+      "metric": "micro_f1",
+      "published": 0.27586206896551724,
+      "rerun": 0.24203821656050953,
+      "view": "boundary_only"
+    },
+    {
+      "delta": 0.0,
+      "metric": "f1[focus]",
+      "published": 0.0,
+      "rerun": 0.0,
+      "view": "exact"
+    },
+    {
+      "delta": -0.019792182088075233,
+      "metric": "f1[force]",
+      "published": 0.23255813953488375,
+      "rerun": 0.2127659574468085,
+      "view": "exact"
+    }
+  ],
+  "system": "t5-small",
+  "test_ids_match": true
+}

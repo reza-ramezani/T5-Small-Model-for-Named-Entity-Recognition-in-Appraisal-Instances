@@ -1,0 +1,12 @@
+{
+  "test": {
+    "cli_wall_seconds": 39.67,
+    "documents": 105,
+    "documents_per_second_end_to_end": 2.647
+  },
+  "validation": {
+    "cli_wall_seconds": 35.53,
+    "documents": 104,
+    "documents_per_second_end_to_end": 2.927
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "archive_bytes": 13969306,
+  "archive_sha256": "19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171",
+  "layer": "attitude",
+  "processed_sha256": {
+    "test": "d9887630e8df96e587f7f78e2fc7b413458ecfeca3d8bcd25db3f2f1ed76ea38",
+    "train": "582394083c7b123e4eb36da3a58e6a8c7c68995b9fcc78b140a3f337224d0813",
+    "validation": "0407c02cb9a50211161af1525ef362c37b6a90cfd04e4cf7578266ef8666a2d2"
+  },
+  "split_ratios": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "split_seed": 13
+}

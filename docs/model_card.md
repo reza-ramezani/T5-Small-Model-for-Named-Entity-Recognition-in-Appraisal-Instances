@@ -1,7 +1,8 @@
 # Model card: appraisal-ner systems (T5-small, BERT-base, few-shot LLM)
 
-The repository evaluates three systems under one span-level protocol. No model weights are
-distributed (checkpoints were saved on the authors' Google Drive only).
+The repository evaluates three systems under one span-level protocol. The four fine-tuned models (T5-small and
+BERT-base, per Appraisal layer) are released on the Hugging Face Hub as a faithful re-run of the published runs (the original
+checkpoints were lost); see [`huggingface.md`](huggingface.md) and the Hub model cards. The few-shot LLM has no weights of its own.
 
 | System | Base model | Training |
 |---|---|---|

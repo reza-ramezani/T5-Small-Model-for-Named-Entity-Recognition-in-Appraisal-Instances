@@ -1,0 +1,21 @@
+{
+  "differences": {
+    "data.test": {
+      "as_run": "/content/appraisal_hf_run/attitude/data/processed/test.jsonl",
+      "published": "data/processed/test.jsonl"
+    },
+    "data.train": {
+      "as_run": "/content/appraisal_hf_run/attitude/data/processed/train.jsonl",
+      "published": "data/processed/train.jsonl"
+    },
+    "data.validation": {
+      "as_run": "/content/appraisal_hf_run/attitude/data/processed/validation.jsonl",
+      "published": "data/processed/validation.jsonl"
+    },
+    "output_dir": {
+      "as_run": "/content/appraisal_hf_run/attitude/outputs/t5-small",
+      "published": "outputs/t5-small"
+    }
+  },
+  "published_config": "results/attitude/configs/colab_t5.yaml"
+}

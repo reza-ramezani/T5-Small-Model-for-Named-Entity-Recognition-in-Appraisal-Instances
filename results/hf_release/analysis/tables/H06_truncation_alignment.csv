@@ -1,0 +1,11 @@
+layer,system,run,train_truncated_sources,train_truncated_targets,validation_truncated_sources,validation_truncated_targets,t5_unalignable_strings_test
+attitude,t5-small,published,47,16,5,4,23
+attitude,t5-small,re-run 1,47,16,5,4,16
+attitude,t5-small,re-run 2,47,16,5,4,21
+attitude,bert-base,published,38,,4,,
+attitude,bert-base,re-run 1,38,,4,,
+attitude,bert-base,re-run 2,38,,4,,
+graduation,t5-small,published,47,0,5,0,172
+graduation,t5-small,re-run 1,47,0,5,0,265
+graduation,bert-base,published,38,,4,,
+graduation,bert-base,re-run 1,38,,4,,

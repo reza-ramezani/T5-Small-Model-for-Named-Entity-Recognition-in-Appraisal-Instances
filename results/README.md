@@ -2,7 +2,9 @@
 
 Stored outputs of the two SOCC runs (one per Appraisal layer) and the aggregated analysis.
 Original run files are preserved byte for byte, with the exceptions listed under *Modifications*.
-`MANIFEST.csv` lists the size and SHA-256 of every file in this folder.
+`MANIFEST.csv` lists the size and SHA-256 of every file in this folder (regenerate with
+`python scripts/hf_release.py manifest`; a test fails if it is out of date. `.gitattributes` pins LF line endings so that hashes are
+stable across platforms).
 
 ```
 results/
@@ -23,6 +25,7 @@ results/
       predictions_test.jsonl   predicted spans per test document (ids and spans only)
       eval/                    metrics.json, report.md, confusion.csv, error_analysis.md
       train/                   train_log.csv/json, trainer_state.json (t5-small and bert-base)
+  hf_release/                  Hub release metadata and its analysis (see hf_release/README.md)
   analysis/                    produced by scripts/cross_layer_analysis.py
     summary.json               seeds, resamples, reproduction status, figure list
     tables/01_...32_*.csv      see below

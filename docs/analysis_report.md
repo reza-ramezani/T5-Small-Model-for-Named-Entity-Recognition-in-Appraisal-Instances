@@ -396,6 +396,16 @@ The script first re-verifies the stored metrics and exits with an error if anyth
 Tables and figures are deterministic (a repeated run is byte-identical). Retraining the models
 (see the README, Level 3; GPU) will not reproduce the stored predictions exactly.
 
+## Addendum: replication of the stored runs (Hugging Face release)
+
+After this report was written the four fine-tuned models were re-trained with the same code, configuration, seed and split in order to
+publish their weights (the original checkpoints were lost). The re-runs reproduce the conclusions above: exact micro-F1 changes by at
+most 0.016, always inside the confidence intervals, and BERT on Graduation is reproduced exactly (105 of 105 test predictions
+identical). They also show that identical seeds do not give identical models on a GPU: only 27 to 84 of 105 test comments keep identical
+predictions for the other three models. Tables, figures and the resource profile are in
+[`huggingface.md`](huggingface.md) and `results/hf_release/analysis/`. The numbers in Sections 4 to 7 of this report are those of the
+original runs and are not replaced.
+
 ## References
 
 - Kolhatkar, V., Wu, H., Cavasso, L., Francis, E., Shukla, K., & Taboada, M. (2020). The SFU

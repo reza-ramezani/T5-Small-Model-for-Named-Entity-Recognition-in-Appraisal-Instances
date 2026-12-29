@@ -1,0 +1,5 @@
+layer,system,hub_repo,manifest_files,verified_here,mismatching,not_mirrored,checks_passed,checks_total,package_roundtrip_identical,repeat_prediction_identical,parameters,weights_bytes,weights_sha256
+attitude,t5-small,appraisal-t5-small-attitude,37,32,0,5,18,18,yes,yes,60506624,242041896,992108874947705bb846a30a4a3ca0033804b74a75560cab0a99fcc3a0b30be9
+attitude,bert-base,appraisal-bert-base-attitude,36,31,0,5,22,22,yes,yes,108897031,435611468,0ff485f3bcf8396ceb36e3076a28bdc41c8edba959f678329213bdb143e2983a
+graduation,t5-small,appraisal-t5-small-graduation,37,32,0,5,18,18,yes,yes,60506624,242041896,ec23453f591086cdedd732cd4d1619cb96948f9c207d299963c6b99fe23c1547
+graduation,bert-base,appraisal-bert-base-graduation,36,31,0,5,22,22,yes,yes,108895493,435605316,6de825d28f078de407760351bcd4de291c50721180767161091266c04f930cd8

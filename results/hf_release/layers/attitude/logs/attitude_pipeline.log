@@ -1,0 +1,840 @@
+
+$ /usr/bin/python3 /content/appraisal-ner/scripts/prepare_socc.py --input /content/appraisal_hf_run/Appraisal.zip --layer attitude --output /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl
+{
+  "source": "/content/appraisal_hf_run/Appraisal.zip",
+  "tsv_files_found": 2194,
+  "tsv_files_used": 1043,
+  "selection_note": "",
+  "skipped_inconsistent_offsets": 0,
+  "skipped_empty": 0,
+  "skipped_duplicate_text": 0,
+  "parse_warnings": 0,
+  "spans_before_flattening": 6634,
+  "spans_dropped": {
+    "judgement_dropped_overlapping_appreciation": 53,
+    "appreciation_dropped_overlapping_appreciation": 170,
+    "appreciation_dropped_overlapping_judgement": 286,
+    "judgement_dropped_overlapping_judgement": 120,
+    "affect_dropped_overlapping_appreciation": 17,
+    "affect_dropped_overlapping_judgement": 19,
+    "appreciation_dropped_overlapping_affect": 1
+  },
+  "documents_written": 1043,
+  "documents_without_spans": 3,
+  "spans_written": 5968,
+  "label_counts": {
+    "affect": 190,
+    "appreciation": 3128,
+    "judgement": 2650
+  },
+  "overlap_priority": [
+    "attitude",
+    "graduation"
+  ],
+  "layer": "attitude"
+}
+wrote 1043 documents to /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli validate --data /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl --labels affect appreciation judgement
+1043 documents, 5968 spans, labels: affect, appreciation, judgement
+OK
+
+$ /usr/bin/python3 -m appraisal_ner.cli split --input /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl --out-dir /content/appraisal_hf_run/attitude/data/processed --seed 13 --ratios 0.8 0.1 0.1
+train: 834 documents -> /content/appraisal_hf_run/attitude/data/processed/train.jsonl
+validation: 104 documents -> /content/appraisal_hf_run/attitude/data/processed/validation.jsonl
+test: 105 documents -> /content/appraisal_hf_run/attitude/data/processed/test.jsonl
+
+$ /usr/bin/python3 /content/appraisal-ner/scripts/prepare_socc.py --input /content/appraisal_hf_run/Appraisal.zip --layer attitude --output /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl
+{
+  "source": "/content/appraisal_hf_run/Appraisal.zip",
+  "tsv_files_found": 2194,
+  "tsv_files_used": 1043,
+  "selection_note": "",
+  "skipped_inconsistent_offsets": 0,
+  "skipped_empty": 0,
+  "skipped_duplicate_text": 0,
+  "parse_warnings": 0,
+  "spans_before_flattening": 6634,
+  "spans_dropped": {
+    "judgement_dropped_overlapping_appreciation": 53,
+    "appreciation_dropped_overlapping_appreciation": 170,
+    "appreciation_dropped_overlapping_judgement": 286,
+    "judgement_dropped_overlapping_judgement": 120,
+    "affect_dropped_overlapping_appreciation": 17,
+    "affect_dropped_overlapping_judgement": 19,
+    "appreciation_dropped_overlapping_affect": 1
+  },
+  "documents_written": 1043,
+  "documents_without_spans": 3,
+  "spans_written": 5968,
+  "label_counts": {
+    "affect": 190,
+    "appreciation": 3128,
+    "judgement": 2650
+  },
+  "overlap_priority": [
+    "attitude",
+    "graduation"
+  ],
+  "layer": "attitude"
+}
+wrote 1043 documents to /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli validate --data /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl --labels affect appreciation judgement
+1043 documents, 5968 spans, labels: affect, appreciation, judgement
+OK
+
+$ /usr/bin/python3 -m appraisal_ner.cli split --input /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl --out-dir /content/appraisal_hf_run/attitude/data/processed --seed 13 --ratios 0.8 0.1 0.1
+train: 834 documents -> /content/appraisal_hf_run/attitude/data/processed/train.jsonl
+validation: 104 documents -> /content/appraisal_hf_run/attitude/data/processed/validation.jsonl
+test: 105 documents -> /content/appraisal_hf_run/attitude/data/processed/test.jsonl
+
+$ /usr/bin/python3 /content/appraisal-ner/scripts/prepare_socc.py --input /content/appraisal_hf_run/Appraisal.zip --layer attitude --output /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl
+{
+  "source": "/content/appraisal_hf_run/Appraisal.zip",
+  "tsv_files_found": 2194,
+  "tsv_files_used": 1043,
+  "selection_note": "",
+  "skipped_inconsistent_offsets": 0,
+  "skipped_empty": 0,
+  "skipped_duplicate_text": 0,
+  "parse_warnings": 0,
+  "spans_before_flattening": 6634,
+  "spans_dropped": {
+    "judgement_dropped_overlapping_appreciation": 53,
+    "appreciation_dropped_overlapping_appreciation": 170,
+    "appreciation_dropped_overlapping_judgement": 286,
+    "judgement_dropped_overlapping_judgement": 120,
+    "affect_dropped_overlapping_appreciation": 17,
+    "affect_dropped_overlapping_judgement": 19,
+    "appreciation_dropped_overlapping_affect": 1
+  },
+  "documents_written": 1043,
+  "documents_without_spans": 3,
+  "spans_written": 5968,
+  "label_counts": {
+    "affect": 190,
+    "appreciation": 3128,
+    "judgement": 2650
+  },
+  "overlap_priority": [
+    "attitude",
+    "graduation"
+  ],
+  "layer": "attitude"
+}
+wrote 1043 documents to /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli validate --data /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl --labels affect appreciation judgement
+1043 documents, 5968 spans, labels: affect, appreciation, judgement
+OK
+
+$ /usr/bin/python3 -m appraisal_ner.cli split --input /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl --out-dir /content/appraisal_hf_run/attitude/data/processed --seed 13 --ratios 0.8 0.1 0.1
+train: 834 documents -> /content/appraisal_hf_run/attitude/data/processed/train.jsonl
+validation: 104 documents -> /content/appraisal_hf_run/attitude/data/processed/validation.jsonl
+test: 105 documents -> /content/appraisal_hf_run/attitude/data/processed/test.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli train --config /content/appraisal_hf_run/attitude/provenance/config_as_run_t5-small.yaml
+2026-12-28 19:15:07,456 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798485308.633193    2166 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:15:16,209 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:15:16,211 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:15:23,088 WARNING appraisal_ner.models.t5: truncated 47 source and 16 target sequences; consider raising max lengths
+2026-12-28 19:15:23,146 WARNING appraisal_ner.models.t5: truncated 5 source and 4 target sequences; consider raising max lengths
+{'loss': 3.3136, 'grad_norm': 2.765927791595459, 'learning_rate': 0.00015, 'epoch': 0.47}
+{'loss': 1.3333, 'grad_norm': 2.551805257797241, 'learning_rate': 0.00029959839357429716, 'epoch': 0.94}
+{'eval_loss': 0.8376467823982239, 'eval_runtime': 0.954, 'eval_samples_per_second': 109.012, 'eval_steps_per_second': 4.193, 'epoch': 1.0}
+{'loss': 0.8564, 'grad_norm': 1.2753580808639526, 'learning_rate': 0.0002895582329317269, 'epoch': 1.42}
+{'loss': 0.7941, 'grad_norm': 1.145725965499878, 'learning_rate': 0.0002795180722891566, 'epoch': 1.89}
+{'eval_loss': 0.7041130065917969, 'eval_runtime': 0.97, 'eval_samples_per_second': 107.216, 'eval_steps_per_second': 4.124, 'epoch': 2.0}
+{'loss': 0.6594, 'grad_norm': 1.2748801708221436, 'learning_rate': 0.0002694779116465863, 'epoch': 2.36}
+{'loss': 0.6454, 'grad_norm': 1.5713099241256714, 'learning_rate': 0.00025943775100401603, 'epoch': 2.83}
+{'eval_loss': 0.663207471370697, 'eval_runtime': 0.9947, 'eval_samples_per_second': 104.554, 'eval_steps_per_second': 4.021, 'epoch': 3.0}
+{'loss': 0.5871, 'grad_norm': 9.387353897094727, 'learning_rate': 0.00024939759036144576, 'epoch': 3.3}
+{'loss': 0.5617, 'grad_norm': 1.4100542068481445, 'learning_rate': 0.0002393574297188755, 'epoch': 3.77}
+{'eval_loss': 0.6412780284881592, 'eval_runtime': 1.0198, 'eval_samples_per_second': 101.984, 'eval_steps_per_second': 3.922, 'epoch': 4.0}
+{'loss': 0.5287, 'grad_norm': 1.0430291891098022, 'learning_rate': 0.0002293172690763052, 'epoch': 4.25}
+{'loss': 0.5052, 'grad_norm': 1.1594098806381226, 'learning_rate': 0.00021927710843373493, 'epoch': 4.72}
+{'eval_loss': 0.6507251858711243, 'eval_runtime': 1.0347, 'eval_samples_per_second': 100.514, 'eval_steps_per_second': 3.866, 'epoch': 5.0}
+{'loss': 0.4752, 'grad_norm': 0.9865873456001282, 'learning_rate': 0.00020923694779116466, 'epoch': 5.19}
+{'loss': 0.446, 'grad_norm': 1.0529825687408447, 'learning_rate': 0.00019919678714859436, 'epoch': 5.66}
+{'eval_loss': 0.6353084444999695, 'eval_runtime': 1.0493, 'eval_samples_per_second': 99.111, 'eval_steps_per_second': 3.812, 'epoch': 6.0}
+{'loss': 0.4781, 'grad_norm': 1.422158122062683, 'learning_rate': 0.00018915662650602406, 'epoch': 6.13}
+{'loss': 0.3975, 'grad_norm': 1.2201396226882935, 'learning_rate': 0.0001791164658634538, 'epoch': 6.6}
+{'eval_loss': 0.648222029209137, 'eval_runtime': 1.0522, 'eval_samples_per_second': 98.841, 'eval_steps_per_second': 3.802, 'epoch': 7.0}
+{'loss': 0.399, 'grad_norm': 1.2212425470352173, 'learning_rate': 0.00016907630522088353, 'epoch': 7.08}
+{'loss': 0.3792, 'grad_norm': 1.140371322631836, 'learning_rate': 0.00015903614457831326, 'epoch': 7.55}
+{'eval_loss': 0.6372928619384766, 'eval_runtime': 1.0579, 'eval_samples_per_second': 98.304, 'eval_steps_per_second': 3.781, 'epoch': 8.0}
+{'loss': 0.4127, 'grad_norm': 1.1489167213439941, 'learning_rate': 0.00014899598393574296, 'epoch': 8.02}
+{'loss': 0.3447, 'grad_norm': 1.0551267862319946, 'learning_rate': 0.00013895582329317266, 'epoch': 8.49}
+{'loss': 0.3857, 'grad_norm': 1.1128872632980347, 'learning_rate': 0.0001289156626506024, 'epoch': 8.96}
+{'eval_loss': 0.6484456658363342, 'eval_runtime': 1.0608, 'eval_samples_per_second': 98.039, 'eval_steps_per_second': 3.771, 'epoch': 9.0}
+There were missing keys in the checkpoint model loaded: ['encoder.embed_tokens.weight', 'decoder.embed_tokens.weight', 'lm_head.weight'].
+{'train_runtime': 303.6888, 'train_samples_per_second': 41.193, 'train_steps_per_second': 2.618, 'train_loss': 0.7091642758131527, 'epoch': 9.0}
+2026-12-28 19:20:28,195 INFO appraisal_ner.models.t5: saved fine-tuned model to /content/appraisal_hf_run/attitude/outputs/t5-small/final
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_t5-small.yaml --split test --output /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.jsonl
+2026-12-28 19:20:37,987 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798485638.842258    3909 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:20:44,499 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:20:44,500 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:21:10,905 INFO appraisal_ner.models.t5: generated spans for 105 documents (16 unalignable strings, 0 unknown labels dropped)
+wrote 105 predictions to /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli evaluate --gold /content/appraisal_hf_run/attitude/data/processed/test.jsonl --pred /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/t5-small/eval/test --bootstrap 1000 --seed 13
+### Exact match (boundaries + label)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 21 |
+| appreciation | 0.260 | 0.254 | 0.257 | 319 |
+| judgement | 0.315 | 0.221 | 0.259 | 281 |
+| **micro** | 0.281 | 0.230 | 0.253 | 621 |
+| **macro** | 0.191 | 0.158 | 0.172 | |
+
+### Partial match (IoU >= 0.5, label must match)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 21 |
+| appreciation | 0.378 | 0.370 | 0.374 | 319 |
+| judgement | 0.431 | 0.302 | 0.356 | 281 |
+| **micro** | 0.399 | 0.327 | 0.359 | 621 |
+| **macro** | 0.270 | 0.224 | 0.243 | |
+
+### Boundary-only (labels ignored)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| span | 0.395 | 0.324 | 0.356 | 621 |
+| **micro** | 0.395 | 0.324 | 0.356 | 621 |
+| **macro** | 0.395 | 0.324 | 0.356 | |
+
+Micro-F1 95% bootstrap CI: exact [0.210, 0.298], partial [0.315, 0.406]
+
+artifacts written to /content/appraisal_hf_run/attitude/outputs/t5-small/eval/test/ (metrics.json, report.md, confusion.csv)
+
+$ /usr/bin/python3 -m appraisal_ner.cli analyze --gold /content/appraisal_hf_run/attitude/data/processed/test.jsonl --pred /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/t5-small/eval/test
+boundary_error                    60
+correct                           143
+label_confusion_within_system     98
+missed                            320
+spurious                          208
+report written to /content/appraisal_hf_run/attitude/outputs/t5-small/eval/test/error_analysis.md
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_t5-small.yaml --split validation --output /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_validation.jsonl
+2026-12-28 19:21:19,074 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798485679.891740    4106 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:21:26,541 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:21:26,542 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:21:46,816 INFO appraisal_ner.models.t5: generated spans for 104 documents (13 unalignable strings, 0 unknown labels dropped)
+wrote 104 predictions to /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_validation.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli evaluate --gold /content/appraisal_hf_run/attitude/data/processed/validation.jsonl --pred /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_validation.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/t5-small/eval/validation --bootstrap 1000 --seed 13
+### Exact match (boundaries + label)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 13 |
+| appreciation | 0.270 | 0.256 | 0.263 | 297 |
+| judgement | 0.287 | 0.192 | 0.230 | 261 |
+| **micro** | 0.277 | 0.221 | 0.246 | 571 |
+| **macro** | 0.186 | 0.149 | 0.164 | |
+
+### Partial match (IoU >= 0.5, label must match)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 13 |
+| appreciation | 0.374 | 0.354 | 0.363 | 297 |
+| judgement | 0.443 | 0.295 | 0.354 | 261 |
+| **micro** | 0.400 | 0.319 | 0.355 | 571 |
+| **macro** | 0.272 | 0.216 | 0.239 | |
+
+### Boundary-only (labels ignored)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| span | 0.420 | 0.335 | 0.372 | 571 |
+| **micro** | 0.420 | 0.335 | 0.372 | 571 |
+| **macro** | 0.420 | 0.335 | 0.372 | |
+
+Micro-F1 95% bootstrap CI: exact [0.198, 0.300], partial [0.302, 0.407]
+
+artifacts written to /content/appraisal_hf_run/attitude/outputs/t5-small/eval/validation/ (metrics.json, report.md, confusion.csv)
+
+$ /usr/bin/python3 -m appraisal_ner.cli analyze --gold /content/appraisal_hf_run/attitude/data/processed/validation.jsonl --pred /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_validation.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/t5-small/eval/validation
+boundary_error                    56
+correct                           126
+label_confusion_within_system     93
+missed                            296
+spurious                          180
+report written to /content/appraisal_hf_run/attitude/outputs/t5-small/eval/validation/error_analysis.md
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_t5-small.yaml --split test --output /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.rerun.jsonl
+2026-12-28 19:21:55,094 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798485715.916640    4272 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:22:01,589 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:22:01,590 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:22:25,518 INFO appraisal_ner.models.t5: generated spans for 105 documents (16 unalignable strings, 0 unknown labels dropped)
+wrote 105 predictions to /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.rerun.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/roundtrip_t5-small.yaml --split test --output /content/appraisal_hf_run/attitude/roundtrip/t5-small/predictions_test.jsonl
+2026-12-28 19:22:33,814 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798485754.607542    4454 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:22:39,945 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:22:39,946 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:23:03,431 INFO appraisal_ner.models.t5: generated spans for 105 documents (16 unalignable strings, 0 unknown labels dropped)
+wrote 105 predictions to /content/appraisal_hf_run/attitude/roundtrip/t5-small/predictions_test.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli train --config /content/appraisal_hf_run/attitude/provenance/config_as_run_bert-base.yaml
+2026-12-28 19:23:11,853 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798485792.678905    4638 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:23:18,121 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:23:18,122 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Some weights of BertForTokenClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-28 19:23:24,290 WARNING appraisal_ner.models.bert: 38 documents reached max_source_length and were truncated
+2026-12-28 19:23:24,371 WARNING appraisal_ner.models.bert: 4 documents reached max_source_length and were truncated
+{'loss': 1.5837, 'grad_norm': 2.8314900398254395, 'learning_rate': 2.5e-05, 'epoch': 0.47}
+{'loss': 1.1082, 'grad_norm': 4.586786270141602, 'learning_rate': 4.99330655957162e-05, 'epoch': 0.94}
+{'eval_loss': 1.0396791696548462, 'eval_runtime': 1.3381, 'eval_samples_per_second': 77.723, 'eval_steps_per_second': 2.989, 'epoch': 1.0}
+{'loss': 0.9453, 'grad_norm': 2.1730313301086426, 'learning_rate': 4.8259705488621156e-05, 'epoch': 1.42}
+{'loss': 0.866, 'grad_norm': 3.766312837600708, 'learning_rate': 4.658634538152611e-05, 'epoch': 1.89}
+{'eval_loss': 0.8552033305168152, 'eval_runtime': 1.3044, 'eval_samples_per_second': 79.727, 'eval_steps_per_second': 3.066, 'epoch': 2.0}
+{'loss': 0.7128, 'grad_norm': 3.279062271118164, 'learning_rate': 4.491298527443106e-05, 'epoch': 2.36}
+{'loss': 0.6378, 'grad_norm': 5.065000534057617, 'learning_rate': 4.3239625167336014e-05, 'epoch': 2.83}
+{'eval_loss': 0.8773489594459534, 'eval_runtime': 1.3383, 'eval_samples_per_second': 77.712, 'eval_steps_per_second': 2.989, 'epoch': 3.0}
+{'loss': 0.5453, 'grad_norm': 6.825971603393555, 'learning_rate': 4.156626506024097e-05, 'epoch': 3.3}
+{'loss': 0.4303, 'grad_norm': 3.781277894973755, 'learning_rate': 3.989290495314592e-05, 'epoch': 3.77}
+{'eval_loss': 0.9383078813552856, 'eval_runtime': 1.2629, 'eval_samples_per_second': 82.347, 'eval_steps_per_second': 3.167, 'epoch': 4.0}
+{'loss': 0.3659, 'grad_norm': 3.60657000541687, 'learning_rate': 3.821954484605087e-05, 'epoch': 4.25}
+{'loss': 0.2964, 'grad_norm': 3.0064170360565186, 'learning_rate': 3.654618473895582e-05, 'epoch': 4.72}
+{'eval_loss': 1.094056487083435, 'eval_runtime': 1.3057, 'eval_samples_per_second': 79.651, 'eval_steps_per_second': 3.064, 'epoch': 5.0}
+{'train_runtime': 216.4291, 'train_samples_per_second': 57.802, 'train_steps_per_second': 3.673, 'train_loss': 0.7232215827366091, 'epoch': 5.0}
+2026-12-28 19:27:03,514 INFO appraisal_ner.models.bert: saved fine-tuned model to /content/appraisal_hf_run/attitude/outputs/bert-base/final
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_bert-base.yaml --split test --output /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.jsonl
+2026-12-28 19:27:11,248 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798486032.303230    5884 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:27:19,030 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:27:19,031 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wrote 105 predictions to /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli evaluate --gold /content/appraisal_hf_run/attitude/data/processed/test.jsonl --pred /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/bert-base/eval/test --bootstrap 1000 --seed 13
+### Exact match (boundaries + label)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 21 |
+| appreciation | 0.130 | 0.282 | 0.178 | 319 |
+| judgement | 0.095 | 0.100 | 0.097 | 281 |
+| **micro** | 0.120 | 0.190 | 0.147 | 621 |
+| **macro** | 0.075 | 0.127 | 0.092 | |
+
+### Partial match (IoU >= 0.5, label must match)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 21 |
+| appreciation | 0.222 | 0.480 | 0.303 | 319 |
+| judgement | 0.213 | 0.224 | 0.218 | 281 |
+| **micro** | 0.219 | 0.348 | 0.269 | 621 |
+| **macro** | 0.145 | 0.235 | 0.174 | |
+
+### Boundary-only (labels ignored)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| span | 0.150 | 0.238 | 0.184 | 621 |
+| **micro** | 0.150 | 0.238 | 0.184 | 621 |
+| **macro** | 0.150 | 0.238 | 0.184 | |
+
+Micro-F1 95% bootstrap CI: exact [0.121, 0.172], partial [0.230, 0.307]
+
+artifacts written to /content/appraisal_hf_run/attitude/outputs/bert-base/eval/test/ (metrics.json, report.md, confusion.csv)
+
+$ /usr/bin/python3 -m appraisal_ner.cli analyze --gold /content/appraisal_hf_run/attitude/data/processed/test.jsonl --pred /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/bert-base/eval/test
+boundary_error                    98
+correct                           118
+label_confusion_within_system     76
+missed                            329
+spurious                          694
+report written to /content/appraisal_hf_run/attitude/outputs/bert-base/eval/test/error_analysis.md
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_bert-base.yaml --split validation --output /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_validation.jsonl
+2026-12-28 19:27:29,542 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798486050.361998    5972 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:27:35,790 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:27:35,791 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wrote 104 predictions to /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_validation.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli evaluate --gold /content/appraisal_hf_run/attitude/data/processed/validation.jsonl --pred /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_validation.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/bert-base/eval/validation --bootstrap 1000 --seed 13
+### Exact match (boundaries + label)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 13 |
+| appreciation | 0.118 | 0.263 | 0.163 | 297 |
+| judgement | 0.112 | 0.119 | 0.115 | 261 |
+| **micro** | 0.116 | 0.191 | 0.144 | 571 |
+| **macro** | 0.077 | 0.127 | 0.093 | |
+
+### Partial match (IoU >= 0.5, label must match)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 13 |
+| appreciation | 0.201 | 0.448 | 0.277 | 297 |
+| judgement | 0.192 | 0.203 | 0.197 | 261 |
+| **micro** | 0.198 | 0.326 | 0.246 | 571 |
+| **macro** | 0.131 | 0.217 | 0.158 | |
+
+### Boundary-only (labels ignored)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| span | 0.153 | 0.252 | 0.191 | 571 |
+| **micro** | 0.153 | 0.252 | 0.191 | 571 |
+| **macro** | 0.153 | 0.252 | 0.191 | |
+
+Micro-F1 95% bootstrap CI: exact [0.118, 0.174], partial [0.213, 0.282]
+
+artifacts written to /content/appraisal_hf_run/attitude/outputs/bert-base/eval/validation/ (metrics.json, report.md, confusion.csv)
+
+$ /usr/bin/python3 -m appraisal_ner.cli analyze --gold /content/appraisal_hf_run/attitude/data/processed/validation.jsonl --pred /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_validation.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/bert-base/eval/validation
+boundary_error                    77
+correct                           109
+label_confusion_within_system     62
+missed                            323
+spurious                          691
+report written to /content/appraisal_hf_run/attitude/outputs/bert-base/eval/validation/error_analysis.md
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_bert-base.yaml --split test --output /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.rerun.jsonl
+2026-12-28 19:27:45,950 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798486066.736088    6053 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:27:52,627 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:27:52,629 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wrote 105 predictions to /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.rerun.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/roundtrip_bert-base.yaml --split test --output /content/appraisal_hf_run/attitude/roundtrip/bert-base/predictions_test.jsonl
+2026-12-28 19:28:03,181 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798486084.139642    6132 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:28:10,631 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:28:10,632 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wrote 105 predictions to /content/appraisal_hf_run/attitude/roundtrip/bert-base/predictions_test.jsonl
+
+$ /usr/bin/python3 /content/appraisal-ner/scripts/prepare_socc.py --input /content/appraisal_hf_run/Appraisal.zip --layer attitude --output /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl
+{
+  "source": "/content/appraisal_hf_run/Appraisal.zip",
+  "tsv_files_found": 2194,
+  "tsv_files_used": 1043,
+  "selection_note": "",
+  "skipped_inconsistent_offsets": 0,
+  "skipped_empty": 0,
+  "skipped_duplicate_text": 0,
+  "parse_warnings": 0,
+  "spans_before_flattening": 6634,
+  "spans_dropped": {
+    "judgement_dropped_overlapping_appreciation": 53,
+    "appreciation_dropped_overlapping_appreciation": 170,
+    "appreciation_dropped_overlapping_judgement": 286,
+    "judgement_dropped_overlapping_judgement": 120,
+    "affect_dropped_overlapping_appreciation": 17,
+    "affect_dropped_overlapping_judgement": 19,
+    "appreciation_dropped_overlapping_affect": 1
+  },
+  "documents_written": 1043,
+  "documents_without_spans": 3,
+  "spans_written": 5968,
+  "label_counts": {
+    "affect": 190,
+    "appreciation": 3128,
+    "judgement": 2650
+  },
+  "overlap_priority": [
+    "attitude",
+    "graduation"
+  ],
+  "layer": "attitude"
+}
+wrote 1043 documents to /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli validate --data /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl --labels affect appreciation judgement
+1043 documents, 5968 spans, labels: affect, appreciation, judgement
+OK
+
+$ /usr/bin/python3 -m appraisal_ner.cli split --input /content/appraisal_hf_run/attitude/data/raw/appraisal.jsonl --out-dir /content/appraisal_hf_run/attitude/data/processed --seed 13 --ratios 0.8 0.1 0.1
+train: 834 documents -> /content/appraisal_hf_run/attitude/data/processed/train.jsonl
+validation: 104 documents -> /content/appraisal_hf_run/attitude/data/processed/validation.jsonl
+test: 105 documents -> /content/appraisal_hf_run/attitude/data/processed/test.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli train --config /content/appraisal_hf_run/attitude/provenance/config_as_run_t5-small.yaml
+2026-12-28 19:44:36,916 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798487077.742878   11169 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:44:44,338 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:44:44,339 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:44:46,663 WARNING appraisal_ner.models.t5: truncated 47 source and 16 target sequences; consider raising max lengths
+2026-12-28 19:44:46,725 WARNING appraisal_ner.models.t5: truncated 5 source and 4 target sequences; consider raising max lengths
+{'loss': 3.3156, 'grad_norm': 2.437605857849121, 'learning_rate': 0.00015, 'epoch': 0.47}
+{'loss': 1.321, 'grad_norm': 2.6396706104278564, 'learning_rate': 0.00029959839357429716, 'epoch': 0.94}
+{'eval_loss': 0.8400278091430664, 'eval_runtime': 0.9799, 'eval_samples_per_second': 106.128, 'eval_steps_per_second': 4.082, 'epoch': 1.0}
+{'loss': 0.855, 'grad_norm': 1.190455436706543, 'learning_rate': 0.0002895582329317269, 'epoch': 1.42}
+{'loss': 0.7928, 'grad_norm': 1.1458238363265991, 'learning_rate': 0.0002795180722891566, 'epoch': 1.89}
+{'eval_loss': 0.7057728171348572, 'eval_runtime': 1.0119, 'eval_samples_per_second': 102.774, 'eval_steps_per_second': 3.953, 'epoch': 2.0}
+{'loss': 0.6605, 'grad_norm': 1.4413576126098633, 'learning_rate': 0.0002694779116465863, 'epoch': 2.36}
+{'loss': 0.6478, 'grad_norm': 1.238513469696045, 'learning_rate': 0.00025943775100401603, 'epoch': 2.83}
+{'eval_loss': 0.6604037880897522, 'eval_runtime': 1.0452, 'eval_samples_per_second': 99.504, 'eval_steps_per_second': 3.827, 'epoch': 3.0}
+{'loss': 0.5841, 'grad_norm': 1.12713623046875, 'learning_rate': 0.00024939759036144576, 'epoch': 3.3}
+{'loss': 0.5611, 'grad_norm': 1.704005241394043, 'learning_rate': 0.0002393574297188755, 'epoch': 3.77}
+{'eval_loss': 0.643856942653656, 'eval_runtime': 1.0643, 'eval_samples_per_second': 97.72, 'eval_steps_per_second': 3.758, 'epoch': 4.0}
+{'loss': 0.5288, 'grad_norm': 1.114056944847107, 'learning_rate': 0.0002293172690763052, 'epoch': 4.25}
+{'loss': 0.505, 'grad_norm': 1.2637789249420166, 'learning_rate': 0.00021927710843373493, 'epoch': 4.72}
+{'eval_loss': 0.6506282091140747, 'eval_runtime': 1.0381, 'eval_samples_per_second': 100.181, 'eval_steps_per_second': 3.853, 'epoch': 5.0}
+{'loss': 0.4725, 'grad_norm': 1.1535142660140991, 'learning_rate': 0.00020923694779116466, 'epoch': 5.19}
+{'loss': 0.4443, 'grad_norm': 1.0037251710891724, 'learning_rate': 0.00019919678714859436, 'epoch': 5.66}
+{'eval_loss': 0.6361047625541687, 'eval_runtime': 1.0617, 'eval_samples_per_second': 97.959, 'eval_steps_per_second': 3.768, 'epoch': 6.0}
+{'loss': 0.4816, 'grad_norm': 1.1968015432357788, 'learning_rate': 0.00018915662650602406, 'epoch': 6.13}
+{'loss': 0.3986, 'grad_norm': 1.3642278909683228, 'learning_rate': 0.0001791164658634538, 'epoch': 6.6}
+{'eval_loss': 0.6452707052230835, 'eval_runtime': 1.0946, 'eval_samples_per_second': 95.013, 'eval_steps_per_second': 3.654, 'epoch': 7.0}
+{'loss': 0.4015, 'grad_norm': 0.8409585356712341, 'learning_rate': 0.00016907630522088353, 'epoch': 7.08}
+{'loss': 0.3784, 'grad_norm': 1.1745340824127197, 'learning_rate': 0.00015903614457831326, 'epoch': 7.55}
+{'eval_loss': 0.6370859146118164, 'eval_runtime': 1.0692, 'eval_samples_per_second': 97.271, 'eval_steps_per_second': 3.741, 'epoch': 8.0}
+{'loss': 0.4126, 'grad_norm': 1.2074543237686157, 'learning_rate': 0.00014899598393574296, 'epoch': 8.02}
+{'loss': 0.3441, 'grad_norm': 1.155198335647583, 'learning_rate': 0.00013895582329317266, 'epoch': 8.49}
+{'loss': 0.3816, 'grad_norm': 0.982601523399353, 'learning_rate': 0.0001289156626506024, 'epoch': 8.96}
+{'eval_loss': 0.6518774628639221, 'eval_runtime': 1.0631, 'eval_samples_per_second': 97.824, 'eval_steps_per_second': 3.762, 'epoch': 9.0}
+There were missing keys in the checkpoint model loaded: ['encoder.embed_tokens.weight', 'decoder.embed_tokens.weight', 'lm_head.weight'].
+{'train_runtime': 418.5741, 'train_samples_per_second': 29.887, 'train_steps_per_second': 1.899, 'train_loss': 0.7083271313263435, 'epoch': 9.0}
+2026-12-28 19:51:48,727 INFO appraisal_ner.models.t5: saved fine-tuned model to /content/appraisal_hf_run/attitude/outputs/t5-small/final
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_t5-small.yaml --split test --output /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.jsonl
+2026-12-28 19:51:57,850 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798487518.875307   13510 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:52:05,437 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:52:05,438 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:52:30,077 INFO appraisal_ner.models.t5: generated spans for 105 documents (21 unalignable strings, 0 unknown labels dropped)
+wrote 105 predictions to /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli evaluate --gold /content/appraisal_hf_run/attitude/data/processed/test.jsonl --pred /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/t5-small/eval/test --bootstrap 1000 --seed 13
+### Exact match (boundaries + label)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 21 |
+| appreciation | 0.263 | 0.276 | 0.270 | 319 |
+| judgement | 0.338 | 0.189 | 0.242 | 281 |
+| **micro** | 0.287 | 0.227 | 0.254 | 621 |
+| **macro** | 0.200 | 0.155 | 0.171 | |
+
+### Partial match (IoU >= 0.5, label must match)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 21 |
+| appreciation | 0.389 | 0.408 | 0.398 | 319 |
+| judgement | 0.478 | 0.267 | 0.342 | 281 |
+| **micro** | 0.418 | 0.330 | 0.369 | 621 |
+| **macro** | 0.289 | 0.225 | 0.247 | |
+
+### Boundary-only (labels ignored)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| span | 0.397 | 0.314 | 0.351 | 621 |
+| **micro** | 0.397 | 0.314 | 0.351 | 621 |
+| **macro** | 0.397 | 0.314 | 0.351 | |
+
+Micro-F1 95% bootstrap CI: exact [0.211, 0.297], partial [0.322, 0.416]
+
+artifacts written to /content/appraisal_hf_run/attitude/outputs/t5-small/eval/test/ (metrics.json, report.md, confusion.csv)
+
+$ /usr/bin/python3 -m appraisal_ner.cli analyze --gold /content/appraisal_hf_run/attitude/data/processed/test.jsonl --pred /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/t5-small/eval/test
+boundary_error                    64
+correct                           141
+label_confusion_within_system     99
+missed                            317
+spurious                          187
+report written to /content/appraisal_hf_run/attitude/outputs/t5-small/eval/test/error_analysis.md
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_t5-small.yaml --split validation --output /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_validation.jsonl
+2026-12-28 19:52:37,214 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798487557.984757   13702 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:52:44,178 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:52:44,179 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:53:05,800 INFO appraisal_ner.models.t5: generated spans for 104 documents (25 unalignable strings, 0 unknown labels dropped)
+wrote 104 predictions to /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_validation.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli evaluate --gold /content/appraisal_hf_run/attitude/data/processed/validation.jsonl --pred /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_validation.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/t5-small/eval/validation --bootstrap 1000 --seed 13
+### Exact match (boundaries + label)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 13 |
+| appreciation | 0.250 | 0.246 | 0.248 | 297 |
+| judgement | 0.281 | 0.180 | 0.220 | 261 |
+| **micro** | 0.261 | 0.210 | 0.233 | 571 |
+| **macro** | 0.177 | 0.142 | 0.156 | |
+
+### Partial match (IoU >= 0.5, label must match)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 13 |
+| appreciation | 0.356 | 0.350 | 0.353 | 297 |
+| judgement | 0.401 | 0.257 | 0.313 | 261 |
+| **micro** | 0.373 | 0.299 | 0.332 | 571 |
+| **macro** | 0.252 | 0.202 | 0.222 | |
+
+### Boundary-only (labels ignored)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| span | 0.434 | 0.349 | 0.386 | 571 |
+| **micro** | 0.434 | 0.349 | 0.386 | 571 |
+| **macro** | 0.434 | 0.349 | 0.386 | |
+
+Micro-F1 95% bootstrap CI: exact [0.191, 0.284], partial [0.282, 0.387]
+
+artifacts written to /content/appraisal_hf_run/attitude/outputs/t5-small/eval/validation/ (metrics.json, report.md, confusion.csv)
+
+$ /usr/bin/python3 -m appraisal_ner.cli analyze --gold /content/appraisal_hf_run/attitude/data/processed/validation.jsonl --pred /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_validation.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/t5-small/eval/validation
+boundary_error                    51
+correct                           120
+label_confusion_within_system     107
+missed                            293
+spurious                          181
+report written to /content/appraisal_hf_run/attitude/outputs/t5-small/eval/validation/error_analysis.md
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_t5-small.yaml --split test --output /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.rerun.jsonl
+2026-12-28 19:53:13,098 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798487593.868708   13871 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:53:20,098 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:53:20,099 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:53:44,466 INFO appraisal_ner.models.t5: generated spans for 105 documents (21 unalignable strings, 0 unknown labels dropped)
+wrote 105 predictions to /content/appraisal_hf_run/attitude/outputs/t5-small/predictions_test.rerun.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/roundtrip_t5-small.yaml --split test --output /content/appraisal_hf_run/attitude/roundtrip/t5-small/predictions_test.jsonl
+2026-12-28 19:53:51,726 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798487632.517507   14045 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:53:58,971 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:53:58,971 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+2026-12-28 19:54:23,501 INFO appraisal_ner.models.t5: generated spans for 105 documents (21 unalignable strings, 0 unknown labels dropped)
+wrote 105 predictions to /content/appraisal_hf_run/attitude/roundtrip/t5-small/predictions_test.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli train --config /content/appraisal_hf_run/attitude/provenance/config_as_run_bert-base.yaml
+2026-12-28 19:54:31,100 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798487671.913804   14221 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 19:54:38,287 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 19:54:38,288 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Some weights of BertForTokenClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-28 19:54:40,226 WARNING appraisal_ner.models.bert: 38 documents reached max_source_length and were truncated
+2026-12-28 19:54:40,266 WARNING appraisal_ner.models.bert: 4 documents reached max_source_length and were truncated
+{'loss': 1.5837, 'grad_norm': 2.8148844242095947, 'learning_rate': 2.5e-05, 'epoch': 0.47}
+{'loss': 1.1093, 'grad_norm': 5.187880039215088, 'learning_rate': 4.99330655957162e-05, 'epoch': 0.94}
+{'eval_loss': 1.0383819341659546, 'eval_runtime': 1.3461, 'eval_samples_per_second': 77.262, 'eval_steps_per_second': 2.972, 'epoch': 1.0}
+{'loss': 0.9491, 'grad_norm': 2.2816414833068848, 'learning_rate': 4.8259705488621156e-05, 'epoch': 1.42}
+{'loss': 0.8654, 'grad_norm': 4.545877933502197, 'learning_rate': 4.658634538152611e-05, 'epoch': 1.89}
+{'eval_loss': 0.8563622832298279, 'eval_runtime': 1.2848, 'eval_samples_per_second': 80.944, 'eval_steps_per_second': 3.113, 'epoch': 2.0}
+{'loss': 0.7186, 'grad_norm': 3.075479030609131, 'learning_rate': 4.491298527443106e-05, 'epoch': 2.36}
+{'loss': 0.6387, 'grad_norm': 5.364346027374268, 'learning_rate': 4.3239625167336014e-05, 'epoch': 2.83}
+{'eval_loss': 0.8814509510993958, 'eval_runtime': 1.3352, 'eval_samples_per_second': 77.891, 'eval_steps_per_second': 2.996, 'epoch': 3.0}
+{'loss': 0.5525, 'grad_norm': 6.333717346191406, 'learning_rate': 4.156626506024097e-05, 'epoch': 3.3}
+{'loss': 0.4323, 'grad_norm': 4.184915542602539, 'learning_rate': 3.989290495314592e-05, 'epoch': 3.77}
+{'eval_loss': 0.9368158578872681, 'eval_runtime': 1.3177, 'eval_samples_per_second': 78.925, 'eval_steps_per_second': 3.036, 'epoch': 4.0}
+{'loss': 0.3722, 'grad_norm': 3.365273952484131, 'learning_rate': 3.821954484605087e-05, 'epoch': 4.25}
+{'loss': 0.3004, 'grad_norm': 2.879103899002075, 'learning_rate': 3.654618473895582e-05, 'epoch': 4.72}
+{'eval_loss': 1.0758211612701416, 'eval_runtime': 1.3445, 'eval_samples_per_second': 77.352, 'eval_steps_per_second': 2.975, 'epoch': 5.0}
+{'train_runtime': 322.3375, 'train_samples_per_second': 38.81, 'train_steps_per_second': 2.466, 'train_loss': 0.7260970493532577, 'epoch': 5.0}
+2026-12-28 20:00:06,309 INFO appraisal_ner.models.bert: saved fine-tuned model to /content/appraisal_hf_run/attitude/outputs/bert-base/final
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_bert-base.yaml --split test --output /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.jsonl
+2026-12-28 20:00:14,481 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798488015.748936   15988 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 20:00:22,251 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 20:00:22,252 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wrote 105 predictions to /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli evaluate --gold /content/appraisal_hf_run/attitude/data/processed/test.jsonl --pred /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/bert-base/eval/test --bootstrap 1000 --seed 13
+### Exact match (boundaries + label)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 21 |
+| appreciation | 0.125 | 0.295 | 0.176 | 319 |
+| judgement | 0.113 | 0.121 | 0.117 | 281 |
+| **micro** | 0.122 | 0.206 | 0.153 | 621 |
+| **macro** | 0.079 | 0.139 | 0.098 | |
+
+### Partial match (IoU >= 0.5, label must match)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 21 |
+| appreciation | 0.217 | 0.511 | 0.305 | 319 |
+| judgement | 0.199 | 0.214 | 0.206 | 281 |
+| **micro** | 0.212 | 0.359 | 0.267 | 621 |
+| **macro** | 0.139 | 0.241 | 0.170 | |
+
+### Boundary-only (labels ignored)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| span | 0.146 | 0.248 | 0.184 | 621 |
+| **micro** | 0.146 | 0.248 | 0.184 | 621 |
+| **macro** | 0.146 | 0.248 | 0.184 | |
+
+Micro-F1 95% bootstrap CI: exact [0.126, 0.182], partial [0.226, 0.307]
+
+artifacts written to /content/appraisal_hf_run/attitude/outputs/bert-base/eval/test/ (metrics.json, report.md, confusion.csv)
+
+$ /usr/bin/python3 -m appraisal_ner.cli analyze --gold /content/appraisal_hf_run/attitude/data/processed/test.jsonl --pred /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/bert-base/eval/test
+boundary_error                    95
+correct                           128
+label_confusion_within_system     82
+missed                            316
+spurious                          747
+report written to /content/appraisal_hf_run/attitude/outputs/bert-base/eval/test/error_analysis.md
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_bert-base.yaml --split validation --output /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_validation.jsonl
+2026-12-28 20:00:32,840 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798488033.624745   16073 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 20:00:39,145 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 20:00:39,146 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wrote 104 predictions to /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_validation.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli evaluate --gold /content/appraisal_hf_run/attitude/data/processed/validation.jsonl --pred /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_validation.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/bert-base/eval/validation --bootstrap 1000 --seed 13
+### Exact match (boundaries + label)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 13 |
+| appreciation | 0.111 | 0.259 | 0.156 | 297 |
+| judgement | 0.123 | 0.119 | 0.121 | 261 |
+| **micro** | 0.114 | 0.189 | 0.143 | 571 |
+| **macro** | 0.078 | 0.126 | 0.092 | |
+
+### Partial match (IoU >= 0.5, label must match)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| affect | 0.000 | 0.000 | 0.000 | 13 |
+| appreciation | 0.205 | 0.478 | 0.287 | 297 |
+| judgement | 0.202 | 0.195 | 0.198 | 261 |
+| **micro** | 0.204 | 0.338 | 0.255 | 571 |
+| **macro** | 0.136 | 0.225 | 0.162 | |
+
+### Boundary-only (labels ignored)
+
+| Label | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| span | 0.154 | 0.254 | 0.191 | 571 |
+| **micro** | 0.154 | 0.254 | 0.191 | 571 |
+| **macro** | 0.154 | 0.254 | 0.191 | |
+
+Micro-F1 95% bootstrap CI: exact [0.119, 0.169], partial [0.224, 0.288]
+
+artifacts written to /content/appraisal_hf_run/attitude/outputs/bert-base/eval/validation/ (metrics.json, report.md, confusion.csv)
+
+$ /usr/bin/python3 -m appraisal_ner.cli analyze --gold /content/appraisal_hf_run/attitude/data/processed/validation.jsonl --pred /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_validation.jsonl --out-dir /content/appraisal_hf_run/attitude/outputs/bert-base/eval/validation
+boundary_error                    85
+correct                           108
+label_confusion_within_system     68
+missed                            310
+spurious                          683
+report written to /content/appraisal_hf_run/attitude/outputs/bert-base/eval/validation/error_analysis.md
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/config_as_run_bert-base.yaml --split test --output /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.rerun.jsonl
+2026-12-28 20:00:49,564 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798488050.351025   16157 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 20:00:56,161 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 20:00:56,162 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wrote 105 predictions to /content/appraisal_hf_run/attitude/outputs/bert-base/predictions_test.rerun.jsonl
+
+$ /usr/bin/python3 -m appraisal_ner.cli predict --config /content/appraisal_hf_run/attitude/provenance/roundtrip_bert-base.yaml --split test --output /content/appraisal_hf_run/attitude/roundtrip/bert-base/predictions_test.jsonl
+2026-12-28 20:01:09,193 INFO numexpr.utils: NumExpr defaulting to 2 threads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798488070.334313   16248 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-28 20:01:15,949 INFO datasets: TensorFlow version 2.22.0 available.
+2026-12-28 20:01:15,950 INFO datasets: JAX version 0.11.1 available.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+wrote 105 predictions to /content/appraisal_hf_run/attitude/roundtrip/bert-base/predictions_test.jsonl

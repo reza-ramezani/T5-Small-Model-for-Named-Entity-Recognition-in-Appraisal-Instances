@@ -9,9 +9,11 @@
 ![license](https://img.shields.io/badge/code-MIT-green)
 ![data](https://img.shields.io/badge/data-SOCC%20(CC%20BY--NC--SA%204.0)-lightgrey)
 ![status](https://img.shields.io/badge/stored%20metrics-reproduced%20exactly-brightgreen)
+[![Hugging Face models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-4%20models-yellow)](https://huggingface.co/reza-ramezani)
 
 [**Key results**](#key-results) ·
 [**Findings**](#findings) ·
+[**Released models**](#released-models-and-replication) ·
 [**Method**](#method) ·
 [**Data**](#data-and-the-two-layer-design) ·
 [**Quickstart**](#quickstart) ·
@@ -188,6 +190,57 @@ Paired document-level bootstrap, 10,000 resamples; Holm correction over the nine
 each metric family (3 pairs × Attitude, Graduation, pooled). Intervals reflect test-sample
 variability only (one seed, one split).
 </details>
+
+---
+
+## Released models and replication
+
+The four fine-tuned models (T5-small and BERT-base, one pair per Appraisal layer) are on the Hugging Face Hub, each with a
+generated model card, the full evaluation, the training record, provenance and a SHA-256 manifest.
+The checkpoints of the original runs were lost, so the released weights come from a **re-run of the same code, configuration,
+seed and split** (data and split verified byte-identical, code identical to the published commit). Comparing that re-run with the
+published one turned the release into a small reproducibility study.
+
+| Hub repository | exact micro-F1 (test) | published run | parameters | training (T4) |
+|---|:---:|:---:|---:|---:|
+| [`appraisal-t5-small-attitude`](https://huggingface.co/reza-ramezani/appraisal-t5-small-attitude) | 0.254 [0.211, 0.297] | 0.247 | 60.5 M | 440 s |
+| [`appraisal-bert-base-attitude`](https://huggingface.co/reza-ramezani/appraisal-bert-base-attitude) | 0.153 [0.126, 0.182] | 0.151 | 108.9 M | 343 s |
+| [`appraisal-t5-small-graduation`](https://huggingface.co/reza-ramezani/appraisal-t5-small-graduation) | 0.191 [0.110, 0.270] | 0.207 | 60.5 M | 112 s |
+| [`appraisal-bert-base-graduation`](https://huggingface.co/reza-ramezani/appraisal-bert-base-graduation) | 0.320 [0.223, 0.413] | 0.320 | 108.9 M | 260 s |
+
+<p align="center">
+  <img src="results/hf_release/analysis/figures/figH1_replication.png" width="86%" alt="Exact micro-F1 of every training run with bootstrap intervals"><br>
+  <sub><b>Every training run of the same configuration.</b> Attitude was trained three times (published, an earlier re-run recovered from
+  the notebook log, and the released weights), Graduation twice.</sub>
+</p>
+
+- **Same seed and configuration, different models, similar scores.** The three Attitude trainings differ by at most 0.007 exact
+  micro-F1, far inside the intervals (half-widths 0.03 to 0.04). Graduation T5 differs by 0.016 (half-width 0.08).
+- **BERT-Graduation is reproduced exactly:** 105 of 105 test predictions are identical.
+- **The aggregate hides churn.** For the Attitude models only 27 to 50 of 105 comments keep identical predictions, and the span-level
+  agreement between runs is about 0.74 to 0.75 F1: differences of that size between two systems should not be interpreted.
+- **T5-Graduation is the least stable model**: generated strings that cannot be placed in the comment rose from 172 to 265 for
+  83 gold spans.
+- **Resources** (one run each, shared Colab T4): peak GPU memory 3,571 to 9,689 MiB, estimated GPU energy 1.6 to 5.8 Wh per training,
+  end-to-end prediction 2.6 to 6.0 comments/s. A repeat of the same Attitude training took 32 % (T5) and 43 % (BERT) longer, so treat these as indicative.
+
+What was *not* done: a seed or split sweep (all trainings use seed 13), so training variance beyond GPU non-determinism is unknown.
+Definitions, per-run tables, the resource profile and the verification procedure are in [`docs/huggingface.md`](docs/huggingface.md);
+the data and code behind them are in [`results/hf_release/`](results/hf_release) and [`scripts/hf_release.py`](scripts/hf_release.py).
+
+```python
+from huggingface_hub import snapshot_download
+from appraisal_ner.config import load_config
+from appraisal_ner.data import Example
+from appraisal_ner.models import t5 as backend      # or: bert
+
+folder = snapshot_download("reza-ramezani/appraisal-t5-small-attitude")
+cfg = load_config(f"{folder}/appraisal_ner_config.yaml")
+cfg.model.checkpoint = folder
+text = "The editorial was a brilliant, deeply honest piece, but the mayor is a liar."
+for s in backend.predict(cfg, [Example(id="0", text=text, spans=[])])[0]:
+    print(s.label, repr(text[s.start:s.end]))
+```
 
 ---
 
@@ -381,7 +434,8 @@ done
 ```
 
 GPU training is not bit-wise deterministic, so retrained numbers will differ slightly from those
-in `results/`. The reported runs used a Tesla T4, `transformers` 4.57.6 and repository commit
+in `results/`; how much is measured in [`docs/huggingface.md`](docs/huggingface.md) (at most 0.016 exact micro-F1 for the four
+models, and none for BERT on Graduation). The reported runs used a Tesla T4, `transformers` 4.57.6 and repository commit
 `775aecc7` (full package list in `results/<layer>/metadata/pip_freeze.txt`).
 
 ---
@@ -432,12 +486,16 @@ configs/         one YAML per system (defaults)
 scripts/
   prepare_socc.py           SOCC WebAnno TSV -> flat JSONL (--layer both|attitude|graduation)
   cross_layer_analysis.py   verification, pooling, paired tests, cross-layer analysis, figures
+  hf_release.py             Hub release: ingest, verify, replication analysis, model/dataset cards, results manifest
 results/
   attitude/  graduation/    stored runs (metrics, predictions without text, logs, configs, metadata)
   analysis/                 32 tables, 8 figures, summary.json
+  hf_release/               mirrored Hub metadata of the four released models + replication/resource analysis (8 tables, 6 figures)
   MANIFEST.csv  PROVENANCE_hashes.csv  NOTICE.md  README.md
+hub/                        generated Hugging Face model and dataset cards, figures, manifest revisions
 docs/
   analysis_report.md        methods, results, interpretation, limitations
+  huggingface.md            the Hub release: provenance, replication, resource profile, verification
   dataset_card.md           corpus, conversion, statistics, licensing
   model_card.md             systems, training procedure, results, failure modes
 tests/                      unit tests (no GPU needed), also run in CI
@@ -447,6 +505,7 @@ tests/                      unit tests (no GPU needed), also run in CI
 |---|---|
 | [`docs/analysis_report.md`](docs/analysis_report.md) | the full analysis: every table, test and caveat behind the findings above |
 | [`docs/dataset_card.md`](docs/dataset_card.md) | label set, conversion rules, flattening losses, annotation process, agreement |
+| [`docs/huggingface.md`](docs/huggingface.md) | the released models: where the weights come from, replication across training runs, resource profile, how to verify |
 | [`docs/model_card.md`](docs/model_card.md) | systems, hyper-parameters, intended use, failure modes |
 | [`results/README.md`](results/README.md) | file-by-file guide to the stored results and the changes made to the original run files |
 
@@ -454,7 +513,9 @@ tests/                      unit tests (no GPU needed), also run in CI
 
 ## Suggested directions
 
-- **Seeds and cross-validation** to estimate training variance and to settle T5 vs. BERT on Graduation.
+- **Seeds and cross-validation** to estimate training variance and to settle T5 vs. BERT on Graduation (the Hub re-runs only
+  measured GPU non-determinism at one fixed seed).
+- **A hosted demo** (a Space) for the four models; not built.
 - **A joint or hierarchical formulation** (Attitude spans, then Graduation as an attribute or
   nested span), evaluated against the two-pass pipeline reported here.
 - **Class-balanced training or label-specific decoding** so that `affect` and `focus` are predicted at all.

@@ -1,0 +1,106 @@
+{
+  "checks_passed": 23,
+  "checks_total": 23,
+  "failed_checks": [],
+  "finished": "2026-12-28T19:39:16+00:00",
+  "layer": "graduation",
+  "systems": {
+    "bert-base": {
+      "eval": {
+        "deterministic": true,
+        "error_taxonomy": {
+          "boundary_error": 4,
+          "correct": 29,
+          "label_confusion_within_system": 8,
+          "missed": 42,
+          "spurious": 57
+        },
+        "timing": {
+          "test": {
+            "cli_wall_seconds": 17.4,
+            "documents": 105,
+            "documents_per_second_end_to_end": 6.034
+          },
+          "validation": {
+            "cli_wall_seconds": 16.31,
+            "documents": 104,
+            "documents_per_second_end_to_end": 6.376
+          }
+        }
+      },
+      "replication": {
+        "prediction_agreement_exact_f1": 1.0,
+        "rerun_exact_f1_inside_published_ci": true
+      },
+      "train": {
+        "best_checkpoint": "checkpoint-159",
+        "best_epoch": 3.0,
+        "best_eval_loss": 0.053922317922115326,
+        "epochs_completed": 6.0,
+        "final_train_loss_logged": 0.0084,
+        "global_step": 318,
+        "gpu": {
+          "available": true,
+          "estimated_gpu_energy_wh": 4.04,
+          "max_temperature_c": 83.0,
+          "mean_power_w": 55.9,
+          "mean_utilization_pct": 70.5,
+          "peak_memory_mib": 4539.0,
+          "samples": 128
+        },
+        "max_epochs": 15,
+        "stopped_early": true,
+        "wall_clock_seconds": 260.27
+      }
+    },
+    "t5-small": {
+      "eval": {
+        "deterministic": true,
+        "error_taxonomy": {
+          "boundary_error": 6,
+          "correct": 15,
+          "label_confusion_within_system": 4,
+          "missed": 58,
+          "spurious": 49
+        },
+        "timing": {
+          "test": {
+            "cli_wall_seconds": 27.34,
+            "documents": 105,
+            "documents_per_second_end_to_end": 3.841
+          },
+          "validation": {
+            "cli_wall_seconds": 26.57,
+            "documents": 104,
+            "documents_per_second_end_to_end": 3.914
+          }
+        }
+      },
+      "replication": {
+        "prediction_agreement_exact_f1": 0.7352941176470588,
+        "rerun_exact_f1_inside_published_ci": true
+      },
+      "train": {
+        "best_checkpoint": "checkpoint-159",
+        "best_epoch": 3.0,
+        "best_eval_loss": 0.9586001634597778,
+        "epochs_completed": 6.0,
+        "final_train_loss_logged": 0.482,
+        "global_step": 318,
+        "gpu": {
+          "available": true,
+          "estimated_gpu_energy_wh": 1.58,
+          "max_temperature_c": 81.0,
+          "mean_power_w": 50.9,
+          "mean_utilization_pct": 59.1,
+          "peak_memory_mib": 3571.0,
+          "samples": 55
+        },
+        "max_epochs": 15,
+        "stopped_early": true,
+        "wall_clock_seconds": 112.07
+      }
+    }
+  },
+  "total_seconds": 553.6
+}

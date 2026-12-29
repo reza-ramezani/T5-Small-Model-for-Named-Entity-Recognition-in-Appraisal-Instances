@@ -1,0 +1,47 @@
+{
+  "test": {
+    "doc_chars_max": 1776,
+    "doc_chars_median": 311,
+    "docs_over_1000_chars": 4,
+    "documents": 105,
+    "documents_with_spans": 42,
+    "label_counts": {
+      "focus": 16,
+      "force": 67
+    },
+    "sha256": "182da9bbdd51bd2634926f509f2b92241394cce455b17afe16ea5e4f0eb9da6b",
+    "span_words_mean": 1.494,
+    "span_words_median": 1,
+    "spans": 83
+  },
+  "train": {
+    "doc_chars_max": 4560,
+    "doc_chars_median": 238.0,
+    "docs_over_1000_chars": 54,
+    "documents": 834,
+    "documents_with_spans": 314,
+    "label_counts": {
+      "focus": 89,
+      "force": 461
+    },
+    "sha256": "9af3478183b40a43a8f6d972078e67f1c03d014bbeffeb61c6325b7f498e311a",
+    "span_words_mean": 1.318,
+    "span_words_median": 1.0,
+    "spans": 550
+  },
+  "validation": {
+    "doc_chars_max": 2708,
+    "doc_chars_median": 227.5,
+    "docs_over_1000_chars": 6,
+    "documents": 104,
+    "documents_with_spans": 43,
+    "label_counts": {
+      "focus": 4,
+      "force": 81
+    },
+    "sha256": "a2e64bba467e7805a4246150357aba95b55ec22b47c54e8702eb52f72132f516",
+    "span_words_mean": 1.2,
+    "span_words_median": 1,
+    "spans": 85
+  }
+}

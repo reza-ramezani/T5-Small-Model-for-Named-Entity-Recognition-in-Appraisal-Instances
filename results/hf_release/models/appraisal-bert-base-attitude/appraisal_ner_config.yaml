@@ -1,0 +1,21 @@
+approach: bert
+seed: 13
+output_dir: outputs/bert-base
+data:
+  train: data/processed/train.jsonl
+  validation: data/processed/validation.jsonl
+  test: data/processed/test.jsonl
+  labels:
+  - affect
+  - appreciation
+  - judgement
+model:
+  name: bert-base-uncased
+  max_source_length: 256
+train:
+  epochs: 15
+  learning_rate: 5.0e-05
+  batch_size: 16
+  eval_batch_size: 32
+  mixed_precision: 'no'
+  early_stopping_patience: 3

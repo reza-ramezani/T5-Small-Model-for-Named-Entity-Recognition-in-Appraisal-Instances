@@ -1,0 +1,69 @@
+{"ts": "2026-12-28T19:10:50+00:00", "event": "layer_start", "layer": "attitude", "settings": {"seed": 13, "split_ratios": [0.8, 0.1, 0.1], "archive_name": "Appraisal.zip", "expected_archive_sha256": "19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171", "expected_archive_bytes": 13969306, "reference_commit": "775aecc7f79b8b0ebcee50653bc7ab68e06b0d40", "strict": true, "include_error_excerpts": false, "license_id": "cc-by-nc-sa-4.0", "hub_username": "", "bootstrap_resamples": 1000, "gpu_poll_seconds": 2.0, "config_patch": {}}}
+{"ts": "2026-12-28T19:10:50+00:00", "event": "stage_start", "stage": "environment and code integrity"}
+{"ts": "2026-12-28T19:10:55+00:00", "event": "stage_done", "stage": "environment and code integrity", "seconds": 5.3}
+{"ts": "2026-12-28T19:10:55+00:00", "event": "stage_start", "stage": "input archive"}
+{"ts": "2026-12-28T19:13:38+00:00", "event": "stage_done", "stage": "input archive", "seconds": 162.83}
+{"ts": "2026-12-28T19:13:38+00:00", "event": "stage_start", "stage": "data: convert, validate, split, verify against the published split"}
+{"ts": "2026-12-28T19:13:40+00:00", "event": "stage_failed", "stage": "data: convert, validate, split, verify against the published split", "error": "ModuleNotFoundError: No module named 'appraisal_ner'", "seconds": 1.5}
+{"ts": "2026-12-28T19:14:42+00:00", "event": "layer_start", "layer": "attitude", "settings": {"seed": 13, "split_ratios": [0.8, 0.1, 0.1], "archive_name": "Appraisal.zip", "expected_archive_sha256": "19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171", "expected_archive_bytes": 13969306, "reference_commit": "775aecc7f79b8b0ebcee50653bc7ab68e06b0d40", "strict": true, "include_error_excerpts": false, "license_id": "cc-by-nc-sa-4.0", "hub_username": "", "bootstrap_resamples": 1000, "gpu_poll_seconds": 2.0, "config_patch": {}}}
+{"ts": "2026-12-28T19:14:42+00:00", "event": "stage_start", "stage": "environment and code integrity"}
+{"ts": "2026-12-28T19:14:43+00:00", "event": "stage_done", "stage": "environment and code integrity", "seconds": 0.74}
+{"ts": "2026-12-28T19:14:43+00:00", "event": "stage_start", "stage": "input archive"}
+{"ts": "2026-12-28T19:14:43+00:00", "event": "stage_done", "stage": "input archive", "seconds": 0.04}
+{"ts": "2026-12-28T19:14:43+00:00", "event": "stage_start", "stage": "data: convert, validate, split, verify against the published split"}
+{"ts": "2026-12-28T19:14:44+00:00", "event": "stage_failed", "stage": "data: convert, validate, split, verify against the published split", "error": "ModuleNotFoundError: No module named 'appraisal_ner'", "seconds": 0.94}
+{"ts": "2026-12-28T19:14:55+00:00", "event": "layer_start", "layer": "attitude", "settings": {"seed": 13, "split_ratios": [0.8, 0.1, 0.1], "archive_name": "Appraisal.zip", "expected_archive_sha256": "19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171", "expected_archive_bytes": 13969306, "reference_commit": "775aecc7f79b8b0ebcee50653bc7ab68e06b0d40", "strict": true, "include_error_excerpts": false, "license_id": "cc-by-nc-sa-4.0", "hub_username": "", "bootstrap_resamples": 1000, "gpu_poll_seconds": 2.0, "config_patch": {}}}
+{"ts": "2026-12-28T19:14:55+00:00", "event": "stage_start", "stage": "environment and code integrity"}
+{"ts": "2026-12-28T19:14:56+00:00", "event": "stage_done", "stage": "environment and code integrity", "seconds": 1.36}
+{"ts": "2026-12-28T19:14:56+00:00", "event": "stage_start", "stage": "input archive"}
+{"ts": "2026-12-28T19:14:56+00:00", "event": "stage_done", "stage": "input archive", "seconds": 0.04}
+{"ts": "2026-12-28T19:14:56+00:00", "event": "stage_start", "stage": "data: convert, validate, split, verify against the published split"}
+{"ts": "2026-12-28T19:14:57+00:00", "event": "stage_done", "stage": "data: convert, validate, split, verify against the published split", "seconds": 0.96}
+{"ts": "2026-12-28T19:14:57+00:00", "event": "stage_start", "stage": "t5-small: render config"}
+{"ts": "2026-12-28T19:14:57+00:00", "event": "stage_done", "stage": "t5-small: render config", "seconds": 0.01}
+{"ts": "2026-12-28T19:14:57+00:00", "event": "stage_start", "stage": "t5-small: train"}
+{"ts": "2026-12-28T19:20:31+00:00", "event": "stage_done", "stage": "t5-small: train", "seconds": 334.32}
+{"ts": "2026-12-28T19:20:31+00:00", "event": "stage_start", "stage": "t5-small: predict, evaluate, analyse, compare with published run"}
+{"ts": "2026-12-28T19:22:27+00:00", "event": "stage_done", "stage": "t5-small: predict, evaluate, analyse, compare with published run", "seconds": 115.82}
+{"ts": "2026-12-28T19:22:27+00:00", "event": "stage_start", "stage": "t5-small: package for the Hub and verify"}
+{"ts": "2026-12-28T19:23:06+00:00", "event": "packaged", "model": "appraisal-t5-small-attitude", "files": 38}
+{"ts": "2026-12-28T19:23:06+00:00", "event": "stage_done", "stage": "t5-small: package for the Hub and verify", "seconds": 38.47}
+{"ts": "2026-12-28T19:23:06+00:00", "event": "stage_start", "stage": "bert-base: render config"}
+{"ts": "2026-12-28T19:23:06+00:00", "event": "stage_done", "stage": "bert-base: render config", "seconds": 0.0}
+{"ts": "2026-12-28T19:23:06+00:00", "event": "stage_start", "stage": "bert-base: train"}
+{"ts": "2026-12-28T19:27:06+00:00", "event": "stage_done", "stage": "bert-base: train", "seconds": 239.87}
+{"ts": "2026-12-28T19:27:06+00:00", "event": "stage_start", "stage": "bert-base: predict, evaluate, analyse, compare with published run"}
+{"ts": "2026-12-28T19:27:57+00:00", "event": "stage_done", "stage": "bert-base: predict, evaluate, analyse, compare with published run", "seconds": 51.41}
+{"ts": "2026-12-28T19:27:57+00:00", "event": "stage_start", "stage": "bert-base: package for the Hub and verify"}
+{"ts": "2026-12-28T19:28:16+00:00", "event": "packaged", "model": "appraisal-bert-base-attitude", "files": 37}
+{"ts": "2026-12-28T19:28:16+00:00", "event": "stage_done", "stage": "bert-base: package for the Hub and verify", "seconds": 18.93}
+{"ts": "2026-12-28T19:28:16+00:00", "event": "layer_done", "total_seconds": 801.2, "checks_passed": 23, "checks_total": 23}
+{"ts": "2026-12-28T19:28:16+00:00", "event": "stage_start", "stage": "zip artefacts"}
+{"ts": "2026-12-28T19:28:22+00:00", "event": "stage_done", "stage": "zip artefacts", "seconds": 6.19}
+{"ts": "2026-12-28T19:44:30+00:00", "event": "layer_start", "layer": "attitude", "settings": {"seed": 13, "split_ratios": [0.8, 0.1, 0.1], "archive_name": "Appraisal.zip", "expected_archive_sha256": "19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171", "expected_archive_bytes": 13969306, "reference_commit": "775aecc7f79b8b0ebcee50653bc7ab68e06b0d40", "strict": true, "include_error_excerpts": false, "license_id": "cc-by-nc-sa-4.0", "hub_username": "", "bootstrap_resamples": 1000, "gpu_poll_seconds": 2.0, "config_patch": {}}}
+{"ts": "2026-12-28T19:44:30+00:00", "event": "stage_start", "stage": "environment and code integrity"}
+{"ts": "2026-12-28T19:44:31+00:00", "event": "stage_done", "stage": "environment and code integrity", "seconds": 1.0}
+{"ts": "2026-12-28T19:44:31+00:00", "event": "stage_start", "stage": "input archive"}
+{"ts": "2026-12-28T19:44:31+00:00", "event": "stage_done", "stage": "input archive", "seconds": 0.04}
+{"ts": "2026-12-28T19:44:31+00:00", "event": "stage_start", "stage": "data: convert, validate, split, verify against the published split"}
+{"ts": "2026-12-28T19:44:32+00:00", "event": "stage_done", "stage": "data: convert, validate, split, verify against the published split", "seconds": 1.01}
+{"ts": "2026-12-28T19:44:32+00:00", "event": "stage_start", "stage": "t5-small: render config"}
+{"ts": "2026-12-28T19:44:32+00:00", "event": "stage_done", "stage": "t5-small: render config", "seconds": 0.0}
+{"ts": "2026-12-28T19:44:32+00:00", "event": "stage_start", "stage": "t5-small: train"}
+{"ts": "2026-12-28T19:51:52+00:00", "event": "stage_done", "stage": "t5-small: train", "seconds": 440.46}
+{"ts": "2026-12-28T19:51:52+00:00", "event": "stage_start", "stage": "t5-small: predict, evaluate, analyse, compare with published run"}
+{"ts": "2026-12-28T19:53:46+00:00", "event": "stage_done", "stage": "t5-small: predict, evaluate, analyse, compare with published run", "seconds": 114.12}
+{"ts": "2026-12-28T19:53:46+00:00", "event": "stage_start", "stage": "t5-small: package for the Hub and verify"}
+{"ts": "2026-12-28T19:54:26+00:00", "event": "packaged", "model": "appraisal-t5-small-attitude", "files": 38}
+{"ts": "2026-12-28T19:54:26+00:00", "event": "stage_done", "stage": "t5-small: package for the Hub and verify", "seconds": 39.67}
+{"ts": "2026-12-28T19:54:26+00:00", "event": "stage_start", "stage": "bert-base: render config"}
+{"ts": "2026-12-28T19:54:26+00:00", "event": "stage_done", "stage": "bert-base: render config", "seconds": 0.0}
+{"ts": "2026-12-28T19:54:26+00:00", "event": "stage_start", "stage": "bert-base: train"}
+{"ts": "2026-12-28T20:00:09+00:00", "event": "stage_done", "stage": "bert-base: train", "seconds": 342.93}
+{"ts": "2026-12-28T20:00:09+00:00", "event": "stage_start", "stage": "bert-base: predict, evaluate, analyse, compare with published run"}
+{"ts": "2026-12-28T20:01:01+00:00", "event": "stage_done", "stage": "bert-base: predict, evaluate, analyse, compare with published run", "seconds": 51.93}
+{"ts": "2026-12-28T20:01:01+00:00", "event": "stage_start", "stage": "bert-base: package for the Hub and verify"}
+{"ts": "2026-12-28T20:01:22+00:00", "event": "packaged", "model": "appraisal-bert-base-attitude", "files": 37}
+{"ts": "2026-12-28T20:01:22+00:00", "event": "stage_done", "stage": "bert-base: package for the Hub and verify", "seconds": 21.08}
+{"ts": "2026-12-28T20:01:22+00:00", "event": "layer_done", "total_seconds": 1012.2, "checks_passed": 23, "checks_total": 23}
+{"ts": "2026-12-28T20:01:22+00:00", "event": "stage_start", "stage": "zip artefacts"}

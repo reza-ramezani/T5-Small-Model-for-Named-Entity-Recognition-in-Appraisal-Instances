@@ -1,0 +1,14 @@
+{"ts": "2026-12-28T19:30:02+00:00", "event": "layer_start", "layer": "graduation", "settings": {"seed": 13, "split_ratios": [0.8, 0.1, 0.1], "archive_name": "Appraisal.zip", "expected_archive_sha256": "19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171", "expected_archive_bytes": 13969306, "reference_commit": "775aecc7f79b8b0ebcee50653bc7ab68e06b0d40", "strict": true, "include_error_excerpts": false, "license_id": "cc-by-nc-sa-4.0", "hub_username": "", "bootstrap_resamples": 1000, "gpu_poll_seconds": 2.0, "config_patch": {}}}
+{"ts": "2026-12-28T19:30:02+00:00", "event": "stage_start", "stage": "environment and code integrity"}
+{"ts": "2026-12-28T19:30:03+00:00", "event": "stage_done", "stage": "environment and code integrity", "seconds": 0.86}
+{"ts": "2026-12-28T19:30:03+00:00", "event": "stage_start", "stage": "input archive"}
+{"ts": "2026-12-28T19:30:03+00:00", "event": "stage_done", "stage": "input archive", "seconds": 0.05}
+{"ts": "2026-12-28T19:30:03+00:00", "event": "stage_start", "stage": "data: convert, validate, split, verify against the published split"}
+{"ts": "2026-12-28T19:30:04+00:00", "event": "stage_done", "stage": "data: convert, validate, split, verify against the published split", "seconds": 0.93}
+{"ts": "2026-12-28T19:30:04+00:00", "event": "stage_start", "stage": "t5-small: render config"}
+{"ts": "2026-12-28T19:30:04+00:00", "event": "stage_done", "stage": "t5-small: render config", "seconds": 0.0}
+{"ts": "2026-12-28T19:30:04+00:00", "event": "stage_start", "stage": "t5-small: train"}
+{"ts": "2026-12-28T19:31:56+00:00", "event": "stage_done", "stage": "t5-small: train", "seconds": 112.45}
+{"ts": "2026-12-28T19:31:56+00:00", "event": "stage_start", "stage": "t5-small: predict, evaluate, analyse, compare with published run"}
+{"ts": "2026-12-28T19:33:18+00:00", "event": "stage_done", "stage": "t5-small: predict, evaluate, analyse, compare with published run", "seconds": 81.39}
+{"ts": "2026-12-28T19:33:18+00:00", "event": "stage_start", "stage": "t5-small: package for the Hub and verify"}

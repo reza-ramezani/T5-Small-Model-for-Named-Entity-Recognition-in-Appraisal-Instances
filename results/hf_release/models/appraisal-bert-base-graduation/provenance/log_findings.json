@@ -1,0 +1,12 @@
+{
+  "lines": [
+    "2026-12-28 19:30:18,734 WARNING appraisal_ner.models.t5: truncated 47 source and 0 target sequences; consider raising max lengths",
+    "2026-12-28 19:30:18,772 WARNING appraisal_ner.models.t5: truncated 5 source and 0 target sequences; consider raising max lengths",
+    "2026-12-28 19:32:22,020 INFO appraisal_ner.models.t5: generated spans for 105 documents (265 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:32:48,879 INFO appraisal_ner.models.t5: generated spans for 104 documents (285 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:33:16,013 INFO appraisal_ner.models.t5: generated spans for 105 documents (265 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:33:42,768 INFO appraisal_ner.models.t5: generated spans for 105 documents (265 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:33:59,444 WARNING appraisal_ner.models.bert: 38 documents reached max_source_length and were truncated",
+    "2026-12-28 19:33:59,481 WARNING appraisal_ner.models.bert: 4 documents reached max_source_length and were truncated"
+  ]
+}

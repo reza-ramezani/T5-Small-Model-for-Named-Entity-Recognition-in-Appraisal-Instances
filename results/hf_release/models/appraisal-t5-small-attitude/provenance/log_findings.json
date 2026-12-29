@@ -1,0 +1,16 @@
+{
+  "lines": [
+    "2026-12-28 19:15:23,146 WARNING appraisal_ner.models.t5: truncated 5 source and 4 target sequences; consider raising max lengths",
+    "2026-12-28 19:21:10,905 INFO appraisal_ner.models.t5: generated spans for 105 documents (16 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:21:46,816 INFO appraisal_ner.models.t5: generated spans for 104 documents (13 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:22:25,518 INFO appraisal_ner.models.t5: generated spans for 105 documents (16 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:23:03,431 INFO appraisal_ner.models.t5: generated spans for 105 documents (16 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:23:24,290 WARNING appraisal_ner.models.bert: 38 documents reached max_source_length and were truncated",
+    "2026-12-28 19:23:24,371 WARNING appraisal_ner.models.bert: 4 documents reached max_source_length and were truncated",
+    "2026-12-28 19:44:46,663 WARNING appraisal_ner.models.t5: truncated 47 source and 16 target sequences; consider raising max lengths",
+    "2026-12-28 19:44:46,725 WARNING appraisal_ner.models.t5: truncated 5 source and 4 target sequences; consider raising max lengths",
+    "2026-12-28 19:52:30,077 INFO appraisal_ner.models.t5: generated spans for 105 documents (21 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:53:05,800 INFO appraisal_ner.models.t5: generated spans for 104 documents (25 unalignable strings, 0 unknown labels dropped)",
+    "2026-12-28 19:53:44,466 INFO appraisal_ner.models.t5: generated spans for 105 documents (21 unalignable strings, 0 unknown labels dropped)"
+  ]
+}

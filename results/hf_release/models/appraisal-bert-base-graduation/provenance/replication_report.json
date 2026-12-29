@@ -1,0 +1,93 @@
+{
+  "documents": 105,
+  "documents_with_identical_predictions": 105,
+  "layer": "graduation",
+  "note": "Agreement treats the published predictions as gold and the re-run as the prediction.",
+  "prediction_agreement_exact_f1": 1.0,
+  "published_exact_f1_ci95": [
+    0.22330097087378642,
+    0.41304347826086957
+  ],
+  "rerun_exact_f1_inside_published_ci": true,
+  "score_comparison": [
+    {
+      "delta": 0.0,
+      "metric": "micro_precision",
+      "published": 0.29591836734693877,
+      "rerun": 0.29591836734693877,
+      "view": "exact"
+    },
+    {
+      "delta": 0.0,
+      "metric": "micro_recall",
+      "published": 0.3493975903614458,
+      "rerun": 0.3493975903614458,
+      "view": "exact"
+    },
+    {
+      "delta": 0.0,
+      "metric": "micro_f1",
+      "published": 0.32044198895027626,
+      "rerun": 0.32044198895027626,
+      "view": "exact"
+    },
+    {
+      "delta": 0.0,
+      "metric": "micro_precision",
+      "published": 0.336734693877551,
+      "rerun": 0.336734693877551,
+      "view": "partial"
+    },
+    {
+      "delta": 0.0,
+      "metric": "micro_recall",
+      "published": 0.39759036144578314,
+      "rerun": 0.39759036144578314,
+      "view": "partial"
+    },
+    {
+      "delta": 0.0,
+      "metric": "micro_f1",
+      "published": 0.3646408839779005,
+      "rerun": 0.3646408839779005,
+      "view": "partial"
+    },
+    {
+      "delta": 0.0,
+      "metric": "micro_precision",
+      "published": 0.35714285714285715,
+      "rerun": 0.35714285714285715,
+      "view": "boundary_only"
+    },
+    {
+      "delta": 0.0,
+      "metric": "micro_recall",
+      "published": 0.42168674698795183,
+      "rerun": 0.42168674698795183,
+      "view": "boundary_only"
+    },
+    {
+      "delta": 0.0,
+      "metric": "micro_f1",
+      "published": 0.3867403314917128,
+      "rerun": 0.3867403314917128,
+      "view": "boundary_only"
+    },
+    {
+      "delta": 0.0,
+      "metric": "f1[focus]",
+      "published": 0.0,
+      "rerun": 0.0,
+      "view": "exact"
+    },
+    {
+      "delta": 0.0,
+      "metric": "f1[force]",
+      "published": 0.3515151515151515,
+      "rerun": 0.3515151515151515,
+      "view": "exact"
+    }
+  ],
+  "system": "bert-base",
+  "test_ids_match": true
+}

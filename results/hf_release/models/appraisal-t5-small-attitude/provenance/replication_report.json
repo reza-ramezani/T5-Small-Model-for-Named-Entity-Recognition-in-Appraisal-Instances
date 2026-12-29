@@ -1,0 +1,100 @@
+{
+  "documents": 105,
+  "documents_with_identical_predictions": 50,
+  "layer": "attitude",
+  "note": "Agreement treats the published predictions as gold and the re-run as the prediction.",
+  "prediction_agreement_exact_f1": 0.7502527805864511,
+  "published_exact_f1_ci95": [
+    0.20786026200873364,
+    0.2886405959031657
+  ],
+  "rerun_exact_f1_inside_published_ci": true,
+  "score_comparison": [
+    {
+      "delta": 0.010060609034917678,
+      "metric": "micro_precision",
+      "published": 0.27710843373493976,
+      "rerun": 0.28716904276985744,
+      "view": "exact"
+    },
+    {
+      "delta": 0.004830917874396157,
+      "metric": "micro_recall",
+      "published": 0.2222222222222222,
+      "rerun": 0.22705314009661837,
+      "view": "exact"
+    },
+    {
+      "delta": 0.006948328736474607,
+      "metric": "micro_f1",
+      "published": 0.24664879356568364,
+      "rerun": 0.25359712230215825,
+      "view": "exact"
+    },
+    {
+      "delta": 0.015908849246272283,
+      "metric": "micro_precision",
+      "published": 0.40160642570281124,
+      "rerun": 0.4175152749490835,
+      "view": "partial"
+    },
+    {
+      "delta": 0.008051529790660261,
+      "metric": "micro_recall",
+      "published": 0.322061191626409,
+      "rerun": 0.33011272141706927,
+      "view": "partial"
+    },
+    {
+      "delta": 0.011243016310811982,
+      "metric": "micro_f1",
+      "published": 0.3574620196604111,
+      "rerun": 0.36870503597122306,
+      "view": "partial"
+    },
+    {
+      "delta": 0.0075904432393524846,
+      "metric": "micro_precision",
+      "published": 0.3895582329317269,
+      "rerun": 0.3971486761710794,
+      "view": "boundary_only"
+    },
+    {
+      "delta": 0.0016103059581320522,
+      "metric": "micro_recall",
+      "published": 0.31239935587761675,
+      "rerun": 0.3140096618357488,
+      "view": "boundary_only"
+    },
+    {
+      "delta": 0.0039812653898329,
+      "metric": "micro_f1",
+      "published": 0.34673815907059874,
+      "rerun": 0.35071942446043164,
+      "view": "boundary_only"
+    },
+    {
+      "delta": 0.0,
+      "metric": "f1[affect]",
+      "published": 0.0,
+      "rerun": 0.0,
+      "view": "exact"
+    },
+    {
+      "delta": 0.02515227764017669,
+      "metric": "f1[appreciation]",
+      "published": 0.24437299035369775,
+      "rerun": 0.26952526799387444,
+      "view": "exact"
+    },
+    {
+      "delta": -0.018495069260581032,
+      "metric": "f1[judgement]",
+      "published": 0.26050420168067234,
+      "rerun": 0.2420091324200913,
+      "view": "exact"
+    }
+  ],
+  "system": "t5-small",
+  "test_ids_match": true
+}

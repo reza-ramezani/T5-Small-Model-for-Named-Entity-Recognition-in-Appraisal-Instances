@@ -1,0 +1,67 @@
+layer,system,run,epoch,validation_loss,is_best_epoch
+attitude,t5-small,published,1.000000,0.837363,0
+attitude,t5-small,published,2.000000,0.703053,0
+attitude,t5-small,published,3.000000,0.666294,0
+attitude,t5-small,published,4.000000,0.638899,0
+attitude,t5-small,published,5.000000,0.645456,0
+attitude,t5-small,published,6.000000,0.632228,1
+attitude,t5-small,published,7.000000,0.645640,0
+attitude,t5-small,published,8.000000,0.641457,0
+attitude,t5-small,published,9.000000,0.647060,0
+attitude,t5-small,re-run 1,1.000000,0.837647,0
+attitude,t5-small,re-run 1,2.000000,0.704113,0
+attitude,t5-small,re-run 1,3.000000,0.663207,0
+attitude,t5-small,re-run 1,4.000000,0.641278,0
+attitude,t5-small,re-run 1,5.000000,0.650725,0
+attitude,t5-small,re-run 1,6.000000,0.635308,1
+attitude,t5-small,re-run 1,7.000000,0.648222,0
+attitude,t5-small,re-run 1,8.000000,0.637293,0
+attitude,t5-small,re-run 1,9.000000,0.648446,0
+attitude,t5-small,re-run 2,1.000000,0.840028,0
+attitude,t5-small,re-run 2,2.000000,0.705773,0
+attitude,t5-small,re-run 2,3.000000,0.660404,0
+attitude,t5-small,re-run 2,4.000000,0.643857,0
+attitude,t5-small,re-run 2,5.000000,0.650628,0
+attitude,t5-small,re-run 2,6.000000,0.636105,1
+attitude,t5-small,re-run 2,7.000000,0.645271,0
+attitude,t5-small,re-run 2,8.000000,0.637086,0
+attitude,t5-small,re-run 2,9.000000,0.651877,0
+attitude,bert-base,published,1.000000,1.035993,0
+attitude,bert-base,published,2.000000,0.859063,1
+attitude,bert-base,published,3.000000,0.867286,0
+attitude,bert-base,published,4.000000,0.933050,0
+attitude,bert-base,published,5.000000,1.075543,0
+attitude,bert-base,re-run 1,1.000000,1.039679,0
+attitude,bert-base,re-run 1,2.000000,0.855203,1
+attitude,bert-base,re-run 1,3.000000,0.877349,0
+attitude,bert-base,re-run 1,4.000000,0.938308,0
+attitude,bert-base,re-run 1,5.000000,1.094056,0
+attitude,bert-base,re-run 2,1.000000,1.038382,0
+attitude,bert-base,re-run 2,2.000000,0.856362,1
+attitude,bert-base,re-run 2,3.000000,0.881451,0
+attitude,bert-base,re-run 2,4.000000,0.936816,0
+attitude,bert-base,re-run 2,5.000000,1.075821,0
+graduation,t5-small,published,1.000000,1.334123,0
+graduation,t5-small,published,2.000000,1.042199,0
+graduation,t5-small,published,3.000000,0.934704,1
+graduation,t5-small,published,4.000000,0.969258,0
+graduation,t5-small,published,5.000000,1.012177,0
+graduation,t5-small,published,6.000000,1.043213,0
+graduation,t5-small,re-run 1,1.000000,1.332145,0
+graduation,t5-small,re-run 1,2.000000,1.024655,0
+graduation,t5-small,re-run 1,3.000000,0.958600,1
+graduation,t5-small,re-run 1,4.000000,0.985548,0
+graduation,t5-small,re-run 1,5.000000,1.058316,0
+graduation,t5-small,re-run 1,6.000000,1.025272,0
+graduation,bert-base,published,1.000000,0.097041,0
+graduation,bert-base,published,2.000000,0.066508,0
+graduation,bert-base,published,3.000000,0.053922,1
+graduation,bert-base,published,4.000000,0.065131,0
+graduation,bert-base,published,5.000000,0.066740,0
+graduation,bert-base,published,6.000000,0.083515,0
+graduation,bert-base,re-run 1,1.000000,0.097041,0
+graduation,bert-base,re-run 1,2.000000,0.066509,0
+graduation,bert-base,re-run 1,3.000000,0.053922,1
+graduation,bert-base,re-run 1,4.000000,0.065132,0
+graduation,bert-base,re-run 1,5.000000,0.066743,0
+graduation,bert-base,re-run 1,6.000000,0.083520,0

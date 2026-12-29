@@ -1,0 +1,465 @@
+{
+  "attempts": {
+    "attitude": [
+      {
+        "error": "ModuleNotFoundError: No module named 'appraisal_ner'",
+        "failed_stage": "data: convert, validate, split, verify against the published split",
+        "started": "2026-12-28T19:10:50+00:00"
+      },
+      {
+        "error": "ModuleNotFoundError: No module named 'appraisal_ner'",
+        "failed_stage": "data: convert, validate, split, verify against the published split",
+        "started": "2026-12-28T19:14:42+00:00"
+      },
+      {
+        "completed": true,
+        "error": null,
+        "failed_stage": null,
+        "started": "2026-12-28T19:14:55+00:00"
+      },
+      {
+        "completed": true,
+        "error": null,
+        "failed_stage": null,
+        "started": "2026-12-28T19:44:30+00:00"
+      }
+    ],
+    "graduation": [
+      {
+        "completed": true,
+        "error": null,
+        "failed_stage": null,
+        "started": "2026-12-28T19:30:02+00:00"
+      }
+    ]
+  },
+  "bootstrap_resamples": 2000,
+  "recovered_runs": {
+    "attitude/bert-base/1": {
+      "ci": {
+        "exact": [
+          0.121,
+          0.172
+        ],
+        "partial": [
+          0.23,
+          0.307
+        ]
+      },
+      "eval_loss": [
+        [
+          1.0,
+          1.0396791696548462
+        ],
+        [
+          2.0,
+          0.8552033305168152
+        ],
+        [
+          3.0,
+          0.8773489594459534
+        ],
+        [
+          4.0,
+          0.9383078813552856
+        ],
+        [
+          5.0,
+          1.094056487083435
+        ]
+      ],
+      "test": {
+        "boundary_only": [
+          0.15,
+          0.238,
+          0.184
+        ],
+        "exact": [
+          0.12,
+          0.19,
+          0.147
+        ],
+        "partial": [
+          0.219,
+          0.348,
+          0.269
+        ]
+      },
+      "truncated": {
+        "train": [
+          38
+        ],
+        "validation": [
+          4
+        ]
+      },
+      "unaligned": {}
+    },
+    "attitude/bert-base/2": {
+      "ci": {
+        "exact": [
+          0.126,
+          0.182
+        ],
+        "partial": [
+          0.226,
+          0.307
+        ]
+      },
+      "eval_loss": [
+        [
+          1.0,
+          1.0383819341659546
+        ],
+        [
+          2.0,
+          0.8563622832298279
+        ],
+        [
+          3.0,
+          0.8814509510993958
+        ],
+        [
+          4.0,
+          0.9368158578872681
+        ],
+        [
+          5.0,
+          1.0758211612701416
+        ]
+      ],
+      "test": {
+        "boundary_only": [
+          0.146,
+          0.248,
+          0.184
+        ],
+        "exact": [
+          0.122,
+          0.206,
+          0.153
+        ],
+        "partial": [
+          0.212,
+          0.359,
+          0.267
+        ]
+      },
+      "truncated": {
+        "train": [
+          38
+        ],
+        "validation": [
+          4
+        ]
+      },
+      "unaligned": {}
+    },
+    "attitude/t5-small/1": {
+      "ci": {
+        "exact": [
+          0.21,
+          0.298
+        ],
+        "partial": [
+          0.315,
+          0.406
+        ]
+      },
+      "eval_loss": [
+        [
+          1.0,
+          0.8376467823982239
+        ],
+        [
+          2.0,
+          0.7041130065917969
+        ],
+        [
+          3.0,
+          0.663207471370697
+        ],
+        [
+          4.0,
+          0.6412780284881592
+        ],
+        [
+          5.0,
+          0.6507251858711243
+        ],
+        [
+          6.0,
+          0.6353084444999695
+        ],
+        [
+          7.0,
+          0.648222029209137
+        ],
+        [
+          8.0,
+          0.6372928619384766
+        ],
+        [
+          9.0,
+          0.6484456658363342
+        ]
+      ],
+      "test": {
+        "boundary_only": [
+          0.395,
+          0.324,
+          0.356
+        ],
+        "exact": [
+          0.281,
+          0.23,
+          0.253
+        ],
+        "partial": [
+          0.399,
+          0.327,
+          0.359
+        ]
+      },
+      "truncated": {
+        "train": [
+          47,
+          16
+        ],
+        "validation": [
+          5,
+          4
+        ]
+      },
+      "unaligned": {
+        "test": 16,
+        "validation": 13
+      }
+    },
+    "attitude/t5-small/2": {
+      "ci": {
+        "exact": [
+          0.211,
+          0.297
+        ],
+        "partial": [
+          0.322,
+          0.416
+        ]
+      },
+      "eval_loss": [
+        [
+          1.0,
+          0.8400278091430664
+        ],
+        [
+          2.0,
+          0.7057728171348572
+        ],
+        [
+          3.0,
+          0.6604037880897522
+        ],
+        [
+          4.0,
+          0.643856942653656
+        ],
+        [
+          5.0,
+          0.6506282091140747
+        ],
+        [
+          6.0,
+          0.6361047625541687
+        ],
+        [
+          7.0,
+          0.6452707052230835
+        ],
+        [
+          8.0,
+          0.6370859146118164
+        ],
+        [
+          9.0,
+          0.6518774628639221
+        ]
+      ],
+      "test": {
+        "boundary_only": [
+          0.397,
+          0.314,
+          0.351
+        ],
+        "exact": [
+          0.287,
+          0.227,
+          0.254
+        ],
+        "partial": [
+          0.418,
+          0.33,
+          0.369
+        ]
+      },
+      "truncated": {
+        "train": [
+          47,
+          16
+        ],
+        "validation": [
+          5,
+          4
+        ]
+      },
+      "unaligned": {
+        "test": 21,
+        "validation": 25
+      }
+    },
+    "graduation/bert-base/1": {
+      "ci": {
+        "exact": [
+          0.223,
+          0.413
+        ],
+        "partial": [
+          0.275,
+          0.451
+        ]
+      },
+      "eval_loss": [
+        [
+          1.0,
+          0.0970410481095314
+        ],
+        [
+          2.0,
+          0.06650854647159576
+        ],
+        [
+          3.0,
+          0.053922317922115326
+        ],
+        [
+          4.0,
+          0.0651320070028305
+        ],
+        [
+          5.0,
+          0.06674325466156006
+        ],
+        [
+          6.0,
+          0.08351996541023254
+        ]
+      ],
+      "test": {
+        "boundary_only": [
+          0.357,
+          0.422,
+          0.387
+        ],
+        "exact": [
+          0.296,
+          0.349,
+          0.32
+        ],
+        "partial": [
+          0.337,
+          0.398,
+          0.365
+        ]
+      },
+      "truncated": {
+        "train": [
+          38
+        ],
+        "validation": [
+          4
+        ]
+      },
+      "unaligned": {}
+    },
+    "graduation/t5-small/1": {
+      "ci": {
+        "exact": [
+          0.11,
+          0.27
+        ],
+        "partial": [
+          0.181,
+          0.359
+        ]
+      },
+      "eval_loss": [
+        [
+          1.0,
+          1.3321454524993896
+        ],
+        [
+          2.0,
+          1.0246546268463135
+        ],
+        [
+          3.0,
+          0.9586001634597778
+        ],
+        [
+          4.0,
+          0.9855481386184692
+        ],
+        [
+          5.0,
+          1.0583161115646362
+        ],
+        [
+          6.0,
+          1.0252721309661865
+        ]
+      ],
+      "test": {
+        "boundary_only": [
+          0.257,
+          0.229,
+          0.242
+        ],
+        "exact": [
+          0.203,
+          0.181,
+          0.191
+        ],
+        "partial": [
+          0.284,
+          0.253,
+          0.268
+        ]
+      },
+      "truncated": {
+        "train": [
+          47,
+          0
+        ],
+        "validation": [
+          5,
+          0
+        ]
+      },
+      "unaligned": {
+        "test": 265,
+        "validation": 285
+      }
+    }
+  },
+  "seed": 13,
+  "tables": [
+    "H01_release_integrity",
+    "H02_replication_scores",
+    "H03_run_agreement",
+    "H04_validation_loss_by_epoch",
+    "H05_error_taxonomy",
+    "H06_truncation_alignment",
+    "H07_resource_profile",
+    "H08_notebook_attempts"
+  ]
+}

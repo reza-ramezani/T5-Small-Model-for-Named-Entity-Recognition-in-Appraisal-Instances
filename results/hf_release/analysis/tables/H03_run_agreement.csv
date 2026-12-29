@@ -1,0 +1,5 @@
+layer,system,documents,documents_identical,spans_in_both,spans_only_published,spans_only_rerun,span_jaccard,span_agreement_f1,delta_exact_f1_rerun_minus_published,delta_ci_low,delta_ci_high,delta_p_bootstrap
+attitude,t5-small,105,50,371,127,120,0.600324,0.750253,0.006948,-0.016835,0.030563,0.566717
+attitude,bert-base,105,27,769,268,283,0.582576,0.736237,0.002234,-0.009079,0.014322,0.665667
+graduation,t5-small,105,84,50,12,24,0.581395,0.735294,-0.015814,-0.070083,0.034174,0.536732
+graduation,bert-base,105,105,98,0,0,1.000000,1.000000,0.000000,0.000000,0.000000,1.000000
