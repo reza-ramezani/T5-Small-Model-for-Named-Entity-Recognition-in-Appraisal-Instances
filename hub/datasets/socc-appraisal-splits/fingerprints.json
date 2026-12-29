@@ -1,0 +1,21 @@
+{
+  "archive": {
+    "bytes": 13969306,
+    "file": "Appraisal.zip",
+    "sha256": "19e504f32d398e98ea43b2cd3fa947f0a3f5a5bf18467f95455ce40f7da6f171"
+  },
+  "attitude": {
+    "processed_sha256": {
+      "test": "d9887630e8df96e587f7f78e2fc7b413458ecfeca3d8bcd25db3f2f1ed76ea38",
+      "train": "582394083c7b123e4eb36da3a58e6a8c7c68995b9fcc78b140a3f337224d0813",
+      "validation": "0407c02cb9a50211161af1525ef362c37b6a90cfd04e4cf7578266ef8666a2d2"
+    }
+  },
+  "graduation": {
+    "processed_sha256": {
+      "test": "182da9bbdd51bd2634926f509f2b92241394cce455b17afe16ea5e4f0eb9da6b",
+      "train": "9af3478183b40a43a8f6d972078e67f1c03d014bbeffeb61c6325b7f498e311a",
+      "validation": "a2e64bba467e7805a4246150357aba95b55ec22b47c54e8702eb52f72132f516"
+    }
+  }
+}

@@ -39,6 +39,12 @@ python scripts/hf_release.py verify                      # mirrored files vs MAN
 python scripts/hf_release.py analyze --data-root data/processed   # needs the converted SOCC data (see README, Level 2)
 ```
 
+## Line endings
+
+The csv files in `models/` were written by the notebook with CRLF endings and are stored here with LF (git normalisation). The
+hashes in each `MANIFEST.json` are those of the original CRLF files, so `hf_release.py verify` accepts a text file if converting
+its LF endings back to CRLF reproduces the hash. `results/MANIFEST.csv` hashes the files exactly as stored here.
+
 ## Provenance notes
 
 - The Attitude notebook cell was run to completion twice in one Colab session; two earlier attempts failed at the data stage

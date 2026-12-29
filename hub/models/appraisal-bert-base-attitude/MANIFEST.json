@@ -1,0 +1,176 @@
+{
+  "created": "2026-12-28T20:01:22+00:00",
+  "files": {
+    ".gitattributes": {
+      "bytes": 134,
+      "sha256": "de1d6628e0cdeda072926bb6d7dda7a50d32ea7614e8a98b4b5ba426b59bbcb2"
+    },
+    "README.md": {
+      "bytes": 14589,
+      "sha256": "d9ed3af5261792a31ed6f82509ab378d446224f6fd4e079aaa87bbbf5618a108"
+    },
+    "appraisal_ner_config.yaml": {
+      "bytes": 423,
+      "sha256": "13dae9e15ba7aa1ea0b96ab5824a007907a979c0cd466cf80b2762cfefe1d84c"
+    },
+    "config.json": {
+      "bytes": 971,
+      "sha256": "87387be4122a8a2defbcfa0849843c018235fcc1316421df1ce10fe9b33e845e"
+    },
+    "eval/test/confusion.csv": {
+      "bytes": 134,
+      "sha256": "3aad792c1db8aba1d15da3a3c4ff68bd67d5acf063e63b50c1fd64ffd976aeb0"
+    },
+    "eval/test/metrics.json": {
+      "bytes": 2888,
+      "sha256": "f0fcc2e1136a687aae1865bbbc2cb8d3c35b35f7c783311b9f2c5b2b9e1bdbe3"
+    },
+    "eval/test/report.md": {
+      "bytes": 968,
+      "sha256": "a798f4351a101fc6b97f2cbc487ea30493721b5351ebcce303548cf7c01fac2d"
+    },
+    "eval/validation/confusion.csv": {
+      "bytes": 133,
+      "sha256": "488a9f7409578be47c35a459ac096a13f3c15f10bee58a134c568d027cc22b5b"
+    },
+    "eval/validation/metrics.json": {
+      "bytes": 2883,
+      "sha256": "1ff3714106f74a697c8aee2d756d6852fd15c834f8adc890dd65cf18cabdb0b7"
+    },
+    "eval/validation/report.md": {
+      "bytes": 968,
+      "sha256": "aa0e2aa7a120e402d1b2ce1e8e7fe830bf64b884779dde2185cb88bf29683b35"
+    },
+    "examples/predict_spans.py": {
+      "bytes": 1501,
+      "sha256": "efbef7b9bc3fd91edfc4111a6faf8602b56d5d330bb3a13841087e703d50abf3"
+    },
+    "figures/label_confusion.png": {
+      "bytes": 58550,
+      "sha256": "2ae39f93e85e975c1f4777e06155d75960124a6867140685f7d1a9c2fd440ef6"
+    },
+    "figures/per_label_scores.png": {
+      "bytes": 51733,
+      "sha256": "de97eb62f7d8f0d6c6b31536fd0a28b7f9922bc00337e34e0abff6722018541e"
+    },
+    "figures/replication.png": {
+      "bytes": 88818,
+      "sha256": "3f8aa36184315cdab250de48a19ffca988c5f164c6ec53ba500b6f5bf447eeea"
+    },
+    "figures/replication_training_dynamics.png": {
+      "bytes": 226516,
+      "sha256": "0860f8c9abe47f366c8156d372a4288ef3471a4599b45c35f29e6f8befc1dcf5"
+    },
+    "figures/resource_profile.png": {
+      "bytes": 84620,
+      "sha256": "f8c1d658d01d177159cde3c11190391356487a93e8b31456e5fead0e4082e759"
+    },
+    "model.safetensors": {
+      "bytes": 435611468,
+      "sha256": "0ff485f3bcf8396ceb36e3076a28bdc41c8edba959f678329213bdb143e2983a"
+    },
+    "predictions/predictions_test.jsonl": {
+      "bytes": 58018,
+      "sha256": "965ac979b63eee1f0f99f6f81c7ccb3cecfb391488fc8430e7728048c958e392"
+    },
+    "predictions/predictions_validation.jsonl": {
+      "bytes": 52427,
+      "sha256": "8219bc65761a439b92cfe5ff7b319bd7eb73a3b05d4d053844d59003686aac99"
+    },
+    "provenance/checks.json": {
+      "bytes": 3113,
+      "sha256": "2077ed85e56bda777912b0604cce77e3eeeddd1b1a2e8111a362c21208e33b1b"
+    },
+    "provenance/config_as_run.yaml": {
+      "bytes": 563,
+      "sha256": "f1749bf3ea9beaf1109cd9074c0f796494ab9805c1773224ca010400107d9ec1"
+    },
+    "provenance/config_diff.json": {
+      "bytes": 710,
+      "sha256": "6b451143072f032525afb0a74fc524f30f77bd1dca499d81c761cdd69e4ec631"
+    },
+    "provenance/conversion_report.json": {
+      "bytes": 939,
+      "sha256": "599afa803fc713d4dd47d45c57d4d5a9c1c55ee5046f58e14cb3188e64778acf"
+    },
+    "provenance/data_provenance.json": {
+      "bytes": 489,
+      "sha256": "85a07816bfb19f0ca05b917779b7a7c606043c44f67ad59301bce40a3bdfab67"
+    },
+    "provenance/dataset_statistics.json": {
+      "bytes": 1265,
+      "sha256": "5428005e6e37d1ddecf37d78449a7d22b5c935bda9f81504a4240b85ed2c18e0"
+    },
+    "provenance/environment.json": {
+      "bytes": 19825,
+      "sha256": "6a5ac5b120f01758803e760bf0e38607f074f1d426fa393e864f4b583d2eef99"
+    },
+    "provenance/error_taxonomy_test.json": {
+      "bytes": 120,
+      "sha256": "d4baa4f38783a659f9e6ee60ad85d643ed8fdd1fbb9deaed17bc67fb4102e99f"
+    },
+    "provenance/events.jsonl": {
+      "bytes": 9396,
+      "sha256": "b035b9ed9886ef1a37146c0379f2a6f2a8615a3d9a099646cfe465ea6c8e69ec"
+    },
+    "provenance/inference_timing.json": {
+      "bytes": 239,
+      "sha256": "61418fb1e4e91b1ecc0dc2c8971cd4af2bf6e8c07b22d8db2b99723d70f94451"
+    },
+    "provenance/log_findings.json": {
+      "bytes": 1664,
+      "sha256": "5ce49c5e247bdbb4e2d1884490bf2d1730932a6275828f6813db218fa5dced6f"
+    },
+    "provenance/package_roundtrip.json": {
+      "bytes": 104,
+      "sha256": "bd89fd0d3448581d530cc2e70a7bc8ae4a0a5e8f20adbcc9a6b23b445c2597e4"
+    },
+    "provenance/replication_report.json": {
+      "bytes": 2600,
+      "sha256": "24ca2375424d929c954536c90d31b3ff20b62cc4a058035718f5258120b76c6a"
+    },
+    "special_tokens_map.json": {
+      "bytes": 125,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    "tokenizer.json": {
+      "bytes": 711494,
+      "sha256": "8b79639ec74b46604e730f505186eaafb1006d2fd00f2c4930d168bb7f894680"
+    },
+    "tokenizer_config.json": {
+      "bytes": 1221,
+      "sha256": "1f92c93d2e31974acffab86d48e80a9357acb18c68346c5472ef1d12c72d5d77"
+    },
+    "training/gpu_monitor.csv": {
+      "bytes": 4841,
+      "sha256": "c2c89b07e7f0ecc60e5b8ca512a8856cfa239c0b6efdb40965b37f3251eba3d2"
+    },
+    "training/train_log.csv": {
+      "bytes": 1094,
+      "sha256": "1be6ba137e4f0ec75c8508c519cff7faddd3f47db3c3dfcf75a5ace03db44402"
+    },
+    "training/trainer_state.json": {
+      "bytes": 3770,
+      "sha256": "fd31bde87aefdb07e6a1890e9e3b375271d4583913ff45554bc436422060f853"
+    },
+    "training/training_curves.png": {
+      "bytes": 96737,
+      "sha256": "f5052304428ca7f9d4f0d7a1af7b6ee294da28373bd98f2acbc1bc40429ce0cb"
+    },
+    "training/training_summary.json": {
+      "bytes": 483,
+      "sha256": "80cd789d9ca6bbccb5b99dbb5db87075e87161d9adffb255429abd2115725986"
+    },
+    "vocab.txt": {
+      "bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  },
+  "layer": "attitude",
+  "parameters": 108897031,
+  "previous_manifest_sha256": "be613b06d2bdd7f7f7539f70130d9881fbaa9ae7153d1a89ddc798a331b76bfa",
+  "repo_name": "appraisal-bert-base-attitude",
+  "revision": 2,
+  "revision_note": "model card regenerated and figures added by scripts/hf_release.py cards",
+  "system": "bert-base"
+}

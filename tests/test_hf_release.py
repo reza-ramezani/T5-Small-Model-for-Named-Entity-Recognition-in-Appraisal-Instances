@@ -60,18 +60,31 @@ def _make_folder(root: Path, files: dict[str, bytes], *, extra_manifest: dict | 
 
 
 def test_verify_folder_statuses(tmp_path):
-    folder = _make_folder(tmp_path / "m", {"a.txt": b"alpha", "sub/b.txt": b"beta"},
+    folder = _make_folder(tmp_path / "m", {"a.dat": b"alpha", "sub/b.dat": b"beta"},
                           extra_manifest={"model.safetensors": {"bytes": 3, "sha256": hashlib.sha256(b"xyz").hexdigest()}})
     status = {r["file"]: r["status"] for r in hf.verify_folder(folder)}
-    assert status == {"a.txt": "ok", "sub/b.txt": "ok", "model.safetensors": "missing"}
-    (folder / "a.txt").write_bytes(b"ALPHA")  # same size, different content
-    (folder / "sub" / "b.txt").write_bytes(b"be")  # different size
+    assert status == {"a.dat": "ok", "sub/b.dat": "ok", "model.safetensors": "missing"}
+    (folder / "a.dat").write_bytes(b"ALPHA")  # same size, different content
+    (folder / "sub" / "b.dat").write_bytes(b"be")  # different size
     status = {r["file"]: r["status"] for r in hf.verify_folder(folder)}
-    assert status["a.txt"] == "hash-mismatch" and status["sub/b.txt"] == "size-mismatch"
+    assert status["a.dat"] == "hash-mismatch" and status["sub/b.dat"] == "size-mismatch"
     weights = tmp_path / "w"
     (weights / "model.safetensors").parent.mkdir()
     (weights / "model.safetensors").write_bytes(b"xyz")
     assert {r["file"]: r["status"] for r in hf.verify_folder(folder, weights)}["model.safetensors"] == "ok"
+
+
+def test_verify_folder_accepts_lf_converted_text_but_not_binary(tmp_path):
+    """Text files written with CRLF and normalised to LF by git still verify; changed content does not."""
+    crlf = b"a,b\r\n1,2\r\n"
+    folder = _make_folder(tmp_path / "m", {"t.csv": crlf, "w.bin": b"\r\n\x00"})
+    (folder / "t.csv").write_bytes(crlf.replace(b"\r\n", b"\n"))  # what git stores
+    status = {r["file"]: r["status"] for r in hf.verify_folder(folder)}
+    assert status == {"t.csv": "ok", "w.bin": "ok"}
+    (folder / "t.csv").write_bytes(b"a,b\n1,3\n")
+    (folder / "w.bin").write_bytes(b"\n\x00")  # binary files are never normalised
+    status = {r["file"]: r["status"] for r in hf.verify_folder(folder)}
+    assert status == {"t.csv": "hash-mismatch", "w.bin": "size-mismatch"}
 
 
 LOG = """\
@@ -227,3 +240,61 @@ def test_results_manifest_matches_the_files():
         or hf.sha256_file(results / path) != row["sha256"]
     ]
     assert not bad, bad[:5]
+
+
+class _Sib:
+    def __init__(self, name, size, sha=None):
+        self.rfilename, self.size = name, size
+        self.lfs = {"sha256": sha, "size": size} if sha else None
+
+
+def _fake_hub(tmp_path, *, revision=2, weights_sha=None, card_text="## Reproducibility across training runs\n"):
+    files = {n: b"x" for n in ("per_label_scores.png", "label_confusion.png", "replication.png", "resource_profile.png")}
+    manifest_files = {f"figures/{n}": {"bytes": 1, "sha256": hashlib.sha256(b"x").hexdigest()} for n in files}
+    card = card_text.encode()
+    manifest_files["README.md"] = {"bytes": len(card), "sha256": hashlib.sha256(card).hexdigest()}
+    manifest_files["model.safetensors"] = {"bytes": 9, "sha256": "ab" * 32}
+    manifest = {"revision": revision, "files": manifest_files}
+    local = {"MANIFEST.json": json.dumps(manifest).encode(), "README.md": card}
+    sibs = [_Sib(f"figures/{n}", 1) for n in files] + [_Sib("README.md", len(card)), _Sib("MANIFEST.json", 10),
+                                                         _Sib("model.safetensors", 9, weights_sha or "ab" * 32)]
+
+    class Api:
+        def model_info(self, repo, files_metadata=False):
+            return type("I", (), {"siblings": sibs})
+
+        def dataset_info(self, repo):
+            names = [f"{layer}/{s}.csv" for layer in hf.LAYERS for s in ("train", "validation", "test")]
+            names += ["README.md", "statistics.json", "fingerprints.json"]
+            return type("I", (), {"siblings": [_Sib(n, 1) for n in names]})
+
+    def download(repo, name):
+        p = tmp_path / (repo.replace("/", "_") + "_" + name)
+        p.write_bytes(local[name])
+        return str(p)
+
+    return Api(), download
+
+
+def test_check_hub_passes_on_a_consistent_hub(tmp_path):
+    rows = hf.check_hub(*_fake_hub(tmp_path))
+    assert rows and all(r["ok"] for r in rows), [r for r in rows if not r["ok"]]
+
+
+def test_check_hub_detects_stale_card_wrong_weights_and_old_manifest(tmp_path):
+    rows = hf.check_hub(*_fake_hub(tmp_path, revision=1, weights_sha="cd" * 32, card_text="old card"))
+    failed = {r["check"] for r in rows if not r["ok"]}
+    assert "manifest is revision 2" in failed and "card is the generated one" in failed
+    assert any(c.startswith("LFS files carry") for c in failed)
+
+
+def test_check_hub_reports_unreachable_repositories(tmp_path):
+    class Down:
+        def model_info(self, *a, **k):
+            raise ConnectionError("offline")
+
+        def dataset_info(self, *a, **k):
+            raise ConnectionError("offline")
+
+    rows = hf.check_hub(Down(), lambda *a: "")
+    assert rows and not any(r["ok"] for r in rows)

@@ -1,0 +1,93 @@
+{
+  "attitude": {
+    "test": {
+      "doc_chars_max": 1776,
+      "doc_chars_median": 311,
+      "docs_over_1000_chars": 4,
+      "documents": 105,
+      "documents_with_spans": 104,
+      "label_counts": {
+        "affect": 21,
+        "appreciation": 319,
+        "judgement": 281
+      },
+      "span_words_mean": 5.618,
+      "span_words_median": 4,
+      "spans": 621
+    },
+    "train": {
+      "doc_chars_max": 4560,
+      "doc_chars_median": 238.0,
+      "docs_over_1000_chars": 54,
+      "documents": 834,
+      "documents_with_spans": 832,
+      "label_counts": {
+        "affect": 156,
+        "appreciation": 2512,
+        "judgement": 2108
+      },
+      "span_words_mean": 5.22,
+      "span_words_median": 3.0,
+      "spans": 4776
+    },
+    "validation": {
+      "doc_chars_max": 2708,
+      "doc_chars_median": 227.5,
+      "docs_over_1000_chars": 6,
+      "documents": 104,
+      "documents_with_spans": 104,
+      "label_counts": {
+        "affect": 13,
+        "appreciation": 297,
+        "judgement": 261
+      },
+      "span_words_mean": 5.037,
+      "span_words_median": 3,
+      "spans": 571
+    }
+  },
+  "graduation": {
+    "test": {
+      "doc_chars_max": 1776,
+      "doc_chars_median": 311,
+      "docs_over_1000_chars": 4,
+      "documents": 105,
+      "documents_with_spans": 42,
+      "label_counts": {
+        "focus": 16,
+        "force": 67
+      },
+      "span_words_mean": 1.494,
+      "span_words_median": 1,
+      "spans": 83
+    },
+    "train": {
+      "doc_chars_max": 4560,
+      "doc_chars_median": 238.0,
+      "docs_over_1000_chars": 54,
+      "documents": 834,
+      "documents_with_spans": 314,
+      "label_counts": {
+        "focus": 89,
+        "force": 461
+      },
+      "span_words_mean": 1.318,
+      "span_words_median": 1.0,
+      "spans": 550
+    },
+    "validation": {
+      "doc_chars_max": 2708,
+      "doc_chars_median": 227.5,
+      "docs_over_1000_chars": 6,
+      "documents": 104,
+      "documents_with_spans": 43,
+      "label_counts": {
+        "focus": 4,
+        "force": 81
+      },
+      "span_words_mean": 1.2,
+      "span_words_median": 1,
+      "spans": 85
+    }
+  }
+}

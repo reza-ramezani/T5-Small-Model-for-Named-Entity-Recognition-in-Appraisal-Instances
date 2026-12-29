@@ -137,12 +137,17 @@ Caveats that matter when reading them:
 ```bash
 # 1. the metadata mirrored in this repository matches the manifests written when the models were packaged
 python scripts/hf_release.py verify
-# 2. after cloning the four Hub repositories (git lfs) next to each other, include the weights and tokenizers
+# 2. the live Hub repositories against the manifests they carry (needs `pip install huggingface_hub` and network, no token)
+python scripts/hf_release.py check-hub
+# 3. after cloning the four Hub repositories (git lfs) next to each other, include the weights and tokenizers
 python scripts/hf_release.py verify --weights-dir /path/to/hub_clones
-# 3. regenerate every table, figure and card from the stored data (needs data/processed, see README "Reproducing the study")
+# 4. regenerate every table, figure and card from the stored data (needs data/processed, see README "Reproducing the study")
 python scripts/hf_release.py analyze --data-root data/processed
 python scripts/hf_release.py cards
 ```
+
+Line endings: the notebook wrote its csv files with CRLF, and git stores them with LF (`.gitattributes`). `verify` therefore accepts a
+text file if converting its LF endings back to CRLF reproduces the recorded hash; binary files must match exactly.
 
 `MANIFEST.json` of each Hub repository lists the SHA-256 and size of every file, including the weights. The card, the figures
 and the manifest were revised after the first upload (revision 2 records the hash of revision 1). The weights hash of
@@ -156,6 +161,7 @@ and the manifest were revised after the first upload (revision 2 records the has
 | `... verify` | re-hashes the mirrored release (and, optionally, local copies of the weights) | |
 | `... analyze` | replication, paired agreement, validation-loss curves, error taxonomy, truncation and alignment, resource profile; 8 tables and 6 figures | log parser and stored-data consistency tests |
 | `... cards` | model cards, dataset card, per-model figures, manifest revision, written to `hub/` | card rendered from stored data is tested against `metrics.json` |
+| `... check-hub` | compares the live Hub repositories with their `MANIFEST.json` (revision, file presence and sizes, LFS SHA-256, card hash, figures, dataset files) | unit tests with a fake Hub |
 | `... manifest` | rewrites `results/MANIFEST.csv` | a test fails if any results file differs from the manifest |
 
 Cross-checks built into `analyze`: the error taxonomy recomputed from gold data and predictions must equal the one stored with the

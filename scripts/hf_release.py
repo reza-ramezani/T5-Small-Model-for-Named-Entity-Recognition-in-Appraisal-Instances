@@ -22,6 +22,7 @@ Resource figures are *measurements of one run on one shared Colab T4*; their def
     python scripts/hf_release.py analyze --data-root data/processed
     python scripts/hf_release.py cards
     python scripts/hf_release.py verify --weights-dir /path/with/<repo>/model.safetensors
+    python scripts/hf_release.py check-hub        # live Hub repositories vs their MANIFEST.json
 """
 
 from __future__ import annotations
@@ -138,12 +139,30 @@ def safe_extract(archive: Path, dest: Path) -> None:
         zf.extractall(dest)
 
 
+TEXT_SUFFIXES = {".csv", ".json", ".jsonl", ".md", ".yaml", ".yml", ".log", ".txt", ".py"}
+
+
+def _hash_matches(path: Path, size: int, sha: str) -> bool:
+    """True if ``path`` is the manifest's file, byte for byte or up to line endings.
+
+    The notebook wrote some text files (the csv ones) with CRLF line endings; git normalises
+    them to LF on commit (``.gitattributes``). A text file counts as intact if converting its
+    LF endings back to CRLF reproduces the recorded hash.
+    """
+    if path.stat().st_size == size and sha256_file(path) == sha:
+        return True
+    if path.suffix in TEXT_SUFFIXES:
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        return hashlib.sha256(data.replace(b"\n", b"\r\n")).hexdigest() == sha
+    return False
+
+
 def verify_folder(folder: Path, weights_dir: Path | None = None) -> list[dict]:
     """Compare every file listed in ``folder/MANIFEST.json`` with the file on disk.
 
     Files that are not mirrored (weights, tokenizer files) are reported as ``missing`` unless
     ``weights_dir`` contains them. A file's own MANIFEST entry is not checked (it cannot contain
-    its own hash).
+    its own hash). Text files are compared up to CRLF/LF line endings (see ``_hash_matches``).
     """
     manifest = read_json(folder / "MANIFEST.json")
     rows = []
@@ -154,10 +173,10 @@ def verify_folder(folder: Path, weights_dir: Path | None = None) -> list[dict]:
         found = next((c for c in candidates if c.is_file()), None)
         if found is None:
             status = "missing"
-        elif found.stat().st_size != meta["bytes"]:
-            status = "size-mismatch"
+        elif _hash_matches(found, meta["bytes"], meta["sha256"]):
+            status = "ok"
         else:
-            status = "ok" if sha256_file(found) == meta["sha256"] else "hash-mismatch"
+            status = "size-mismatch" if found.stat().st_size != meta["bytes"] and found.suffix not in TEXT_SUFFIXES else "hash-mismatch"
         rows.append({"file": rel, "status": status, "bytes": meta["bytes"], "sha256": meta["sha256"]})
     return rows
 
@@ -1260,6 +1279,60 @@ def write_cards(results: Path, release: Path, out: Path) -> None:
     print(f"wrote {out}")
 
 
+# --------------------------------------------------------------------------- Hub check
+
+
+def check_hub(api, download, user: str = HUB_USER) -> list[dict]:
+    """Compare the live Hub repositories with the manifests they carry.
+
+    ``api`` needs ``model_info(repo, files_metadata=True)`` and ``dataset_info(repo)`` as in
+    ``huggingface_hub.HfApi``; ``download(repo, filename)`` returns a local path of that file.
+    Public repositories need no token. Returns one row per check: ``repo, check, ok, detail``.
+    """
+    rows: list[dict] = []
+
+    def add(repo: str, check: str, ok: bool, detail: str = "") -> None:
+        rows.append({"repo": repo, "check": check, "ok": bool(ok), "detail": detail})
+
+    for layer, system in MODELS:
+        repo = f"{user}/{repo_name(layer, system)}"
+        try:
+            info = api.model_info(repo, files_metadata=True)
+        except Exception as exc:  # network, 404, private repo without token
+            add(repo, "repository reachable", False, f"{type(exc).__name__}: {exc}"[:160])
+            continue
+        remote = {sib.rfilename: sib for sib in info.siblings}
+        manifest = read_json(Path(download(repo, "MANIFEST.json")))
+        add(repo, "manifest is revision 2", manifest.get("revision") == 2, f"revision={manifest.get('revision')}")
+        missing = sorted(f for f in manifest["files"] if f != "MANIFEST.json" and f not in remote)
+        add(repo, "every manifest file exists on the Hub", not missing, ", ".join(missing[:5]))
+        wrong_size = sorted(f for f, m in manifest["files"].items() if f in remote and f != "MANIFEST.json"
+                            and remote[f].size is not None and remote[f].size != m["bytes"])
+        add(repo, "file sizes equal the manifest", not wrong_size, ", ".join(wrong_size[:5]))
+        lfs_bad = sorted(f for f, m in manifest["files"].items()
+                         if f in remote and getattr(remote[f], "lfs", None) and remote[f].lfs["sha256"] != m["sha256"])
+        n_lfs = sum(1 for f in manifest["files"] if f in remote and getattr(remote[f], "lfs", None))
+        add(repo, f"LFS files carry the manifest SHA-256 ({n_lfs} files)", not lfs_bad and n_lfs > 0, ", ".join(lfs_bad[:5]))
+        card_path = Path(download(repo, "README.md"))
+        card = card_path.read_text(encoding="utf-8")
+        add(repo, "card hash equals the manifest", sha256_file(card_path) == manifest["files"].get("README.md", {}).get("sha256"))
+        add(repo, "card is the generated one", "## Reproducibility across training runs" in card
+            and "text2text-generation\npipeline" not in card and "pipeline_tag: text2text-generation" not in card)
+        add(repo, "figures present", all(f"figures/{n}" in remote for n in ("per_label_scores.png", "label_confusion.png",
+                                                                          "replication.png", "resource_profile.png")))
+    ds = f"{user}/{SPLITS_REPO}"
+    try:
+        dinfo = api.dataset_info(ds)
+        files = {sib.rfilename for sib in dinfo.siblings}
+        need = {f"{layer}/{split}.csv" for layer in LAYERS for split in ("train", "validation", "test")} | {
+            "README.md", "statistics.json", "fingerprints.json"}
+        add(ds, "dataset files present", need <= files, ", ".join(sorted(need - files)[:5]))
+    except Exception as exc:
+        add(ds, "dataset repository reachable", False, f"{type(exc).__name__}: {exc}"[:160])
+    return rows
+
+
+
 def write_results_manifest(results: Path) -> int:
     """Rewrite ``results/MANIFEST.csv``: size and SHA-256 of every file below ``results`` except itself."""
     rows = [[p.relative_to(results).as_posix(), p.stat().st_size, sha256_file(p)]
@@ -1290,6 +1363,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p = sub.add_parser("analyze", help="tables and figures of the release analysis")
     p.add_argument("--data-root", default=str(ROOT / "data" / "processed"))
     p.add_argument("--bootstrap", type=int, default=2000)
+    sub.add_parser("check-hub", help="compare the live Hub repositories with their manifests (needs network, no token)")
     sub.add_parser("manifest", help="rewrite results/MANIFEST.csv (size and SHA-256 of every results file)")
     sub.add_parser("cards", help="generate the Hub cards, figures and manifest revisions")
     args = ap.parse_args(argv)
@@ -1316,6 +1390,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         make_figures(res, release / "analysis")
         print("wrote", ", ".join(sorted(res["tables"])))
         return 0
+    if args.cmd == "check-hub":
+        from huggingface_hub import HfApi, hf_hub_download
+
+        rows = check_hub(HfApi(), lambda repo, name: hf_hub_download(repo, name, force_download=True))
+        for r in rows:
+            print(f"{'ok  ' if r['ok'] else 'FAIL'} {r['repo']}: {r['check']}" + (f" ({r['detail']})" if r["detail"] else ""))
+        return 0 if all(r["ok"] for r in rows) else 1
     if args.cmd == "manifest":
         print(f"{write_results_manifest(results)} files listed")
         return 0
